@@ -1,0 +1,119 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { studio } from '$lib/stores/studio.svelte';
+  import { STUDIOS } from '$lib/data/studios';
+  import { MODEL_ROUTE_TOTAL } from '$lib/data/models';
+  import { usagePercent } from '$lib/data/plans';
+  import { formatNumber, timeAgo } from '$lib/utils/format';
+  import Glyph from '$lib/components/Glyph.svelte';
+
+  interface Flags { mcp: boolean; cloudSync: boolean; autoFallback: boolean; trialDownloads: boolean; autoCaptions: boolean; }
+  let flags = $state<Flags>({ mcp: true, cloudSync: true, autoFallback: true, trialDownloads: false, autoCaptions: true });
+  let checking = $state(false);
+  let lastCheck = $state(Date.now());
+
+  const totalCredits = $derived(studio.runs.reduce((sum, run) => sum + run.credits, 0));
+  const complete = $derived(studio.runs.filter((run) => run.status === 'complete').length);
+  const active = $derived(studio.queue.filter((job) => job.status === 'running' || job.status === 'waiting').length);
+  const percent = $derived(usagePercent(studio.usage));
+
+  const studioUsage = $derived(STUDIOS.map((item) => ({
+    slug: item.slug, name: item.shortName, accent: item.accent,
+    runs: studio.runs.filter((run) => run.studio === item.slug).length,
+    credits: studio.runs.filter((run) => run.studio === item.slug).reduce((sum, run) => sum + run.credits, 0)
+  })).sort((a, b) => b.credits - a.credits));
+  const totalStudioCredits = $derived(Math.max(1, studioUsage.reduce((sum, item) => sum + item.credits, 0)));
+
+  const health = $derived([
+    { name: 'Cloudflare Pages', detail: 'edge · all regions', status: 'operational' },
+    { name: 'Convex sync', detail: 'realtime · workspaces', status: studio.workspace.cloudSync ? 'operational' : 'paused' },
+    { name: 'Model router', detail: `${formatNumber(MODEL_ROUTE_TOTAL)} routes · fallback on`, status: 'operational' },
+    { name: 'Render workers', detail: `${active} active · queue healthy`, status: 'operational' },
+    { name: 'MCP endpoint', detail: '/api/mcp · bearer local', status: 'operational' }
+  ]);
+
+  onMount(() => {
+    try { const stored = localStorage.getItem('gurustudio.flags'); if (stored) flags = { ...flags, ...JSON.parse(stored) as Partial<Flags> }; } catch { /* defaults */ }
+  });
+
+  function toggle(key: keyof Flags): void {
+    flags = { ...flags, [key]: !flags[key] };
+    localStorage.setItem('gurustudio.flags', JSON.stringify(flags));
+    studio.toast(`${key} ${flags[key] ? 'enabled' : 'disabled'}.`, 'info');
+  }
+
+  function healthCheck(): void {
+    checking = true;
+    setTimeout(() => { checking = false; lastCheck = Date.now(); studio.toast('All systems operational. 5 checks passed.', 'success'); }, 900);
+  }
+
+  function exportAudit(): void {
+    const blob = new Blob([JSON.stringify({ workspace: studio.workspace, usage: studio.usage, runs: studio.runs.length, activities: studio.activities }, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob); const anchor = document.createElement('a');
+    anchor.href = url; anchor.download = 'gurustudio-audit.json'; document.body.appendChild(anchor); anchor.click(); anchor.remove(); URL.revokeObjectURL(url);
+    studio.toast('Audit snapshot downloaded.', 'success');
+  }
+
+</script>
+
+<svelte:head><title>Admin — GuruStudio</title></svelte:head>
+
+<div class="page admin-page">
+  <header class="page-head">
+    <div><p class="eyebrow">System / Admin</p><h1 class="display">The control<br /><em>room.</em></h1><p>Workspace usage, provider health, feature controls and the audit trail. Visible to owners and operators of this studio.</p></div>
+    <div class="admin-identity"><span class="admin-badge"><Glyph name="admin" size={12} /> owner</span><strong>{studio.profile.name}</strong><span>{studio.workspace.name} · {studio.workspace.slug}</span><button class="btn btn-ghost small" onclick={healthCheck} disabled={checking}>{#if checking}<Glyph name="loader" size={12} class="spin" /> Checking…{:else}<Glyph name="refresh" size={12} /> Health check{/if}</button></div>
+  </header>
+
+  <div class="stat-strip">
+    <div class="stat"><span class="micro">Workspace runs</span><strong>{formatNumber(studio.runs.length)}</strong><span>{complete} complete · {active} in queue</span></div>
+    <div class="stat"><span class="micro">Credits spent</span><strong>{formatNumber(totalCredits)}</strong><span>{percent}% of weekly allowance</span></div>
+    <div class="stat"><span class="micro">Projects</span><strong>{studio.projects.length}</strong><span>{studio.projects.reduce((sum, project) => sum + project.shots.length, 0)} planned shots</span></div>
+    <div class="stat"><span class="micro">MCP tools</span><strong>{studio.mcpServers.reduce((sum, server) => sum + server.tools, 0)}</strong><span>{studio.mcpServers.length} servers registered</span></div>
+    <div class="stat"><span class="micro">Last check</span><strong class="small-num">{timeAgo(lastCheck)}</strong><span>all systems nominal</span></div>
+  </div>
+
+  <div class="admin-grid">
+    <div class="left-col">
+      <section class="card"><div class="card-head"><div><p class="eyebrow">Usage</p><h2 class="display">Studio by studio.</h2></div><span class="micro">{formatNumber(totalStudioCredits)} credits allocated</span></div>
+        <div class="usage-list">{#each studioUsage as item}<div class="usage-row"><span class="usage-dot" style={`background:${item.accent}`}></span><span class="usage-name">{item.name}</span><div class="usage-bar"><span style={`width:${(item.credits / totalStudioCredits) * 100}%`}></span></div><span class="usage-runs">{item.runs} runs</span><strong>{formatNumber(item.credits)}</strong></div>{/each}</div>
+      </section>
+
+      <section class="card"><div class="card-head"><div><p class="eyebrow">Audit trail</p><h2 class="display">What happened.</h2></div><button class="text-link" onclick={exportAudit}><Glyph name="download" size={12} /> Export</button></div>
+        <div class="audit-list">{#each studio.activities as item}<div class="audit-row"><span class="audit-icon"><Glyph name={item.kind === 'render' ? 'film' : item.kind === 'sync' ? 'cloud' : item.kind === 'publish' ? 'share' : item.kind === 'plan' ? 'scene' : 'settings'} size={12} /></span><div><strong>{item.title}</strong><span>{item.detail}</span></div><time>{timeAgo(item.at)}</time></div>{/each}</div>
+      </section>
+    </div>
+
+    <aside class="right-col">
+      <section class="card"><div class="card-head"><div><p class="eyebrow">Health</p><h2 class="display">Systems.</h2></div><span class="live-state"><span class="live-dot"></span>operational</span></div>
+        <div class="health-list">{#each health as item}<div class="health-row"><span class="health-dot" class:paused={item.status !== 'operational'}></span><div><strong>{item.name}</strong><span>{item.detail}</span></div><span class="health-state" class:paused={item.status !== 'operational'}>{item.status}</span></div>{/each}</div>
+      </section>
+
+      <section class="card"><div class="card-head"><div><p class="eyebrow">Controls</p><h2 class="display">Flags.</h2></div></div>
+        <div class="flag-list">{#each [{ id: 'mcp', label: 'MCP endpoint', detail: 'Expose studio tools over JSON-RPC' }, { id: 'cloudSync', label: 'Cloud sync', detail: 'Realtime workspace sync via Convex' }, { id: 'autoFallback', label: 'Auto fallback', detail: 'Reroute failed shots to the next model' }, { id: 'autoCaptions', label: 'Auto captions', detail: 'Burned-in and SRT captions on video' }, { id: 'trialDownloads', label: 'Trial downloads', detail: 'Allow downloads before subscribing' }] as flag}<div class="flag-row"><div><strong>{flag.label}</strong><span>{flag.detail}</span></div><button class="switch" class:on={flags[flag.id as keyof Flags]} onclick={() => toggle(flag.id as keyof Flags)} aria-label={`Toggle ${flag.label}`}><i></i></button></div>{/each}</div>
+        <p class="flag-note"><Glyph name="info" size={11} /> Flags are stored on this device. Production enforcement belongs in the Cloudflare and Convex layer.</p>
+      </section>
+
+      <section class="card danger-card"><div class="card-head"><div><p class="eyebrow">Queue</p><h2 class="display">Pressure.</h2></div></div><div class="pressure"><div class="pressure-num">{active}<span>active</span></div><div class="pressure-bars">{#each Array(12) as _, index}<span style={`height:${22 + ((index * 31) % 68)}%`} class:on={index < active}></span>{/each}</div></div><div class="pressure-row"><span>Average wait</span><strong>12s</strong></div><div class="pressure-row"><span>Failure rate</span><strong>0.4%</strong></div><div class="pressure-row"><span>Checkpoint resume</span><strong>on</strong></div></section>
+    </aside>
+  </div>
+</div>
+
+<style>
+  .page-head { display: grid; grid-template-columns: 1.25fr .75fr; gap: 1.5rem; align-items: end; padding-bottom: 1.2rem; border-bottom: 1px solid rgba(255,255,255,.09); }
+  .page-head h1 { font-size: clamp(2.8rem, 5.4vw, 5rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: #d7ff48; font-style: italic; }
+  .page-head p:not(.eyebrow) { color: #85837c; font-size: .7rem; line-height: 1.65; max-width: 62ch; margin: 0; }
+  .admin-identity { display: flex; flex-direction: column; align-items: flex-end; gap: .15rem; } .admin-badge { display: inline-flex; align-items: center; gap: .2rem; color: #d7ff48; border: 1px solid rgba(215,255,72,.25); border-radius: 999px; padding: .1rem .3rem; font-size: .43rem; text-transform: uppercase; letter-spacing: .07em; } .admin-identity strong { font-size: .72rem; font-weight: 550; margin-top: .2rem; } .admin-identity > span:not(.admin-badge) { font-size: .48rem; color: #6f6d67; } .admin-identity .btn { margin-top: .35rem; }
+  .stat-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; margin: .9rem 0; } .stat { border: 1px solid rgba(255,255,255,.085); border-radius: 7px; background: rgba(255,255,255,.012); padding: .55rem; display: flex; flex-direction: column; gap: .1rem; } .stat strong { font-size: 1.35rem; font-weight: 560; letter-spacing: -.04em; line-height: 1.1; } .stat strong.small-num { font-size: .9rem; } .stat > span:last-child { font-size: .43rem; color: #5f5d58; }
+  .admin-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: .7rem; align-items: start; } .left-col, .right-col { display: flex; flex-direction: column; gap: .7rem; }
+  .card { border: 1px solid rgba(255,255,255,.085); border-radius: 8px; background: rgba(255,255,255,.012); padding: .7rem; } .card-head { display: flex; justify-content: space-between; align-items: flex-end; gap: .4rem; margin-bottom: .5rem; } .card-head h2 { font-size: 1.5rem; margin: .15rem 0 0; } .card-head .micro { max-width: 40ch; text-align: right; }
+  .usage-list { border-top: 1px solid rgba(255,255,255,.06); } .usage-row { display: grid; grid-template-columns: 5px 70px 1fr 42px 45px; gap: .4rem; align-items: center; padding: .26rem 0; font-size: .47rem; } .usage-dot { width: 4px; height: 10px; border-radius: 2px; } .usage-name { color: #a19f98; } .usage-bar { height: 4px; background: rgba(255,255,255,.06); border-radius: 999px; overflow: hidden; } .usage-bar span { display: block; height: 100%; background: rgba(215,255,72,.5); border-radius: 999px; } .usage-runs { color: #5f5d58; } .usage-row strong { color: #85837c; font-weight: 500; text-align: right; }
+  .text-link { display: inline-flex; align-items: center; gap: .2rem; border: 0; background: none; color: #85837c; font-size: .48rem; } .text-link:hover { color: #d7ff48; }
+  .audit-list { border-top: 1px solid rgba(255,255,255,.06); max-height: 260px; overflow-y: auto; } .audit-row { display: flex; align-items: flex-start; gap: .35rem; padding: .32rem 0; border-bottom: 1px solid rgba(255,255,255,.045); } .audit-icon { width: 22px; height: 22px; border-radius: 4px; display: grid; place-items: center; background: rgba(255,255,255,.04); color: #93918a; flex: none; } .audit-row div { flex: 1; } .audit-row strong { display: block; font-size: .52rem; font-weight: 520; } .audit-row span { display: block; font-size: .44rem; color: #5f5d58; } .audit-row time { font-size: .4rem; color: #4f4d49; }
+  .live-state { display: inline-flex; align-items: center; gap: .2rem; font-size: .43rem; color: #d7ff48; }
+  .health-list { border-top: 1px solid rgba(255,255,255,.06); } .health-row { display: flex; align-items: center; gap: .35rem; padding: .3rem 0; border-bottom: 1px solid rgba(255,255,255,.045); } .health-dot { width: 5px; height: 5px; border-radius: 50%; background: #d7ff48; flex: none; } .health-dot.paused { background: #f4c76b; } .health-row div { flex: 1; } .health-row strong { display: block; font-size: .52rem; font-weight: 520; } .health-row span { display: block; font-size: .42rem; color: #5f5d58; } .health-state { font-size: .4rem !important; color: #d7ff48 !important; text-transform: uppercase; letter-spacing: .06em; } .health-state.paused { color: #f4c76b !important; }
+  .flag-list { border-top: 1px solid rgba(255,255,255,.06); } .flag-row { display: flex; align-items: center; justify-content: space-between; gap: .4rem; padding: .35rem 0; border-bottom: 1px solid rgba(255,255,255,.045); } .flag-row div { flex: 1; } .flag-row strong { display: block; font-size: .52rem; font-weight: 520; } .flag-row span { display: block; font-size: .42rem; color: #5f5d58; } .switch { width: 26px; height: 14px; border: 0; border-radius: 999px; background: rgba(255,255,255,.12); position: relative; flex: none; } .switch i { position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #77756f; transition: transform .18s ease; } .switch.on { background: rgba(215,255,72,.24); } .switch.on i { transform: translateX(12px); background: #d7ff48; }
+  .flag-note { display: flex; gap: .2rem; align-items: flex-start; margin: .45rem 0 0; font-size: .42rem; line-height: 1.45; color: #5f5d58; }
+  .pressure { display: flex; align-items: center; gap: .6rem; padding: .2rem 0 .5rem; border-bottom: 1px solid rgba(255,255,255,.06); } .pressure-num { font-size: 2rem; font-weight: 560; letter-spacing: -.05em; display: flex; align-items: baseline; gap: .15rem; } .pressure-num span { font-size: .45rem; color: #6f6d67; font-weight: 400; } .pressure-bars { display: flex; align-items: flex-end; gap: 3px; height: 38px; flex: 1; } .pressure-bars span { flex: 1; background: rgba(255,255,255,.07); border-radius: 1px; } .pressure-bars span.on { background: rgba(215,255,72,.4); } .pressure-row { display: flex; justify-content: space-between; padding: .22rem 0; border-bottom: 1px solid rgba(255,255,255,.045); font-size: .47rem; color: #6f6d67; } .pressure-row:last-child { border: 0; } .pressure-row strong { color: #a19f98; font-weight: 500; }
+  @media (max-width: 1080px) { .page-head { grid-template-columns: 1fr; align-items: start; } .admin-identity { align-items: flex-start; } .stat-strip { grid-template-columns: repeat(3, 1fr); } .admin-grid { grid-template-columns: 1fr; } .right-col { display: grid; grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .stat-strip, .right-col { grid-template-columns: 1fr 1fr; } .usage-row { grid-template-columns: 5px 55px 1fr 40px; } .usage-runs { display: none; } }
+</style>

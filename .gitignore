@@ -1,0 +1,16 @@
+.DS_Store
+node_modules
+/build
+/.svelte-kit
+/package
+/vendor
+/test-results
+/playwright-report
+.env
+.env.*
+!.env.example
+.wrangler
+.convex
+*.local
+research/upstream-notes/*.tree.json
+static/screenshots/*
