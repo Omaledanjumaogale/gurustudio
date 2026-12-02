@@ -212,6 +212,11 @@
         {/each}
       </div>
       <p class="pricing-note"><Glyph name="lock" size={13} /> Naira pricing · cards handled by Paystack · invoices for enterprise · no hidden render fees.</p>
+      <a class="referral-banner" href="/register" rel="noopener">
+        <span class="referral-banner-glyph"><Glyph name="sparkles" size={16} /></span>
+        <span class="referral-banner-text"><strong>Earn 25% every week someone you invite pays.</strong> Share your code after signing up — every renewal pays you too, automatically, across every E-WIN platform.</span>
+        <span class="referral-banner-cta">See how it works <Glyph name="arrowRight" size={13} /></span>
+      </a>
     </section>
 
     <section class="final-cta page">

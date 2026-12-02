@@ -1,0 +1,77 @@
+<script lang="ts">
+  import Logo from './Logo.svelte';
+  import Glyph from './Glyph.svelte';
+  import type { Snippet } from 'svelte';
+
+  let {
+    eyebrow = 'E-WIN ecosystem',
+    title,
+    subtitle,
+    children
+  }: { eyebrow?: string; title: string; subtitle: string; children: Snippet } = $props();
+</script>
+
+<div class="auth">
+  <section class="auth-art" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="grid"></div>
+    <div class="art-top"><Logo href="/" /><a href="/" class="back"><Glyph name="arrowLeft" size={14} /> Back to site</a></div>
+    <div class="art-copy">
+      <p class="mark">GURUSTUDIO / AGENTIC PRODUCTION OS</p>
+      <blockquote>One concept.<br /><em>Every frame, voice and cut.</em></blockquote>
+      <p class="lede">A production system for directors, brands and studios — wired to the E-WIN identity, wallet and referral network.</p>
+      <ul class="proof">
+        <li><strong>14</strong><span>studios in one console</span></li>
+        <li><strong>800+</strong><span>model routes</span></li>
+        <li><strong>25%</strong><span>continuous partner earnings</span></li>
+      </ul>
+    </div>
+    <div class="art-foot"><span>E-WIN Project ecosystem</span><span>Built in Nigeria</span><span>Workers AI</span></div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="panel-inner">
+      <div class="mobile-brand"><Logo href="/" /></div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1 class="display">{@html title}</h1>
+      <p class="sub">{subtitle}</p>
+      {@render children()}
+      <div class="panel-foot"><span>© 2026 GuruStudio</span><a href="/#pricing">Pricing</a><a href="https://ewinproject.org" target="_blank" rel="noreferrer">E-WIN Project</a><span class="secure"><Glyph name="lock" size={11} /> Encrypted sessions</span></div>
+    </div>
+  </section>
+</div>
+
+<style>
+.auth { display: grid; grid-template-columns: 1.02fr .98fr; min-height: 100dvh; background: var(--bg, #08080a); color: var(--fg, #f4f0e7); }
+.auth-art { position: relative; min-height: 100dvh; overflow: hidden; border-right: 1px solid var(--line, rgba(255,255,255,.09)); background: radial-gradient(120% 90% at 20% 10%, #142018 0%, #0a0c0a 45%, #08080a 100%); }
+.orb { position: absolute; border-radius: 50%; filter: blur(10px); opacity: .85; }
+.orb-a { width: 440px; height: 440px; right: -120px; top: -80px; background: radial-gradient(circle at 35% 30%, rgba(215,255,72,.35), rgba(53,233,173,.08) 55%, transparent 70%); }
+.orb-b { width: 520px; height: 520px; left: -200px; bottom: -220px; background: radial-gradient(circle at 50% 50%, rgba(184,161,255,.24), transparent 70%); }
+.grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(70% 60% at 50% 50%, #000 20%, transparent 85%); }
+.art-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 1.3rem 1.5rem; gap: .8rem; }
+.back { display: inline-flex; align-items: center; gap: .35rem; font-size: .68rem; color: rgba(244,240,231,.7); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: .4rem .7rem; backdrop-filter: blur(8px); min-height: 36px; }
+.back:hover { color: #fff; border-color: rgba(215,255,72,.45); }
+.art-copy { position: absolute; z-index: 2; left: clamp(1.3rem, 4vw, 3.2rem); right: clamp(1.3rem, 4vw, 3.2rem); bottom: 5.5rem; }
+.mark { font-size: .55rem; letter-spacing: .22em; color: #d7ff48; margin: 0 0 .9rem; font-weight: 650; }
+blockquote { font-family: var(--font-display, Georgia, serif); font-size: clamp(2.1rem, 3.7vw, 3.4rem); line-height: 1.03; letter-spacing: -.035em; margin: 0 0 1rem; color: #fff; }
+blockquote em { color: #d7ff48; font-style: italic; }
+.lede { max-width: 34ch; color: rgba(244,240,231,.62); font-size: .8rem; line-height: 1.65; margin: 0 0 1.4rem; }
+.proof { list-style: none; display: flex; gap: 1.4rem; padding: 1rem 0 0; margin: 0; border-top: 1px solid rgba(255,255,255,.11); flex-wrap: wrap; }
+.proof li { display: flex; flex-direction: column; gap: .15rem; }
+.proof strong { font-family: var(--font-display, Georgia, serif); font-size: 1.45rem; color: #fff; font-weight: 400; }
+.proof span { font-size: .56rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(244,240,231,.45); }
+.art-foot { position: absolute; z-index: 2; left: clamp(1.3rem, 4vw, 3.2rem); right: clamp(1.3rem, 4vw, 3.2rem); bottom: 1.3rem; display: flex; gap: 1rem; flex-wrap: wrap; font-size: .53rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(244,240,231,.38); border-top: 1px solid rgba(255,255,255,.1); padding-top: .75rem; }
+.auth-panel { display: flex; align-items: center; justify-content: center; padding: 2rem clamp(1.1rem, 5vw, 4rem); min-height: 100dvh; }
+.panel-inner { width: min(400px, 100%); }
+.mobile-brand { display: none; margin-bottom: 1.8rem; }
+.eyebrow { font-size: .56rem; letter-spacing: .16em; text-transform: uppercase; color: #d7ff48; font-weight: 650; margin: 0; }
+h1 { font-family: var(--font-display, Georgia, serif); font-size: clamp(2.3rem, 4vw, 3.2rem); line-height: 1.02; letter-spacing: -.035em; margin: .7rem 0 .65rem; color: var(--fg, #fff); font-weight: 400; }
+h1 :global(em) { color: #d7ff48; font-style: italic; }
+.sub { color: var(--muted-text, #9a978f); font-size: .78rem; line-height: 1.65; margin: 0 0 1.4rem; }
+.panel-foot { display: flex; gap: .8rem; align-items: center; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid var(--line, rgba(255,255,255,.08)); font-size: .58rem; color: var(--muted-text, #6b6860); flex-wrap: wrap; }
+.panel-foot a:hover { color: #d7ff48; }
+.secure { margin-left: auto; display: inline-flex; align-items: center; gap: .25rem; }
+@media (max-width: 900px) { .auth { grid-template-columns: 1fr; } .auth-art { display: none; } .auth-panel { min-height: 100dvh; align-items: flex-start; padding-top: max(2rem, env(safe-area-inset-top)); } .mobile-brand { display: block; } }
+@media (max-width: 380px) { .panel-foot { gap: .5rem; } .secure { margin-left: 0; } }
+</style>

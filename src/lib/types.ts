@@ -86,6 +86,19 @@ export interface RunSettings {
   key?: string;
 }
 
+export interface RunMedia {
+  id: string;
+  url: string;
+  r2Url?: string | null;
+  model: string;
+  engine: 'workers-ai' | 'remote' | 'local';
+  contentType: string;
+  bytes: number;
+  neurons?: number;
+  durationMs?: number;
+  createdAt: number;
+}
+
 export interface Run {
   id: string;
   studio: StudioSlug;
@@ -110,6 +123,7 @@ export interface Run {
   error?: string;
   note?: string;
   projectTitle?: string;
+  media?: RunMedia;
 }
 
 export interface Shot {

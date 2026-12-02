@@ -1,3 +1,27 @@
 name = "gurustudio"
 compatibility_date = "2025-10-01"
+compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = ".svelte-kit/cloudflare"
+
+# Durable storage for accounts, referrals, earnings and the media archive.
+[[d1_databases]]
+binding = "DB"
+database_name = "gurustudio-db"
+database_id = "647bf8c8-d81e-46b5-9d27-28ae325637c9"
+
+[[kv_namespaces]]
+binding = "MEDIA_KV"
+id = "8c27346e78374be0b09f22fe4221c1f1"
+
+[[r2_buckets]]
+binding = "R2_BUCKET"
+bucket_name = "gurustudio-media"
+
+# Workers AI is bound natively; images never leave Cloudflare.
+[ai]
+binding = "AI"
+
+[vars]
+CLOUDFLARE_ACCOUNT_ID = "04ca38ff81dd0f1c0cdf584db3779aee"
+APP_ORIGIN = "https://gurustudio-ewy.pages.dev"
+EWIN_PORTAL_URL = "https://ewinproject.org"

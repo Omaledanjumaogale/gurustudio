@@ -19,6 +19,7 @@ export const WORKSPACE_NAV: NavItem[] = [
 
 export const SYSTEM_NAV: NavItem[] = [
   { label: "Billing", href: "/app/billing", glyph: "billing", description: "Plan, credits and invoices" },
+  { label: "Wallet", href: "/app/wallet", glyph: "billing", description: "Referrals, earnings and payouts" },
   { label: "Settings", href: "/app/settings", glyph: "settings", description: "Workspace, sync and providers" },
   { label: "Admin", href: "/app/admin", glyph: "admin", description: "Usage, audit and controls" }
 ];

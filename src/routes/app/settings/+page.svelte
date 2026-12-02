@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { studio } from '$lib/stores/studio.svelte';
+  import { pushState, pushSupported, enablePush, disablePush, resubscribeIfStored } from '$lib/push/push';
   import { formatDate, timeAgo } from '$lib/utils/format';
   import Avatar from '$lib/components/Avatar.svelte';
   import Glyph from '$lib/components/Glyph.svelte';
@@ -26,6 +27,23 @@
   let syncing = $state(false);
   let keys = $state<Keys>({ openai: '', replicate: '', fal: '', ltx: '', elevenlabs: '' });
   let showKeys = $state<Record<keyof Keys, boolean>>({ openai: false, replicate: false, fal: false, ltx: false, elevenlabs: false });
+  let pushEnabled = $state(false);
+  let pushBusy = $state(false);
+
+  async function togglePush(): Promise<void> {
+    pushBusy = true;
+    try {
+      if (pushEnabled) {
+        await disablePush();
+        pushEnabled = false;
+        studio.toast('Notifications are off on this device.', 'info');
+      } else {
+        const result = await enablePush();
+        if (result.ok) { pushEnabled = true; studio.toast('Alerts will now reach every device.', 'success'); }
+        else studio.toast(result.error ?? 'Could not enable notifications.', 'error');
+      }
+    } finally { pushBusy = false; }
+  }
 
   const cloudStatus = $derived(studio.cloudStatus);
   const syncLive = $derived(studio.workspace.cloudSync && cloudStatus === 'live');
@@ -43,6 +61,8 @@
     profileName = studio.profile.name; email = studio.profile.email; handle = studio.profile.handle; role = studio.profile.role;
     workspaceName = studio.workspace.name; workspaceSlug = studio.workspace.slug; timezone = studio.workspace.timezone; convexUrl = studio.workspace.convexUrl;
     try { const stored = localStorage.getItem('gurustudio.providerKeys'); if (stored) keys = { ...keys, ...JSON.parse(stored) as Partial<Keys> }; } catch { /* local only */ }
+    pushEnabled = pushState() === 'granted';
+    void resubscribeIfStored();
   });
 
   function saveProfile(): void {
@@ -132,7 +152,7 @@
       {:else}
         <section class="panel"><div class="panel-head"><div><p class="eyebrow">Data & privacy</p><h2 class="display">Your work stays yours.</h2></div></div>
           <p class="panel-copy">Projects, prompts and renders live in this browser unless you connect sync. Nothing is used to train a model. Exports are always available, even on the free trial.</p>
-          <div class="privacy-list"><div class="privacy-row"><div><strong>Export workspace</strong><span>Download every project, run and setting as JSON.</span></div><button class="btn btn-ghost" onclick={exportData}><Glyph name="download" size={13} /> Export</button></div><div class="privacy-row"><div><strong>Local storage</strong><span>{studio.projects.length} projects · {studio.runs.length} runs stored on this device.</span></div><span class="ok-pill">active</span></div><div class="privacy-row"><div><strong>Training</strong><span>Your prompts and media are never used for model training.</span></div><span class="ok-pill">off</span></div></div>
+          <div class="privacy-list"><div class="privacy-row"><div><strong>Push notifications</strong><span>{pushSupported() ? (pushEnabled ? 'Alerts are on for this device — renders, queue events and referrals.' : 'Get render and earnings alerts on this device and your phone.') : 'This browser does not support push notifications.'}</span></div><button class="btn btn-ghost" disabled={pushBusy || !pushSupported()} onclick={() => void togglePush()}>{pushBusy ? 'Working…' : pushEnabled ? 'Turn off' : 'Enable'}</button></div><div class="privacy-row"><div><strong>Export workspace</strong><span>Download every project, run and setting as JSON.</span></div><button class="btn btn-ghost" onclick={exportData}><Glyph name="download" size={13} /> Export</button></div><div class="privacy-row"><div><strong>Local storage</strong><span>{studio.projects.length} projects · {studio.runs.length} runs stored on this device.</span></div><span class="ok-pill">active</span></div><div class="privacy-row"><div><strong>Training</strong><span>Your prompts and media are never used for model training.</span></div><span class="ok-pill">off</span></div></div>
           <div class="danger-zone"><p class="micro">Danger zone</p><div><div><strong>Reset this workspace</strong><span>Replaces local projects, renders and settings with the demo workspace.</span></div><button class="btn danger-btn" onclick={reset}><Glyph name="trash" size={13} /> Reset workspace</button></div></div>
           <div class="audit"><p class="micro">Recent activity</p>{#each studio.activities.slice(0, 4) as item}<div class="audit-row"><span class="audit-dot"></span><div><strong>{item.title}</strong><span>{item.detail}</span></div><time>{timeAgo(item.at)}</time></div>{/each}</div>
         </section>

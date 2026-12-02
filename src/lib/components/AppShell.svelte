@@ -3,6 +3,7 @@
   import { page } from '$app/stores';
   import { goto } from '$app/navigation';
   import { studio } from '$lib/stores/studio.svelte';
+  import { session } from '$lib/stores/session.svelte';
   import { WORKSPACE_NAV, SYSTEM_NAV, STUDIO_NAV } from '$lib/data/nav';
   import { STUDIOS } from '$lib/data/studios';
   import { formatNumber } from '$lib/utils/format';
@@ -11,6 +12,7 @@
   import CommandPalette from './CommandPalette.svelte';
   import UpgradeModal from './UpgradeModal.svelte';
   import Toasts from './Toasts.svelte';
+  import InstallPrompt from './InstallPrompt.svelte';
   import Glyph from './Glyph.svelte';
   import Logo from './Logo.svelte';
   import Avatar from './Avatar.svelte';
@@ -19,6 +21,8 @@
   let menuOpen = $state(false);
 
   const path = $derived($page.url.pathname);
+  const isAdminArea = $derived(path === '/app/admin');
+  const isSuperAdmin = $derived(session.account?.role === 'superadmin');
   const currentStudio = $derived(STUDIOS.find((item) => path === `/app/studio/${item.slug}`));
   const title = $derived(
     currentStudio ? currentStudio.name :
@@ -71,6 +75,12 @@
           <span>{studio.cloudStatus === 'live' ? 'Synced' : 'Local'}</span>
         </span>
         <a class="credits" href="/app/billing"><Glyph name="zap" size={13} /><span class="tabular">{formatNumber(Math.max(0, studio.usage.weeklyCredits - studio.usage.creditsUsed))}</span><em>credits</em></a>
+        {#if isSuperAdmin}
+          <a class="console-toggle" href={isAdminArea ? '/app' : '/app/admin'} title={isAdminArea ? 'Switch to the user dashboard' : 'Switch to the admin console'}>
+            <Glyph name={isAdminArea ? 'dashboard' : 'admin'} size={14} />
+            <span>{isAdminArea ? 'Dashboard' : 'Admin'}</span>
+          </a>
+        {/if}
         <button class="icon-btn bell" aria-label="Notifications" onclick={() => studio.toast('No new alerts. The queue is healthy.', 'info')}><Glyph name="bell" size={16} /><i></i></button>
         <button class="avatar-btn" onclick={() => void goto('/app/settings')} aria-label="Open profile settings"><Avatar name={studio.profile.name} seed={studio.profile.avatarSeed} size={32} ring /></button>
       </div>
@@ -110,6 +120,7 @@
 <CommandPalette />
 <UpgradeModal />
 <Toasts />
+<InstallPrompt />
 
 <style>
   .shell { display: flex; min-height: 100dvh; background: #08080a; }
@@ -127,6 +138,9 @@
   .sync.live { color: #d7ff48; }
   .credits { display: inline-flex; align-items: center; gap: .3rem; height: 31px; padding: 0 .6rem; border-radius: 999px; border: 1px solid rgba(215,255,72,.18); background: rgba(215,255,72,.055); color: #d7ff48; font-size: .68rem; }
   .credits em { font-style: normal; font-size: .56rem; color: #8d9a5a; }
+  .console-toggle { display: inline-flex; align-items: center; gap: .32rem; height: 31px; padding: 0 .65rem; border-radius: 999px; border: 1px solid rgba(140,120,255,.35); background: linear-gradient(135deg, rgba(140,120,255,.14), rgba(80,60,200,.08)); color: #b8a1ff; font-size: .66rem; font-weight: 600; letter-spacing: .02em; transition: box-shadow .18s ease, transform .12s ease; }
+  .console-toggle:hover { box-shadow: 0 0 16px rgba(140,120,255,.4); }
+  .console-toggle:active { transform: scale(.96); }
   .bell { position: relative; width: 33px; height: 33px; }
   .bell i { position: absolute; top: 8px; right: 8px; width: 5px; height: 5px; border-radius: 50%; background: #ff6a3d; }
   .avatar-btn { border: 0; background: none; padding: 0; border-radius: 50%; }

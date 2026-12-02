@@ -10,7 +10,9 @@ import type {
 import { hashString, uid } from '$lib/utils/random';
 import { seedFrom } from '$lib/utils/random';
 
-const STORAGE_KEY = "gurustudio.workspace.v1";
+import type { Account } from '$lib/auth/account';
+
+const STORAGE_KEY = "gurustudio.workspace.v2";
 
 export interface GenerateInput {
   studio: StudioSlug;
@@ -65,11 +67,64 @@ class StudioStore {
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
   private progressTimers = new Map<string, ReturnType<typeof setInterval>>();
   private lastSyncedAt = 0;
+private activeAccountId = '';
+
+private storageKey(): string {
+return this.activeAccountId ? `${STORAGE_KEY}.${this.activeAccountId}` : STORAGE_KEY;
+}
+
+/** Binds the local-first workspace to the authenticated E-WIN account. */
+bindAccount(account: Account): void {
+if (!browser) return;
+if (this.activeAccountId === account.id && this.ready) return;
+for (const timer of this.progressTimers.values()) clearInterval(timer);
+this.progressTimers.clear();
+this.activeAccountId = account.id;
+this.ready = false;
+let snapshot = freshState();
+try {
+const raw = localStorage.getItem(this.storageKey());
+if (raw) {
+const parsed = JSON.parse(raw) as StudioStateSnapshot;
+if (parsed && parsed.version === 1 && parsed.profile && parsed.runs) snapshot = parsed;
+}
+} catch {
+// A corrupt local snapshot is replaced by a clean studio.
+}
+this.apply(snapshot);
+this.profile = {
+...this.profile,
+id: account.id,
+name: account.name,
+email: account.email,
+handle: account.handle ?? '',
+role: account.role === 'superadmin' ? 'Founder / Super admin' : 'Member',
+plan: account.plan,
+joinedAt: account.createdAt,
+onboarded: account.onboardingSeen
+};
+this.workspace = {
+...this.workspace,
+id: this.workspace.id || `wsp_${account.id.slice(0, 8)}`,
+name: this.workspace.name || `${account.name.split(' ')[0]}'s studio`,
+slug: this.workspace.slug || (account.handle ?? account.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 20)),
+syncCode: account.ewinId
+};
+this.usage = {
+...this.usage,
+plan: account.plan,
+weeklyCredits: planFor(account.plan).credits,
+dailyCap: planFor(account.plan).dailyCap,
+trialCap: 3
+};
+this.ready = true;
+this.persist();
+}
 
   hydrate(): void {
-    if (!browser || this.ready) return;
+    if (!browser || this.ready || !this.activeAccountId) return;
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(this.storageKey());
       if (raw) {
         const parsed = JSON.parse(raw) as StudioStateSnapshot;
         if (parsed && parsed.version === 1 && parsed.profile && parsed.runs) this.apply(parsed);
@@ -121,7 +176,7 @@ class StudioStore {
     if (this.saveTimer) clearTimeout(this.saveTimer);
     this.saveTimer = setTimeout(() => {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(this.snapshot()));
+        localStorage.setItem(this.storageKey(), JSON.stringify(this.snapshot()));
       } catch {
         // Storage can be unavailable in private mode. The session keeps working.
       }
@@ -225,12 +280,63 @@ class StudioStore {
     }
     this.activity("render", `${run.title} queued`, `${model.name} · ${resolution} · ${duration}s · ${quote.credits} credits`);
     this.persist();
-    if (options.simulate !== false) this.beginSimulation(run.id);
+    if (options.simulate !== false) {
+if (input.studio === 'image' || input.studio === 'art') void this.beginAiRender(run.id);
+else this.beginSimulation(run.id);
+}
     this.toast(`${run.title} is in the render queue.`, "success");
     return run;
   }
 
-  beginSimulation(runId: string): void {
+  /**
+ * Real Workers AI generation. The signed media URL is persisted on the run, so
+ * downloads and the gallery survive a browser cache clear.
+ */
+async beginAiRender(runId: string): Promise<void> {
+if (!browser) return;
+const run = this.runs.find((item) => item.id === runId);
+if (!run) return;
+this.runs = this.runs.map((item) => item.id === runId ? { ...item, status: "rendering", progress: 12 } : item);
+this.queue = this.queue.map((job) => job.runId === runId ? { ...job, status: "running", progress: 12, eta: "Generating" } : job);
+try {
+const response = await fetch('/api/generate', {
+method: 'POST',
+headers: { 'content-type': 'application/json', accept: 'application/json' },
+body: JSON.stringify({
+prompt: run.prompt,
+studio: run.studio,
+model: run.model,
+aspect: run.aspect,
+seed: run.seed,
+title: run.title
+})
+});
+const payload = await response.json().catch(() => ({})) as {
+ok?: boolean;
+error?: string;
+media?: { id: string; url: string; r2Url?: string | null; model: string; engine: 'workers-ai' | 'remote' | 'local'; contentType: string; bytes: number; neurons?: number; durationMs?: number; createdAt: number };
+};
+if (!payload.ok || !payload.media) {
+this.toast(payload.error ? 'Live model unavailable — rendering the offline preview.' : 'Rendering the offline preview.', 'info');
+this.beginSimulation(runId);
+return;
+}
+const media = { ...payload.media, model: run.modelLabel, createdAt: payload.media.createdAt ?? Date.now() };
+this.runs = this.runs.map((item) => item.id === runId ? { ...item, status: "complete", progress: 100, media } : item);
+this.queue = this.queue.map((job) => job.runId === runId ? { ...job, status: "done", progress: 100, eta: "Ready" } : job);
+if (run.projectId) {
+this.projects = this.projects.map((project) => project.id === run.projectId ? { ...project, status: "review", updatedAt: Date.now(), coverRunId: project.coverRunId ?? run.id } : project);
+}
+this.activity("render", `${run.title} rendered`, `${run.modelLabel} · ${run.aspect} · Workers AI`);
+this.toast(`${run.title} is ready.`, "success");
+this.persist();
+} catch {
+this.toast('Live render failed — falling back to the offline preview.', 'error');
+this.beginSimulation(runId);
+}
+}
+
+beginSimulation(runId: string): void {
     if (!browser) return;
     const existing = this.progressTimers.get(runId);
     if (existing) clearInterval(existing);
@@ -515,7 +621,7 @@ class StudioStore {
   }
 
   resetWorkspace(): void {
-    if (browser) localStorage.removeItem(STORAGE_KEY);
+    if (browser) localStorage.removeItem(this.storageKey());
     this.progressTimers.forEach((timer) => clearInterval(timer));
     this.progressTimers.clear();
     this.apply(initial());

@@ -138,6 +138,13 @@
 .price-card li svg { color: #d7ff48; flex: none; margin-top: .1rem; }
 .price-card .btn { width: 100%; }
 .pricing-note { display: flex; gap: .35rem; align-items: center; justify-content: center; text-align: center; color: #66645f; font-size: .6rem; margin: 1.2rem 0 0; }
+.referral-banner { display: flex; align-items: center; gap: .9rem; max-width: 860px; margin: 1rem auto 0; padding: .85rem 1.1rem; border: 1px solid rgba(215,255,72,.25); border-radius: 12px; background: linear-gradient(120deg, rgba(215,255,72,.07), rgba(215,255,72,.02)); text-decoration: none; transition: box-shadow .2s ease, transform .15s ease; }
+.referral-banner:hover { box-shadow: 0 0 28px rgba(215,255,72,.14); transform: translateY(-1px); }
+.referral-banner-glyph { color: #d7ff48; display: grid; place-items: center; flex-shrink: 0; }
+.referral-banner-text { flex: 1; color: #b8b6ae; font-size: .68rem; line-height: 1.55; text-align: left; }
+.referral-banner-text strong { color: #d7ff48; display: block; font-size: .74rem; margin-bottom: .1rem; }
+.referral-banner-cta { color: #d7ff48; font-size: .62rem; white-space: nowrap; display: inline-flex; align-items: center; gap: .25rem; flex-shrink: 0; }
+@media (max-width: 640px) { .referral-banner { flex-direction: column; text-align: center; gap: .5rem; } .referral-banner-text { text-align: center; } }
 .final-cta { position: relative; margin-block: clamp(2rem, 6vw, 5rem) clamp(4rem, 8vw, 7rem); padding: 0; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; overflow: hidden; min-height: 440px; display: flex; align-items: center; }
 .cta-art { position: absolute; inset: 0; }
 .cta-art img { width: 100%; height: 100%; object-fit: cover; opacity: .5; }

@@ -59,7 +59,13 @@
   async function download(): Promise<void> {
     if (!studio.gateDownload()) return;
     try {
-      if (run.kind === 'image') {
+      if (run.kind === 'image' && run.media?.url) {
+        const response = await fetch(run.media.url);
+        if (!response.ok) throw new Error('The render has expired. Generate it again to download.');
+        const blob = await response.blob();
+        const extension = run.media.contentType.includes('png') ? 'png' : run.media.contentType.includes('webp') ? 'webp' : 'jpg';
+        downloadBlob(blob, `${slugify(run.title) || 'gurustudio'}-${run.seed}.${extension}`);
+      } else if (run.kind === 'image') {
         const blob = await renderArtworkPng(run);
         downloadBlob(blob, `${slugify(run.title) || 'gurustudio'}-${run.seed}.png`);
       } else if (run.kind === 'video') {

@@ -12,10 +12,10 @@
     loading?: 'lazy' | 'eager';
   } = $props();
 
-  const source = $derived(spec ? artworkDataUri(spec) : run ? artworkDataUri(specFromRun(run)) : '');
+  const source = $derived(run?.media?.url ?? (spec ? artworkDataUri(spec) : run ? artworkDataUri(specFromRun(run)) : ''));
   const label = $derived(alt || run?.title || spec?.title || 'GuruStudio artwork');
 </script>
 
 {#if source}
-  <img src={source} {alt} class={className} {loading} draggable="false" />
+  <img src={source} alt={label} class={className} {loading} draggable="false" />
 {/if}
