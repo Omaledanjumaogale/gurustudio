@@ -72,7 +72,7 @@
       {#each visible as project (project.id)}
         <article class="project-card">
           <a class="cover" href={`/app/projects/${project.id}`}>
-            <Artwork spec={projectSpec(project)} alt={project.title} />
+            <Artwork run={studio.runs.find((item) => item.id === project.coverRunId)} spec={projectSpec(project)} alt={project.title} />
             <span class="status" class:delivered={project.status === 'delivered'}>{statusLabel[project.status]}</span>
             <span class="shot-count"><Glyph name="scene" size={11} /> {project.shots.length} shots</span>
           </a>

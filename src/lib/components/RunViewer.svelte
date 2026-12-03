@@ -18,11 +18,17 @@
   let copied = $state(false);
 
   const spec = $derived(specFromRun(run));
-  const art = $derived(artworkDataUri(spec));
+  // A real render (Workers AI still) always wins over the procedural preview.
+  const art = $derived(run.media?.url ?? artworkDataUri(spec));
   const canDownload = $derived(studio.canDownload());
 
   onMount(() => {
     if (run.kind === 'audio') {
+      if (run.media?.url) {
+        // Real TTS render — stream it from KV/R2 through the signed media URL.
+        audioUrl = run.media.url;
+        return;
+      }
       try {
         const blob = scoreBlob({ seed: run.seed, duration: Math.min(run.duration || 20, 30), bpm: run.settings.bpm });
         audioUrl = URL.createObjectURL(blob);

@@ -60,7 +60,7 @@
         <article class="tile" class:wide={index % 7 === 0 && kind === 'all'} style={`--span:${run.aspect === '9:16' ? 0.72 : 1}`}>
           <div class="tile-btn">
             <button class="art-btn" onclick={() => selected = run} aria-label={`Open ${run.title}`}>
-              <div class="tile-art" style={`aspect-ratio:${ratio(run)}`}><Artwork spec={specFor(run)} alt={run.title} />
+              <div class="tile-art" style={`aspect-ratio:${ratio(run)}`}><Artwork {run} spec={specFor(run)} alt={run.title} />
                 {#if run.status !== 'complete'}<span class="status-overlay">{run.status === 'rendering' ? `${run.progress}%` : run.status}</span>{/if}
                 {#if run.kind === 'audio'}<span class="audio-orb"><Glyph name="audioWave" size={18} /></span>{/if}
                 {#if run.kind === 'video'}<span class="play-orb"><Glyph name="play" size={15} /></span>{/if}

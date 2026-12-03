@@ -151,7 +151,7 @@ function responseBytes(value: string): Uint8Array {
   return base64ToBytes(data);
 }
 
-export interface SpeechResult { bytes: Uint8Array; contentType: string; model: string }
+export interface SpeechResult { bytes: Uint8Array; contentType: string; model: string; neurons: number }
 
 export async function generateSpeech(env: MediaEnv, binding: ModelBinding, text: string, voice = 'asteria'): Promise<SpeechResult> {
   const input = { text: text.slice(0, 4000), speaker: voice };
@@ -159,7 +159,7 @@ export async function generateSpeech(env: MediaEnv, binding: ModelBinding, text:
   if (env.AI) {
     const raw = await env.AI.run(binding.id, input) as ArrayBuffer | ReadableStream;
     const bytes = raw instanceof ArrayBuffer ? new Uint8Array(raw) : new Uint8Array(await new Response(raw).arrayBuffer());
-    return { bytes, contentType: 'audio/mpeg', model: binding.id };
+    return { bytes, contentType: 'audio/mpeg', model: binding.id, neurons: 0 };
   }
   if (!accountId || !token) throw new Error('No speech provider is configured.');
   const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/${binding.id}`, {
@@ -173,7 +173,7 @@ export async function generateSpeech(env: MediaEnv, binding: ModelBinding, text:
     const payload = await response.json() as { result?: { audio?: string } };
     const encoded = payload?.result?.audio;
     if (!encoded) throw new Error('The speech model returned no audio.');
-    return { bytes: responseBytes(encoded), contentType: 'audio/mpeg', model: binding.id };
+    return { bytes: responseBytes(encoded), contentType: 'audio/mpeg', model: binding.id, neurons: 0 };
   }
-  return { bytes: new Uint8Array(await response.arrayBuffer()), contentType: type || 'audio/mpeg', model: binding.id };
+  return { bytes: new Uint8Array(await response.arrayBuffer()), contentType: type || 'audio/mpeg', model: binding.id, neurons: 0 };
 }

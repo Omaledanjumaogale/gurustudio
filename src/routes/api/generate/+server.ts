@@ -1,8 +1,11 @@
 import { json, type RequestHandler } from '@sveltejs/kit';
-import { generateImage } from '$lib/server/generate';
+import { generateImage, generateSpeech } from '$lib/server/generate';
 import { archiveItem, engineFor, serviceStatus, signMediaId } from '$lib/server/media';
 import type { MediaEnv } from '$lib/server/media';
-import { MODEL_BINDINGS, DEFAULT_IMAGE_FAMILY, dimensionsFor, extensionFor } from '$lib/media/catalog';
+import { MODEL_BINDINGS, DEFAULT_IMAGE_FAMILY, DEFAULT_SPEECH_MODEL, dimensionsFor, extensionFor } from '$lib/media/catalog';
+
+/** Studios whose output is a spoken track; everything visual falls through to images. */
+const SPEECH_STUDIOS = new Set(['voice', 'podcast']);
 
 export const prerender = false;
 
@@ -29,8 +32,11 @@ export const POST: RequestHandler = async ({ request, platform, locals }) => {
   if (prompt.length < 3) return json({ ok: false, error: 'Describe what you want to create.' }, { status: 400 });
   if (prompt.length > 1800) return json({ ok: false, error: 'Keep the prompt under 1800 characters.' }, { status: 400 });
 
-  const studio = body.studio === 'art' ? 'art' : 'image';
-  const family = body.model && MODEL_BINDINGS[body.model] ? body.model : DEFAULT_IMAGE_FAMILY;
+  const studio = body.studio ?? 'image';
+  const isSpeech = SPEECH_STUDIOS.has(studio);
+  const family = body.model && MODEL_BINDINGS[body.model]
+    ? body.model
+    : isSpeech ? DEFAULT_SPEECH_MODEL : DEFAULT_IMAGE_FAMILY;
   const binding = MODEL_BINDINGS[family];
   const { width, height } = dimensionsFor(body.aspect ?? '16:9');
   const seed = Number.isFinite(body.seed) ? Math.floor(Number(body.seed)) : Math.floor(Math.random() * 2_147_483_647);
@@ -42,7 +48,9 @@ export const POST: RequestHandler = async ({ request, platform, locals }) => {
   const started = Date.now();
   let result;
   try {
-    result = await generateImage(env, { prompt, binding, width, height, steps: 4, seed });
+    result = isSpeech
+      ? await generateSpeech(env, binding, prompt)
+      : await generateImage(env, { prompt, binding, width, height, steps: 4, seed });
   } catch (err) {
     return json({ ok: false, engine: 'local', error: err instanceof Error ? err.message : 'Generation failed', media: null }, { status: 502 });
   }
@@ -58,6 +66,7 @@ export const POST: RequestHandler = async ({ request, platform, locals }) => {
     title: body.title?.slice(0, 120) || prompt.slice(0, 80),
     model: result.model,
     engine: 'workers-ai' as const,
+    kind: isSpeech ? 'audio' : 'image',
     contentType: result.contentType,
     bytes: result.bytes.byteLength,
     aspect: body.aspect ?? '16:9',

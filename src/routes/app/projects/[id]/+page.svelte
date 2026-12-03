@@ -40,6 +40,12 @@
     return { seed: item.seed, studio: project?.studio ?? 'cinema', title: `${String(item.index + 1).padStart(2, '0')} / ${item.title}`, prompt: item.description, accent: item.accent, aspect: '16:9', kind: item.camera, label: 'SHOT' } as ArtworkSpec;
   }
 
+  /** The rendered run for a shot, when it exists — gives the board real frames. */
+  function shotRun(item: Shot): Run | undefined {
+    if (!project) return undefined;
+    return studio.runs.find((run) => run.projectId === project.id && run.title.endsWith(`Shot ${String(item.index + 1).padStart(2, '0')}`) && run.media?.url);
+  }
+
   function setStatus(value: string): void {
     if (!project) return;
     studio.updateProject(project.id, { status: value as Project['status'] });
@@ -102,7 +108,7 @@
     <nav class="crumbs"><a href="/app/projects">Projects</a><Glyph name="chevronRight" size={11} /><span class="current">{project.title}</span></nav>
 
     <header class="project-head">
-      <div class="cover"><Artwork spec={coverSpec(project)} alt={project.title} /><span class="cover-label">{getStudio(project.studio)?.shortName} / {project.genre}</span></div>
+      <div class="cover"><Artwork run={studio.runs.find((item) => item.id === project.coverRunId)} spec={coverSpec(project)} alt={project.title} /><span class="cover-label">{getStudio(project.studio)?.shortName} / {project.genre}</span></div>
       <div class="head-copy">
         <p class="eyebrow">Project / {project.id.toUpperCase()}</p>
         <h1 class="display">{project.title}</h1>
@@ -136,7 +142,7 @@
           <div class="shot-grid">
             {#each project.shots as shot (shot.id)}
               <article class="shot-card" class:generated={shot.status === 'generated'}>
-                <button class="shot-art" onclick={() => renderShot(shot)} title={`Render shot ${shot.index + 1}`}><Artwork spec={shotSpec(shot)} alt={shot.title} /><span class="shot-index">{String(shot.index + 1).padStart(2, '0')}</span><span class="shot-play"><Glyph name="play" size={14} /></span></button>
+                <button class="shot-art" onclick={() => renderShot(shot)} title={`Render shot ${shot.index + 1}`}><Artwork run={shotRun(shot)} spec={shotSpec(shot)} alt={shot.title} /><span class="shot-index">{String(shot.index + 1).padStart(2, '0')}</span><span class="shot-play"><Glyph name="play" size={14} /></span></button>
                 <div class="shot-body"><div class="shot-top"><h3>{shot.title}</h3><span class:ready={shot.status === 'generated'}>{shot.status}</span></div><p>{shot.description}</p><div class="shot-meta"><span>{shot.camera}</span><span>{shot.duration}s</span></div></div>
               </article>
             {/each}

@@ -42,6 +42,9 @@ function initial(): StudioStateSnapshot {
   return freshState();
 }
 
+/** Studios whose primary output the server can really generate today. */
+const AI_STUDIOS: ReadonlySet<string> = new Set(["image", "art", "voice", "podcast", "cinema", "marketing", "shorts", "vibe-motion", "lipsync", "body-swap", "avatars"]);
+
 const base = initial();
 
 class StudioStore {
@@ -160,7 +163,9 @@ this.persist();
     if (snapshot.workspace) this.workspace = snapshot.workspace;
     if (snapshot.usage) this.usage = snapshot.usage;
     if (snapshot.projects) this.projects = snapshot.projects;
-    if (snapshot.runs) this.runs = snapshot.runs;
+    // An empty run list falls back to the seeded studio samples so a workspace
+    // is never a bare shell; deletions persist once real runs exist.
+    if (snapshot.runs && snapshot.runs.length) this.runs = snapshot.runs;
     if (snapshot.clips) this.clips = snapshot.clips;
     if (snapshot.voices) this.voices = snapshot.voices;
     if (snapshot.avatarSets) this.avatarSets = snapshot.avatarSets;
@@ -281,9 +286,11 @@ this.persist();
     this.activity("render", `${run.title} queued`, `${model.name} · ${resolution} · ${duration}s · ${quote.credits} credits`);
     this.persist();
     if (options.simulate !== false) {
-if (input.studio === 'image' || input.studio === 'art') void this.beginAiRender(run.id);
-else this.beginSimulation(run.id);
-}
+      // Studios with a live Workers AI provider go straight to real generation;
+      // everything else follows the local simulation pipeline.
+      if (AI_STUDIOS.has(input.studio)) void this.beginAiRender(run.id);
+      else this.beginSimulation(run.id);
+    }
     this.toast(`${run.title} is in the render queue.`, "success");
     return run;
   }
