@@ -4,12 +4,16 @@
   import '@fontsource-variable/inter';
   import '@fontsource/instrument-serif/400.css';
   import '@fontsource/instrument-serif/400-italic.css';
+  import { session } from '$lib/stores/session.svelte';
   let { children } = $props();
 
   onMount(() => {
     if ('serviceWorker' in navigator && import.meta.env.PROD) {
       navigator.serviceWorker.register('/sw.js').catch(() => undefined);
     }
+    // Rebind the signed-in account on every boot — hard reloads and OAuth
+    // callbacks arrive here without going through the login form.
+    void session.load();
   });
 </script>
 

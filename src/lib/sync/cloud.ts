@@ -1,6 +1,9 @@
 import { ConvexClient } from 'convex/browser';
 import type { StudioStateSnapshot } from '$lib/types';
 
+/** Public production deployment — access control lives in the sync code. */
+const DEFAULT_CONVEX_URL = 'https://bold-heron-387.eu-west-1.convex.cloud';
+
 type Status = "off" | "connecting" | "live" | "error";
 
 interface CloudSource {
@@ -35,7 +38,7 @@ async function sha256(value: string): Promise<string> {
 }
 
 export interface CloudOptions {
-  url: string;
+  url?: string;
   code: string;
   onSnapshot: (snapshot: StudioStateSnapshot) => void;
   onStatus: (status: Status, message?: string) => void;
@@ -46,7 +49,7 @@ export async function connectCloud(options: CloudOptions): Promise<void> {
   const codeHash = await sha256(options.code.trim().toUpperCase());
   activeCodeHash = codeHash;
   options.onStatus("connecting");
-  client = new ConvexClient(options.url.replace(/\/$/, "")) as unknown as CloudClient;
+  client = new ConvexClient((options.url?.trim() || DEFAULT_CONVEX_URL).replace(/\/$/, "")) as unknown as CloudClient;
   try {
     await client.query("workspaces:getByCode", { codeHash });
     unsubscribe = client.onUpdate("workspaces:getByCode", { codeHash }, (row) => {

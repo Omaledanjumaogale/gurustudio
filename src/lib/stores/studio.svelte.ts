@@ -111,7 +111,10 @@ this.workspace = {
 id: this.workspace.id || `wsp_${account.id.slice(0, 8)}`,
 name: this.workspace.name || `${account.name.split(' ')[0]}'s studio`,
 slug: this.workspace.slug || (account.handle ?? account.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 20)),
-syncCode: account.ewinId
+syncCode: account.ewinId,
+// The production Convex deployment is the default target; a user override
+// in Settings still wins when present.
+convexUrl: this.workspace.convexUrl || 'https://bold-heron-387.eu-west-1.convex.cloud'
 };
 this.usage = {
 ...this.usage,
@@ -122,6 +125,9 @@ trialCap: 3
 };
 this.ready = true;
 this.persist();
+// Real-time cloud sync connects automatically: local (mock) data stays
+// authoritative until a cloud snapshot is newer, then it takes over.
+if (!this.workspace.cloudSync) void this.connectCloud().catch(() => undefined);
 }
 
   hydrate(): void {

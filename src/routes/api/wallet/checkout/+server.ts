@@ -1,6 +1,7 @@
 import { json, type RequestHandler } from '@sveltejs/kit';
 import { checkoutWithWallet } from '$lib/server/referrals';
 import { notifyAccount } from '$lib/server/webpush';
+import { sendMail, referralEarnedEmail } from '$lib/server/mail';
 import { PLAN_PRICES_KOBO, naira } from '$lib/identity/codes';
 import type { AppEnv } from '$lib/server/env';
 
@@ -27,11 +28,19 @@ export const POST: RequestHandler = async ({ locals, platform, request }) => {
   // devices know the instant it lands. Never blocks or fails the checkout.
   if (!result.duplicate && result.creditedKobo > 0 && result.referrerId) {
     const env = (platform?.env ?? {}) as AppEnv;
+    const sponsor = await database.prepare('SELECT email, name FROM accounts WHERE id = ?').bind(result.referrerId).first<{ email: string; name: string }>().catch(() => null);
     void notifyAccount(env, database, result.referrerId, {
       title: 'Referral earnings',
       message: `${naira(result.creditedKobo)} earned from ${locals.account.name}’s ${plan} plan.`,
       url: '/app/wallet'
     }).catch(() => undefined);
+    if (sponsor) {
+      void sendMail(env, {
+        to: sponsor.email,
+        subject: `GuruStudio — ${naira(result.creditedKobo)} referral credit`,
+        html: referralEarnedEmail(naira(result.creditedKobo), locals.account.name)
+      }).catch(() => undefined);
+    }
   }
 
   return json({

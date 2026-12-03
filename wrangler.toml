@@ -21,7 +21,9 @@ bucket_name = "gurustudio-media"
 [ai]
 binding = "AI"
 
+# Runtime configuration (secrets and URLs) is managed in the Pages project
+# settings — CLOUDFLARE_ACCOUNT_ID, APP_ORIGIN, EWIN_PORTAL_URL, GURUBOT_URL,
+# PUBLIC_CONVEX_URL, RESEND_API_KEY, AGNES_AI_*, OAuth and VAPID credentials.
+# Only the account id is pinned here; it is not secret-bearing.
 [vars]
 CLOUDFLARE_ACCOUNT_ID = "04ca38ff81dd0f1c0cdf584db3779aee"
-APP_ORIGIN = "https://gurustudio-ewy.pages.dev"
-EWIN_PORTAL_URL = "https://ewinproject.org"

@@ -1,6 +1,8 @@
 import { json, type RequestHandler } from '@sveltejs/kit';
 import { createAccount, createSession, normaliseEmail } from '$lib/server/auth';
+import { sendMail, welcomeEmail } from '$lib/server/mail';
 import { isEmailValid, normaliseReferralCode } from '$lib/identity/codes';
+import type { AppEnv } from '$lib/server/env';
 
 export const POST: RequestHandler = async ({ request, platform, cookies, url }) => {
   const env = platform?.env ?? {};
@@ -17,5 +19,13 @@ export const POST: RequestHandler = async ({ request, platform, cookies, url }) 
   if (!account) return json({ ok: false, error: 'An account already exists for that email. Try signing in.' }, { status: 409 });
   const token = await createSession(env.DB, account.id, { ua: request.headers.get('user-agent') ?? undefined });
   cookies.set('gs_session', token, { path: '/', httpOnly: true, sameSite: 'lax', secure: url.protocol === 'https:', maxAge: 60 * 60 * 24 * 30 });
+
+  // Welcome mail fails soft — a mail outage must never block signup.
+  void sendMail(env as AppEnv, {
+    to: account.email,
+    subject: 'Welcome to GuruStudio — your studio is open',
+    html: welcomeEmail(account.name, account.referral_code, account.ewin_id)
+  }).catch(() => undefined);
+
   return json({ ok: true, next: account.role === 'superadmin' ? '/app/admin' : '/app', referralCode: account.referral_code });
 };
