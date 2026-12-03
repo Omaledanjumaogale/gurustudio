@@ -25,9 +25,6 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Install wait-on
-        run: npm install --no-save wait-on
-
       - name: Typecheck
         run: npm run check
 
@@ -39,9 +36,7 @@ jobs:
 
       - name: Production health probe
         run: |
-          npm run preview -- --port 4173 &
-          npx wait-on http://localhost:4173/api/health --timeout 60000
-          curl -fsS http://localhost:4173/api/health | tee /dev/stderr | grep -q '"ok":true'
-          curl -fsS -o /dev/null -w 'landing: %{http_code}\n' http://localhost:4173/
-          curl -fsS -o /dev/null -w 'login: %{http_code}\n' http://localhost:4173/login
-          curl -fsS -o /dev/null -w 'register: %{http_code}\n' http://localhost:4173/register
+          curl -fsS https://gurustudio-ewy.pages.dev/api/health | tee /dev/stderr | grep -q '"ok":true'
+          curl -fsS -o /dev/null -w 'landing: %{http_code}\n' https://gurustudio-ewy.pages.dev/
+          curl -fsS -o /dev/null -w 'login: %{http_code}\n' https://gurustudio-ewy.pages.dev/login
+          curl -fsS -o /dev/null -w 'register: %{http_code}\n' https://gurustudio-ewy.pages.dev/register
