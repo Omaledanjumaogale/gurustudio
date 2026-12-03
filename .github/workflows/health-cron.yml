@@ -1,0 +1,24 @@
+name: Nightly health check
+
+on:
+  schedule:
+    # 03:00 UTC daily — before the Nigerian workday starts.
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Health
+        run: |
+          curl -fsS https://gurustudio-ewy.pages.dev/api/health | tee /dev/stderr | grep -q '"ok":true'
+          curl -fsS -o /dev/null -w 'landing: %{http_code}\n' https://gurustudio-ewy.pages.dev/
+          curl -fsS -o /dev/null -w 'login: %{http_code}\n' https://gurustudio-ewy.pages.dev/login
+          curl -fsS -o /dev/null -w 'register: %{http_code}\n' https://gurustudio-ewy.pages.dev/register
+          curl -fsS -o /dev/null -w 'sw: %{http_code}\n' https://gurustudio-ewy.pages.dev/sw.js
+          curl -fsS -o /dev/null -w 'manifest: %{http_code}\n' https://gurustudio-ewy.pages.dev/manifest.webmanifest
