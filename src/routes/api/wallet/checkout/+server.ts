@@ -1,6 +1,8 @@
 import { json, type RequestHandler } from '@sveltejs/kit';
 import { checkoutWithWallet } from '$lib/server/referrals';
+import { notifyAccount } from '$lib/server/webpush';
 import { PLAN_PRICES_KOBO, naira } from '$lib/identity/codes';
+import type { AppEnv } from '$lib/server/env';
 
 /**
  * The wallet checkout. Runs in simulation mode until a treasury key is bound,
@@ -20,6 +22,18 @@ export const POST: RequestHandler = async ({ locals, platform, request }) => {
     amountKobo: amount,
     receiptId
   });
+
+  // A referrer earns on every payment their downline makes — let their other
+  // devices know the instant it lands. Never blocks or fails the checkout.
+  if (!result.duplicate && result.creditedKobo > 0 && result.referrerId) {
+    const env = (platform?.env ?? {}) as AppEnv;
+    void notifyAccount(env, database, result.referrerId, {
+      title: 'Referral earnings',
+      message: `${naira(result.creditedKobo)} earned from ${locals.account.name}’s ${plan} plan.`,
+      url: '/app/wallet'
+    }).catch(() => undefined);
+  }
+
   return json({
     ...result,
     plan,

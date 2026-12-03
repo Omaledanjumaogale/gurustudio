@@ -10,34 +10,40 @@
   import type { ArtworkSpec } from '$lib/engine/artwork';
   import './landing.css';
 
+  // Hero showcase frames are real renders produced with the production Workers AI
+  // pipeline; the procedural spec stays as the instant offline fallback.
   const heroSpec: ArtworkSpec = {
     seed: 92041, studio: 'cinema', title: 'The Last Signal',
     prompt: 'A radio astronomer alone at the edge of the Atacama desert hears a voice she recognises.',
     accent: '#d7ff48', aspect: '4:5', kind: 'feature / 01', label: 'CINEMA / LTX-2'
   };
+  const heroSrc = '/renders/signal-dish.jpg';
 
   const secondSpec: ArtworkSpec = {
     seed: 64012, studio: 'shorts', title: 'After Dark',
     prompt: 'Two friends on camera, stacked, laughing in a neon Lagos night market.',
     accent: '#ff8caa', aspect: '9:16', kind: 'short / 02', label: 'SHORTS / SEEDANCE-2'
   };
+  const secondSrc = '/renders/lagos-rooftop.jpg';
 
   const thirdSpec: ArtworkSpec = {
     seed: 31772, studio: 'art', title: 'Sahara Study 04',
     prompt: 'Editorial portrait study, sun-bleached linen and gold dust.',
     accent: '#f4c76b', aspect: '1:1', kind: 'still / 03', label: 'ART / FLUX-2'
   };
+  const thirdSrc = '/renders/sahara-bottle.jpg';
 
   const presets = [
-    { label: 'Thriller feature', studio: 'cinema' as const, accent: '#d7ff48', prompt: 'A radio astronomer alone at the edge of the Atacama desert hears a voice she recognises. Slow-burn, 35mm, practical light.', title: 'The Last Signal', seed: 92041 },
-    { label: 'Two-person short', studio: 'shorts' as const, accent: '#ff8caa', prompt: 'Two friends in a neon Lagos night market. Keep both faces in frame, stack the wide shot, captions on the seam.', title: 'After Dark', seed: 64012 },
-    { label: 'Brand film', studio: 'marketing' as const, accent: '#ff6a3d', prompt: 'A perfume made from harmattan dust and orange blossom. One product truth, five placements, no voiceover.', title: 'Harmattan No. 1', seed: 28014 },
-    { label: 'Music cue', studio: 'music' as const, accent: '#b8a1ff', prompt: 'A slow, dusty afrobeat cue. 72 BPM, talking drum, warm analog bass, for the moment before a confession.', title: 'Before the Rain', seed: 77103 }
+    { label: 'Thriller feature', studio: 'cinema' as const, accent: '#d7ff48', prompt: 'A radio astronomer alone at the edge of the Atacama desert hears a voice she recognises. Slow-burn, 35mm, practical light.', title: 'The Last Signal', seed: 92041, src: '/renders/signal-face.jpg' },
+    { label: 'Two-person short', studio: 'shorts' as const, accent: '#ff8caa', prompt: 'Two friends in a neon Lagos night market. Keep both faces in frame, stack the wide shot, captions on the seam.', title: 'After Dark', seed: 64012, src: '/renders/lagos-rooftop.jpg' },
+    { label: 'Brand film', studio: 'marketing' as const, accent: '#ff6a3d', prompt: 'A perfume made from harmattan dust and orange blossom. One product truth, five placements, no voiceover.', title: 'Harmattan No. 1', seed: 28014, src: '/renders/sahara-car.jpg' },
+    { label: 'Music cue', studio: 'music' as const, accent: '#b8a1ff', prompt: 'A slow, dusty afrobeat cue. 72 BPM, talking drum, warm analog bass, for the moment before a confession.', title: 'Before the Rain', seed: 77103, src: '/renders/lowtide-vinyl.jpg' }
   ];
 
   let presetIndex = $state(0);
   const preset = $derived(presets[presetIndex]);
   const previewSpec = $derived({ seed: preset.seed, studio: preset.studio, title: preset.title, prompt: preset.prompt, accent: preset.accent, aspect: preset.studio === 'shorts' ? '9:16' : preset.studio === 'music' ? '1:1' : '16:9', kind: 'preview', label: `${preset.studio.toUpperCase()} / AGENT PREVIEW` } as ArtworkSpec);
+  const previewSrc = $derived('src' in preset ? preset.src : undefined);
 
   const steps = [
     { n: '01', name: 'Idea', copy: 'Drop a concept, a script, a novel chapter or a reference. The director agent reads intent, not just keywords.' },
@@ -84,7 +90,7 @@
 
       <div class="hero-stage animate-rise" style="animation-delay:.1s">
         <div class="stage-main art-frame grain">
-          <Artwork spec={heroSpec} loading="eager" alt="The Last Signal — cinematic still" />
+          <Artwork spec={heroSpec} src={heroSrc} loading="eager" alt="The Last Signal — cinematic still" />
           <div class="stage-ui">
             <span class="ui-chip"><span class="live-dot"></span> shot 04 / 18</span>
             <span class="ui-chip mono">00:00:14:08</span>
@@ -92,8 +98,8 @@
           <div class="stage-caption"><span>An astronomer listens.</span><span>35mm · 2.39:1 · Dolby</span></div>
         </div>
         <div class="stage-side">
-          <div class="mini-card art-frame"><Artwork spec={secondSpec} alt="After Dark short" /><span>SHORT / 9:16</span></div>
-          <div class="mini-card square art-frame"><Artwork spec={thirdSpec} alt="Sahara Study" /><span>ART / 1:1</span></div>
+          <div class="mini-card art-frame"><Artwork spec={secondSpec} src={secondSrc} alt="After Dark short" /><span>SHORT / 9:16</span></div>
+          <div class="mini-card square art-frame"><Artwork spec={thirdSpec} src={thirdSrc} alt="Sahara Study" /><span>ART / 1:1</span></div>
         </div>
         <div class="float-card float-a"><span class="glyph-box"><Glyph name="sparkles" size={15} /></span><div><strong>Agent plan ready</strong><span>18 shots · 6 locations · ₦0 render spend</span></div></div>
         <div class="float-card float-b"><span class="glyph-box acid"><Glyph name="audioWave" size={15} /></span><div><strong>Sound synced</strong><span>Dialogue + score + ambience</span></div></div>
@@ -130,7 +136,7 @@
           </div>
         </div>
         <div class="lab-preview art-frame grain">
-          <Artwork spec={previewSpec} alt={`${preset.title} preview`} />
+          <Artwork spec={previewSpec} src={previewSrc} alt={`${preset.title} preview`} />
           <div class="preview-meta"><div><span class="micro">Preview</span><strong>{preset.title}</strong></div><span class="preview-cost">est. 284 credits</span></div>
           <div class="preview-badge"><Glyph name="sparkles" size={13} /> {preset.label}</div>
         </div>
@@ -220,7 +226,7 @@
     </section>
 
     <section class="final-cta page">
-      <div class="cta-art art-frame"><Artwork spec={{ ...heroSpec, seed: 55188, title: 'Northstar', prompt: 'A studio at the edge of the world.', aspect: '16:9' }} alt="Northstar studio" /></div>
+      <div class="cta-art art-frame"><Artwork spec={{ ...heroSpec, seed: 55188, title: 'Northstar', prompt: 'A studio at the edge of the world.', aspect: '16:9' }} src="/renders/signal-dish-dawn.jpg" alt="Northstar studio" /></div>
       <div class="cta-copy"><p class="eyebrow">The next production</p><h2 class="display">Your idea is already<br /><em>in pre-production.</em></h2><p>Open the studio, type the first line, and watch a plan assemble itself. Three outputs free — no card, no watermark on previews.</p><div class="cta-actions"><a href="/app" class="btn btn-acid btn-lg">Enter GuruStudio <Glyph name="arrowUpRight" size={16} /></a><a href="/login" class="btn btn-ghost btn-lg">Sign in</a></div></div>
     </section>
   </main>
