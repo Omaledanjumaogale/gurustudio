@@ -18,6 +18,8 @@ export interface Account {
   onboardingSeen: boolean;
   hasPassword: boolean;
   providers: string[];
+  /** When the current paid plan expires (latest receipt + 7 days). */
+  renewsAt?: number | null;
 }
 
 export interface ReferralVerification {

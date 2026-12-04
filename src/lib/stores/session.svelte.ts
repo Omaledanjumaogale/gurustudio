@@ -33,11 +33,14 @@ class SessionStore {
     this.loading = true;
     try {
       const response = await fetch('/api/auth/me', { headers: { accept: 'application/json' } });
-      const payload = (await response.json()) as { account?: Account | null };
+      const payload = (await response.json()) as { account?: Account | null; renewsAt?: number | null; planExpired?: boolean };
       this.account = payload.account ?? null;
       this.loaded = true;
       if (this.account) {
-        studio.bindAccount(this.account);
+        studio.bindAccount(this.account, payload.renewsAt ?? null);
+        if (payload.planExpired) {
+          studio.toast('Your plan week ended — renew to keep downloads unlocked.', 'info');
+        }
         this.applyTheme(this.account.theme === 'light' ? 'light' : 'dark');
       }
     } catch {

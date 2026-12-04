@@ -44,7 +44,7 @@
       // Real checkout — writes the receipt, activates the plan and credits the referrer.
       const response = await fetch('/api/wallet/checkout', {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ plan: plan.id === 'basic' ? 'basic' : 'studio' })
+        body: JSON.stringify({ plan: plan.id })
       }).catch(() => null);
       const payload = response ? (await response.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string } : {};
       if (!response?.ok || !payload.ok) { studio.toast(payload.error ?? 'Checkout failed — try again.', 'error'); return; }

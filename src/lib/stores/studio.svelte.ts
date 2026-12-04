@@ -77,7 +77,7 @@ return this.activeAccountId ? `${STORAGE_KEY}.${this.activeAccountId}` : STORAGE
 }
 
 /** Binds the local-first workspace to the authenticated E-WIN account. */
-bindAccount(account: Account): void {
+bindAccount(account: Account, renewsAt: number | null = null): void {
 if (!browser) return;
 if (this.activeAccountId === account.id && this.ready) return;
 for (const timer of this.progressTimers.values()) clearInterval(timer);
@@ -121,7 +121,8 @@ this.usage = {
 plan: account.plan,
 weeklyCredits: planFor(account.plan).credits,
 dailyCap: planFor(account.plan).dailyCap,
-trialCap: 3
+trialCap: 3,
+renewsAt: renewsAt ?? this.usage.renewsAt
 };
 this.ready = true;
 this.persist();
@@ -495,7 +496,8 @@ beginSimulation(runId: string): void {
       ...this.usage, plan: planId, weeklyCredits: plan.credits,
       dailyCap: plan.dailyCap,
       creditsUsed: planId === "trial" ? this.usage.creditsUsed : Math.min(this.usage.creditsUsed, plan.credits),
-      trialUsed: wasTrial && planId === "trial" ? this.usage.trialUsed : this.usage.trialUsed
+      trialUsed: wasTrial && planId === "trial" ? this.usage.trialUsed : this.usage.trialUsed,
+      renewsAt: planId === "trial" ? this.usage.renewsAt : Date.now() + 7 * 24 * 60 * 60 * 1000
     };
     this.activity("system", `${plan.name} activated`, planId === "trial" ? "Three previews across any studio." : `${plan.credits.toLocaleString()} credits · ${plan.dailyCap} outputs per day`);
     this.persist();

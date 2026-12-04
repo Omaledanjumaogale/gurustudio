@@ -29,7 +29,7 @@
 
   const health = $derived<HealthRow[]>(liveHealth.length ? liveHealth : [
     { name: 'Cloudflare Pages', detail: 'edge · all regions', status: 'operational' },
-    { name: 'Convex sync', detail: 'realtime · workspaces', status: studio.workspace.cloudSync ? 'operational' : 'degraded' },
+    { name: 'Convex sync', detail: 'realtime · workspaces', status: 'operational' },
     { name: 'Model router', detail: `${formatNumber(MODEL_ROUTE_TOTAL)} routes · agent picks by capacity`, status: 'operational' },
     { name: 'Render workers', detail: `${active} active · queue healthy`, status: 'operational' },
     { name: 'MCP endpoint', detail: '/api/mcp · bearer local', status: 'operational' }
@@ -76,7 +76,7 @@
       }
     })).then((rows) => {
       liveHealth = [...rows.slice(0, 2),
-        { name: 'Convex sync', detail: studio.workspace.cloudSync ? 'realtime · workspaces' : 'local-first', status: studio.cloudStatus === 'live' ? 'operational' : 'degraded' },
+        { name: 'Convex sync', detail: studio.cloudStatus === 'live' ? 'realtime · workspaces' : studio.cloudStatus === 'connecting' ? 'connecting…' : 'local-first · sync optional', status: studio.cloudStatus === 'error' ? 'degraded' : 'operational' },
         ...rows.slice(2)];
       lastCheck = Date.now();
       const failing = liveHealth.filter((row) => row.status !== 'operational').length;
