@@ -27,19 +27,19 @@
 </footer>
 
 <style>
-  .footer { border-top: 1px solid rgba(255,255,255,.08); background: linear-gradient(180deg, #08080a, #0a0a0d); padding-top: 3.5rem; overflow: hidden; }
+  .footer { border-top: 1px solid var(--border); background: linear-gradient(180deg, var(--color-ink), var(--color-ink-2)); padding-top: 3.5rem; overflow: hidden; }
   .foot-top { display: grid; grid-template-columns: 1.1fr 1.4fr; gap: 3rem; padding-bottom: 2.5rem; }
-  .brand-col p { max-width: 38ch; color: #85837c; font-size: .78rem; line-height: 1.6; margin: 1rem 0 1.1rem; }
-  .status-chip { display: inline-flex; align-items: center; gap: .4rem; font-size: .62rem; color: #9b9992; border: 1px solid rgba(255,255,255,.09); border-radius: 999px; padding: .3rem .55rem; }
+  .brand-col p { max-width: 38ch; color: var(--text-muted); font-size: .78rem; line-height: 1.6; margin: 1rem 0 1.1rem; }
+  .status-chip { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; color: var(--text-secondary); border: 1px solid var(--border); border-radius: 999px; padding: .3rem .55rem; }
   .foot-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
   .foot-links > div { display: flex; flex-direction: column; gap: .55rem; }
   .foot-links .micro { margin: 0 0 .3rem; }
-  .foot-links a { font-size: .72rem; color: #8d8b84; }
-  .foot-links a:hover { color: #d7ff48; }
-  .foot-bottom { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid rgba(255,255,255,.07); font-size: .62rem; color: #66645f; flex-wrap: wrap; }
+  .foot-links a { font-size: .94rem; color: #8d8b84; }
+  .foot-links a:hover { color: var(--acid-text); }
+  .foot-bottom { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--border); font-size: .85rem; color: #66645f; flex-wrap: wrap; }
   .foot-bottom div { display: flex; gap: 1.2rem; }
-  .big-word { display: flex; align-items: flex-start; gap: .3rem; font-family: var(--font-display); font-size: clamp(4rem, 14vw, 13rem); line-height: .72; letter-spacing: -.05em; color: rgba(255,255,255,.045); margin: 1rem 0 -.1em; white-space: nowrap; }
+  .big-word { display: flex; align-items: flex-start; gap: .3rem; font-family: var(--font-display); font-size: clamp(4rem, 14vw, 13rem); line-height: .72; letter-spacing: -.05em; color: var(--surface); margin: 1rem 0 -.1em; white-space: nowrap; }
   .big-word span { color: rgba(215,255,72,.07); }
-  .big-word :global(svg) { color: #d7ff48; opacity: .4; margin-top: .5rem; }
+  .big-word :global(svg) { color: var(--acid-text); opacity: .4; margin-top: .5rem; }
   @media (max-width: 760px) { .foot-top { grid-template-columns: 1fr; gap: 2rem; } .foot-links { gap: 1rem; } .big-word { font-size: 22vw; } }
 </style>

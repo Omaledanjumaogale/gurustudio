@@ -77,7 +77,7 @@ return this.activeAccountId ? `${STORAGE_KEY}.${this.activeAccountId}` : STORAGE
 }
 
 /** Binds the local-first workspace to the authenticated E-WIN account. */
-bindAccount(account: Account, renewsAt: number | null = null): void {
+bindAccount(account: Account): void {
 if (!browser) return;
 if (this.activeAccountId === account.id && this.ready) return;
 for (const timer of this.progressTimers.values()) clearInterval(timer);
@@ -121,8 +121,7 @@ this.usage = {
 plan: account.plan,
 weeklyCredits: planFor(account.plan).credits,
 dailyCap: planFor(account.plan).dailyCap,
-trialCap: 3,
-renewsAt: renewsAt ?? this.usage.renewsAt
+trialCap: 3
 };
 this.ready = true;
 this.persist();
@@ -496,12 +495,26 @@ beginSimulation(runId: string): void {
       ...this.usage, plan: planId, weeklyCredits: plan.credits,
       dailyCap: plan.dailyCap,
       creditsUsed: planId === "trial" ? this.usage.creditsUsed : Math.min(this.usage.creditsUsed, plan.credits),
-      trialUsed: wasTrial && planId === "trial" ? this.usage.trialUsed : this.usage.trialUsed,
-      renewsAt: planId === "trial" ? this.usage.renewsAt : Date.now() + 7 * 24 * 60 * 60 * 1000
+      trialUsed: wasTrial && planId === "trial" ? this.usage.trialUsed : this.usage.trialUsed
     };
     this.activity("system", `${plan.name} activated`, planId === "trial" ? "Three previews across any studio." : `${plan.credits.toLocaleString()} credits · ${plan.dailyCap} outputs per day`);
     this.persist();
     this.toast(`${plan.name} is now your plan.`, "success");
+  }
+
+  /** Wallet top-up: credits stack on the existing balance, never reset it. */
+  topUpCredits(planId: PlanId, credits: number): void {
+    const plan = planFor(planId);
+    this.profile = { ...this.profile, plan: planId };
+    this.usage = {
+      ...this.usage,
+      plan: planId,
+      weeklyCredits: planId === "trial" ? this.usage.weeklyCredits : this.usage.weeklyCredits + credits,
+      dailyCap: Math.max(this.usage.dailyCap, plan.dailyCap),
+      trialUsed: this.usage.plan === "trial" && planId !== "trial" ? this.usage.trialUsed : this.usage.trialUsed
+    };
+    this.activity("system", `${credits.toLocaleString()} credits loaded`, `${plan.name} pack · credits never expire`);
+    this.persist();
   }
 
   canDownload(): boolean {

@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-display: 'Sora Variable', 'Sora', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --color-ink: #08080a;
   --color-ink-2: #0c0c0f;
@@ -27,7 +27,77 @@
   color-scheme: dark;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
+
+  /* Semantic theme tokens. Dark values mirror the original hand-written
+     colors so dark mode is unchanged; html.light remaps them for contrast. */
+  --text-primary: #f4f0e7;
+  --text-secondary: #b8b5ad;
+  --text-muted: #a8a69e;
+  --text-faint: #8f8d86;
+  --border: rgba(255, 255, 255, .1);
+  --border-strong: rgba(255, 255, 255, .22);
+  --border-soft: rgba(255, 255, 255, .06);
+  --surface-soft: rgba(255, 255, 255, .016);
+  --surface: rgba(255, 255, 255, .04);
+  --surface-strong: rgba(255, 255, 255, .82);
+  --glass: rgba(8, 8, 10, .76);
+  --scrim: rgba(8, 8, 10, .56);
+  --scrim-soft: rgba(8, 8, 10, .25);
+  --backdrop: rgba(3, 3, 5, .66);
+  --acid-text: #d7ff48;
 }
+
+html.light {
+  color-scheme: light;
+  --color-ink: #f7f7f3;
+  --color-ink-2: #fdfdfb;
+  --color-panel: #ffffff;
+  --color-panel-2: #f0f0ea;
+  --color-line: rgba(10, 10, 5, 0.12);
+  --color-line-strong: rgba(10, 10, 5, 0.22);
+  --color-bone: #16180f;
+  --color-muted: #5c5b52;
+
+  /* Light remap for the same semantic tokens — WCAG-safe on the paper bg. */
+  --text-primary: #141610;
+  --text-secondary: #3d3c34;
+  --text-muted: #4a4940;
+  --text-faint: #63615a;
+  --border: rgba(10, 10, 5, .17);
+  --border-strong: rgba(10, 10, 5, .38);
+  --border-soft: rgba(10, 10, 5, .1);
+  --surface-soft: rgba(10, 10, 5, .028);
+  --surface: rgba(10, 10, 5, .055);
+  --surface-strong: rgba(10, 10, 5, .82);
+  --glass: rgba(250, 250, 247, .86);
+  --scrim: rgba(10, 10, 5, .35);
+  --scrim-soft: rgba(10, 10, 5, .16);
+  --backdrop: rgba(235, 235, 228, .6);
+  --acid-text: #55700e;
+}
+
+/* ── Light theme ─────────────────────────────────────────────────────────
+   Remaps the design tokens, then tints the glass surfaces that components
+   hardcode as rgba(255,255,255,*). Everything keyed off the tokens flips
+   automatically; the rest is covered by the overrides below. */
+html.light {
+  color-scheme: light;
+  --color-ink: #f4f4ef;
+  --color-ink-2: #fbfbf8;
+  --color-panel: #ffffff;
+  --color-panel-2: #f2f2ec;
+  --color-line: rgba(10, 10, 5, 0.12);
+  --color-line-strong: rgba(10, 10, 5, 0.22);
+  --color-bone: #16180f;
+  --color-muted: #5d5c53;
+}
+
+html.light body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+html.light body::before { opacity: .04; }
+html.light ::selection { background: #141610; color: #f4f4ef; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -74,12 +144,14 @@ button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
 img, video, canvas { max-width: 100%; }
 
 /* ---------- type ---------- */
+html { font-size: 17px; }
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: .96;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
+.display em { font-style: normal; color: var(--acid-text); font-weight: inherit; }
 
 .eyebrow {
   display: inline-flex;
@@ -87,7 +159,7 @@ img, video, canvas { max-width: 100%; }
   gap: .5rem;
   font-size: .67rem;
   line-height: 1;
-  font-weight: 600;
+  font-weight: 640;
   letter-spacing: .17em;
   text-transform: uppercase;
   color: var(--color-muted);
@@ -148,7 +220,7 @@ img, video, canvas { max-width: 100%; }
   background: rgba(255,255,255,.04);
   color: var(--color-bone);
   font-size: .82rem;
-  font-weight: 560;
+  font-weight: 620;
   line-height: 1;
   white-space: nowrap;
   transition: background .2s ease, border-color .2s ease, transform .2s ease, opacity .2s ease;
@@ -230,7 +302,7 @@ img, video, canvas { max-width: 100%; }
 textarea.field { resize: vertical; min-height: 104px; line-height: 1.55; }
 select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #8b8a84 50%), linear-gradient(135deg, #8b8a84 50%, transparent 50%); background-position: calc(100% - 17px) 19px, calc(100% - 12px) 19px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 2.2rem; }
 
-.label { display: block; margin-bottom: .45rem; font-size: .7rem; font-weight: 560; letter-spacing: .04em; color: #b4b2ab; }
+.label { display: block; margin-bottom: .45rem; font-size: .7rem; font-weight: 620; letter-spacing: .04em; color: #b4b2ab; }
 
 .switch {
   position: relative;

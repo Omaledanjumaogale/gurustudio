@@ -11,7 +11,7 @@
     RefreshCw, Rocket, Scan, ScanFace, ScanLine, Scissors, Search, Send, Settings, Share2, ShieldCheck,
     Sliders, SlidersHorizontal, Smartphone, Sparkles, Spline, Square, Star, Timer, Trash2,
     TrendingUp, TriangleAlert, Upload, User, Users, UsersRound, Volume2, VolumeX, Wand, WandSparkles,
-    Waves, Workflow, X, Zap, Megaphone, Gift
+    Waves, Workflow, X, Zap, Megaphone, Gift, Sun, Moon
   } from 'lucide-svelte';
   type IconComponent = typeof Sparkles;
 
@@ -36,7 +36,8 @@
     scene: LayoutTemplate, sliders2: Sliders, audioWave: AudioWaveform, folderOpen: FolderOpen,
     listChecks: ListChecks, message: MessageSquare, panelClose: PanelLeftClose, panelOpen: PanelRightClose,
     ellipsis: EllipsisVertical, arrowDown: ArrowDownToLine, fileImage: FileImage, orbit: Orbit,
-    sparkle: Sparkles, gift: Gift, gallery2: GalleryVerticalEnd, grid2: Grid2x2, spline: Spline, scanLine: ScanLine
+    sparkle: Sparkles, gift: Gift, gallery2: GalleryVerticalEnd, grid2: Grid2x2, spline: Spline, scanLine: ScanLine,
+    sun: Sun, moon: Moon
   };
 
   let { name = 'sparkles', size = 18, strokeWidth = 1.8, class: className = '' }: {

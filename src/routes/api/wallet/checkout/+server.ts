@@ -24,6 +24,18 @@ export const POST: RequestHandler = async ({ locals, platform, request }) => {
     receiptId
   });
 
+  // Credits are wallet money: each payment stacks on top of the existing
+  // balance instead of resetting a weekly window.
+  if (!result.duplicate) {
+    const minted = plan === 'enterprise' ? 20_000 : plan === 'basic' ? 5_000 : 0;
+    if (minted > 0) {
+      await database
+        .prepare('UPDATE accounts SET credits = credits + ?, plan = ?, updated_at = ? WHERE id = ?')
+        .bind(minted, plan, Date.now(), locals.account.id)
+        .run();
+    }
+  }
+
   // A referrer earns on every payment their downline makes — let their other
   // devices know the instant it lands. Never blocks or fails the checkout.
   if (!result.duplicate && result.creditedKobo > 0 && result.referrerId) {
@@ -52,7 +64,7 @@ export const POST: RequestHandler = async ({ locals, platform, request }) => {
     message: result.duplicate
       ? 'This receipt was already processed.'
       : result.creditedKobo > 0
-        ? `Payment received. ${naira(result.creditedKobo)} credited to your referrer.`
-        : 'Payment received. Your plan is now active.'
+        ? `Payment received. Credits loaded and ${naira(result.creditedKobo)} credited to your referrer.`
+        : 'Payment received. Credits loaded to your wallet.'
   });
 };

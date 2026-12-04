@@ -98,44 +98,44 @@
 </section>
 
 <style>
-  .music-panel { border: 1px solid rgba(255,255,255,.1); border-radius: 11px; background: rgba(255,255,255,.017); padding: clamp(.9rem, 2vw, 1.25rem); margin-top: 1rem; }
+  .music-panel { border: 1px solid var(--border); border-radius: 11px; background: var(--surface-soft); padding: clamp(.9rem, 2vw, 1.25rem); margin-top: 1rem; }
   .panel-head { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.5rem; align-items: end; margin-bottom: 1rem; }
   .panel-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin: .35rem 0 0; }
-  .panel-head h2 em { color: #d7ff48; font-style: italic; }
-  .panel-head > p { margin: 0 0 .2rem; color: #85837c; font-size: .68rem; line-height: 1.6; max-width: 48ch; }
+  .panel-head h2 em { color: var(--acid-text); font-style: italic; }
+  .panel-head > p { margin: 0 0 .2rem; color: var(--text-muted); font-size: .9rem; line-height: 1.6; max-width: 48ch; }
   .music-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; align-items: start; }
-  textarea { width: 100%; border: 1px solid rgba(255,255,255,.1); border-radius: 6px; background: rgba(0,0,0,.18); color: #dedbd3; font-size: .64rem; line-height: 1.55; padding: .5rem; resize: vertical; font-family: inherit; outline: 0; }
+  textarea { width: 100%; border: 1px solid var(--border); border-radius: 6px; background: rgba(0,0,0,.18); color: var(--text-primary); font-size: .86rem; line-height: 1.55; padding: .5rem; resize: vertical; font-family: inherit; outline: 0; }
   textarea:focus { border-color: rgba(184,161,255,.4); }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-top: .6rem; }
   .form-row label, .slider-row { display: flex; flex-direction: column; gap: .2rem; }
-  .form-row select { border: 1px solid rgba(255,255,255,.1); background: #141418; color: #dedbd3; border-radius: 5px; font-size: .58rem; padding: .32rem; }
+  .form-row select { border: 1px solid var(--border); background: var(--color-panel); color: var(--text-primary); border-radius: 5px; font-size: .81rem; padding: .32rem; }
   .slider-row { margin-top: .6rem; }
   .slider-row > div { display: flex; justify-content: space-between; align-items: baseline; }
-  .slider-row strong { font-size: .72rem; color: #dedbd3; font-weight: 550; }
-  .slider-row strong em { font-style: normal; font-size: .5rem; color: #6f6d67; }
+  .slider-row strong { font-size: .94rem; color: var(--text-primary); font-weight: 610; }
+  .slider-row strong em { font-style: normal; font-size: .5rem; color: var(--text-faint); }
   .slider-row input { accent-color: #b8a1ff; width: 100%; }
-  .label span { color: #5f5d58; text-transform: none; letter-spacing: 0; }
+  .label span { color: var(--text-faint); text-transform: none; letter-spacing: 0; }
   .compose { width: 100%; margin-top: .7rem; }
-  .cost { display: flex; align-items: center; gap: .2rem; justify-content: center; margin: .4rem 0 0; font-size: .5rem; color: #5f5d58; }
-  .music-stage { border: 1px solid rgba(255,255,255,.08); border-radius: 8px; background: rgba(0,0,0,.14); padding: .8rem; min-height: 360px; }
+  .cost { display: flex; align-items: center; gap: .2rem; justify-content: center; margin: .4rem 0 0; font-size: .5rem; color: var(--text-faint); }
+  .music-stage { border: 1px solid var(--border); border-radius: 8px; background: rgba(0,0,0,.14); padding: .8rem; min-height: 360px; }
   .track-card { display: flex; flex-direction: column; gap: .5rem; }
   .cover { position: relative; aspect-ratio: 1; max-height: 230px; border-radius: 5px; overflow: hidden; }
   .cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .cover-tag { position: absolute; top: .4rem; left: .4rem; display: inline-flex; align-items: center; gap: .2rem; font-size: .45rem; letter-spacing: .08em; text-transform: uppercase; color: #0b0d05; background: #b8a1ff; border-radius: 2px; padding: .15rem .28rem; }
-  .track-info h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; margin: .1rem 0 .1rem; }
-  .track-info span { font-size: .55rem; color: #85837c; }
+  .cover-tag { position: absolute; top: .4rem; left: .4rem; display: inline-flex; align-items: center; gap: .2rem; font-size: .73rem; letter-spacing: .08em; text-transform: uppercase; color: #0b0d05; background: #b8a1ff; border-radius: 2px; padding: .15rem .28rem; }
+  .track-info h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; margin: .1rem 0 .1rem; }
+  .track-info span { font-size: .79rem; color: var(--text-muted); }
   audio { width: 100%; height: 32px; filter: invert(1) hue-rotate(180deg) saturate(.4); opacity: .75; }
   .track-actions { display: flex; gap: .35rem; } .track-actions .btn:last-child { flex: 1; }
   .track-bars { display: flex; align-items: flex-end; gap: 2px; height: 44px; margin-top: .5rem; opacity: .6; }
   .track-bars span { flex: 1; background: rgba(184,161,255,.22); border-radius: 1px; }
   .track-bars span.on { background: rgba(184,161,255,.7); }
   .music-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 330px; padding: 1rem; }
-  .vinyl { position: relative; width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: repeating-radial-gradient(circle, #16161b 0 2px, #101014 2px 4px); border: 1px solid rgba(255,255,255,.1); color: #b8a1ff; margin-bottom: .8rem; }
+  .vinyl { position: relative; width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: repeating-radial-gradient(circle, var(--color-panel-2) 0 2px, var(--color-panel) 2px 4px); border: 1px solid var(--border); color: #b8a1ff; margin-bottom: .8rem; }
   .vinyl span { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #08080a; border: 1px solid rgba(184,161,255,.25); }
-  .music-empty h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; margin: 0 0 .35rem; }
-  .music-empty p { margin: 0; max-width: 42ch; color: #77756f; font-size: .6rem; line-height: 1.6; }
+  .music-empty h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; margin: 0 0 .35rem; }
+  .music-empty p { margin: 0; max-width: 42ch; color: var(--text-muted); font-size: .6rem; line-height: 1.6; }
   .mood-chips { display: flex; gap: .25rem; flex-wrap: wrap; justify-content: center; margin-top: .8rem; }
-  .mood-chips button { border: 1px solid rgba(255,255,255,.08); background: none; border-radius: 999px; color: #85837c; font-size: .5rem; padding: .2rem .4rem; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mood-chips button { border: 1px solid var(--border); background: none; border-radius: 999px; color: var(--text-muted); font-size: .5rem; padding: .2rem .4rem; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mood-chips button:hover { color: #b8a1ff; border-color: rgba(184,161,255,.3); }
   @media (max-width: 880px) { .panel-head, .music-grid { grid-template-columns: 1fr; gap: .8rem; } }
 </style>

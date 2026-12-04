@@ -49,12 +49,12 @@
 <style>
   .a2hs-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(4,5,4,.62); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 1.2rem; }
   .a2hs { position: relative; width: min(360px, 100%); background: #101210; border: 1px solid rgba(215,255,72,.22); border-radius: 16px; padding: 1.5rem 1.3rem 1.2rem; text-align: center; box-shadow: 0 30px 70px -30px rgba(0,0,0,.8), 0 0 40px rgba(215,255,72,.08); }
-  .close { position: absolute; top: .6rem; right: .6rem; background: transparent; border: 0; color: #6f6d67; cursor: pointer; padding: .3rem; }
-  .mark { width: 52px; height: 52px; margin: 0 auto .8rem; border-radius: 14px; background: rgba(215,255,72,.1); border: 1px solid rgba(215,255,72,.3); display: grid; place-items: center; color: #d7ff48; }
-  h2 { font-size: 1.05rem; margin: 0 0 .3rem; color: #f4f0e7; }
-  p { font-size: .72rem; color: #85837c; margin: 0 0 1rem; line-height: 1.5; }
+  .close { position: absolute; top: .6rem; right: .6rem; background: transparent; border: 0; color: var(--text-faint); cursor: pointer; padding: .3rem; }
+  .mark { width: 52px; height: 52px; margin: 0 auto .8rem; border-radius: 14px; background: rgba(215,255,72,.1); border: 1px solid rgba(215,255,72,.3); display: grid; place-items: center; color: var(--acid-text); }
+  h2 { font-size: 1.05rem; margin: 0 0 .3rem; color: var(--text-primary); }
+  p { font-size: .94rem; color: var(--text-muted); margin: 0 0 1rem; line-height: 1.5; }
   ol { list-style: none; margin: 0 0 1.1rem; padding: 0; text-align: left; display: flex; flex-direction: column; gap: .55rem; }
-  li { display: flex; align-items: center; gap: .55rem; font-size: .72rem; color: #d8d5cc; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.06); border-radius: 8px; padding: .55rem .7rem; }
-  .glyph-inline { color: #d7ff48; display: grid; place-items: center; flex-shrink: 0; }
+  li { display: flex; align-items: center; gap: .55rem; font-size: .94rem; color: #d8d5cc; background: var(--surface); border: 1px solid var(--border-soft); border-radius: 8px; padding: .55rem .7rem; }
+  .glyph-inline { color: var(--acid-text); display: grid; place-items: center; flex-shrink: 0; }
   .done { width: 100%; background: #d7ff48; border: 0; border-radius: 8px; padding: .6rem; font-weight: 700; font-size: .8rem; color: #0a0c08; cursor: pointer; }
 </style>

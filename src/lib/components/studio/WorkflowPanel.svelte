@@ -14,7 +14,7 @@
     { id: 'render', name: 'Render', role: 'Route every shot to the best model', tools: '960 routes', accent: '#b8a1ff', on: true },
     { id: 'sound', name: 'Sound', role: 'Score, dub and mix', tools: 'voice · music', accent: '#6fe3c1', on: true },
     { id: 'qc', name: 'Continuity QC', role: 'Check faces, wardrobe and captions', tools: 'vision pass', accent: '#f4a26b', on: true },
-    { id: 'deliver', name: 'Delivery', role: 'Cut masters and verticals', tools: 'export · ZIP', accent: '#f4f0e7', on: true }
+    { id: 'deliver', name: 'Delivery', role: 'Cut masters and verticals', tools: 'export · ZIP', accent: 'var(--text-primary)', on: true }
   ]);
   let running = $state(false);
   let lastRun = $state<Run | null>(null);
@@ -82,41 +82,41 @@
 </section>
 
 <style>
-  .workflow-panel { border: 1px solid rgba(255,255,255,.1); border-radius: 11px; background: rgba(255,255,255,.017); padding: clamp(.9rem, 2vw, 1.25rem); margin-top: 1rem; }
+  .workflow-panel { border: 1px solid var(--border); border-radius: 11px; background: var(--surface-soft); padding: clamp(.9rem, 2vw, 1.25rem); margin-top: 1rem; }
   .panel-head { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.5rem; align-items: end; margin-bottom: 1rem; }
   .panel-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin: .35rem 0 0; }
-  .panel-head h2 em { color: #d7ff48; font-style: italic; }
-  .panel-head > p { margin: 0 0 .2rem; color: #85837c; font-size: .68rem; line-height: 1.6; max-width: 48ch; }
+  .panel-head h2 em { color: var(--acid-text); font-style: italic; }
+  .panel-head > p { margin: 0 0 .2rem; color: var(--text-muted); font-size: .9rem; line-height: 1.6; max-width: 48ch; }
   .flow-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1rem; align-items: start; }
-  .flow-canvas { border: 1px solid rgba(255,255,255,.08); border-radius: 8px; background: radial-gradient(circle at 30% 30%, rgba(215,255,72,.045), transparent 45%), rgba(0,0,0,.16); padding: .7rem; }
+  .flow-canvas { border: 1px solid var(--border); border-radius: 8px; background: radial-gradient(circle at 30% 30%, rgba(215,255,72,.045), transparent 45%), rgba(0,0,0,.16); padding: .7rem; }
   .canvas-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .6rem; }
-  .flow-state { display: inline-flex; align-items: center; gap: .3rem; font-size: .5rem; color: #85837c; }
+  .flow-state { display: inline-flex; align-items: center; gap: .3rem; font-size: .5rem; color: var(--text-muted); }
   .flow-line { display: flex; flex-direction: column; }
   .node-wrap { display: flex; flex-direction: column; }
-  .flow-node { display: flex; align-items: center; gap: .45rem; text-align: left; border: 1px solid rgba(255,255,255,.09); border-left: 2px solid var(--accent); border-radius: 5px; background: rgba(255,255,255,.022); padding: .4rem .45rem; color: #d6d3cb; }
-  .flow-node:hover { background: rgba(255,255,255,.04); }
+  .flow-node { display: flex; align-items: center; gap: .45rem; text-align: left; border: 1px solid var(--border); border-left: 2px solid var(--accent); border-radius: 5px; background: var(--surface); padding: .4rem .45rem; color: var(--text-secondary); }
+  .flow-node:hover { background: var(--surface); }
   .flow-node.off { opacity: .38; border-left-color: #444; }
-  .node-glyph { width: 26px; height: 26px; border-radius: 5px; display: grid; place-items: center; background: rgba(255,255,255,.04); color: var(--accent); flex: none; }
+  .node-glyph { width: 26px; height: 26px; border-radius: 5px; display: grid; place-items: center; background: var(--surface); color: var(--accent); flex: none; }
   .flow-node > div { flex: 1; min-width: 0; }
-  .flow-node strong { display: block; font-size: .61rem; font-weight: 550; }
-  .flow-node span { display: block; font-size: .48rem; color: #6f6d67; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .node-switch { width: 20px; height: 11px; border-radius: 999px; background: rgba(255,255,255,.1); position: relative; flex: none; }
-  .node-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 7px; height: 7px; border-radius: 50%; background: #77756f; transition: transform .18s ease, background .18s ease; }
+  .flow-node strong { display: block; font-size: .84rem; font-weight: 610; }
+  .flow-node span { display: block; font-size: .96rem; color: var(--text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .node-switch { width: 20px; height: 11px; border-radius: 999px; background: var(--border); position: relative; flex: none; }
+  .node-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); transition: transform .18s ease, background .18s ease; }
   .node-switch.on { background: rgba(215,255,72,.18); }
   .node-switch.on::after { transform: translateX(9px); background: #d7ff48; }
   .connector { display: flex; align-items: center; gap: .3rem; padding-left: 13px; height: 13px; color: #444; }
-  .connector i { width: 1px; height: 100%; background: rgba(255,255,255,.1); }
-  .flow-foot { display: flex; gap: .7rem; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,.07); margin-top: .5rem; padding-top: .5rem; font-size: .48rem; color: #6f6d67; }
+  .connector i { width: 1px; height: 100%; background: var(--border); }
+  .flow-foot { display: flex; gap: .7rem; flex-wrap: wrap; border-top: 1px solid var(--border); margin-top: .5rem; padding-top: .5rem; font-size: .96rem; color: var(--text-faint); }
   .flow-foot span { display: inline-flex; align-items: center; gap: .2rem; }
-  .flow-config { border: 1px solid rgba(255,255,255,.08); border-radius: 8px; background: rgba(0,0,0,.14); padding: .8rem; }
-  textarea { width: 100%; border: 1px solid rgba(255,255,255,.1); border-radius: 6px; background: rgba(0,0,0,.2); color: #dedbd3; font-size: .63rem; line-height: 1.55; padding: .5rem; resize: vertical; font-family: inherit; outline: 0; }
+  .flow-config { border: 1px solid var(--border); border-radius: 8px; background: rgba(0,0,0,.14); padding: .8rem; }
+  textarea { width: 100%; border: 1px solid var(--border); border-radius: 6px; background: rgba(0,0,0,.2); color: var(--text-primary); font-size: .86rem; line-height: 1.55; padding: .5rem; resize: vertical; font-family: inherit; outline: 0; }
   textarea:focus { border-color: rgba(215,255,72,.35); }
-  .flow-summary { border-top: 1px solid rgba(255,255,255,.07); border-bottom: 1px solid rgba(255,255,255,.07); margin: .6rem 0; padding: .45rem 0; }
-  .flow-summary > div { display: flex; justify-content: space-between; padding: .18rem 0; font-size: .55rem; color: #85837c; }
-  .flow-summary strong { color: #dedbd3; font-weight: 540; font-size: .57rem; }
+  .flow-summary { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: .6rem 0; padding: .45rem 0; }
+  .flow-summary > div { display: flex; justify-content: space-between; padding: .18rem 0; font-size: .79rem; color: var(--text-muted); }
+  .flow-summary strong { color: var(--text-primary); font-weight: 600; font-size: .8rem; }
   .run { width: 100%; }
-  .flow-note { display: flex; gap: .25rem; align-items: flex-start; margin: .5rem 0 0; font-size: .49rem; line-height: 1.5; color: #6f6d67; }
-  .last-run { display: flex; align-items: center; gap: .3rem; width: 100%; border: 1px solid rgba(215,255,72,.16); border-radius: 5px; background: rgba(215,255,72,.025); padding: .35rem .45rem; color: #a19f98; font-size: .52rem; margin-top: .4rem; }
-  .last-run :global(svg) { margin-left: auto; color: #d7ff48; }
+  .flow-note { display: flex; gap: .25rem; align-items: flex-start; margin: .5rem 0 0; font-size: .96rem; line-height: 1.5; color: var(--text-faint); }
+  .last-run { display: flex; align-items: center; gap: .3rem; width: 100%; border: 1px solid rgba(215,255,72,.16); border-radius: 5px; background: rgba(215,255,72,.025); padding: .35rem .45rem; color: var(--text-secondary); font-size: .77rem; margin-top: .4rem; }
+  .last-run :global(svg) { margin-left: auto; color: var(--acid-text); }
   @media (max-width: 880px) { .panel-head, .flow-grid { grid-template-columns: 1fr; gap: .8rem; } }
 </style>

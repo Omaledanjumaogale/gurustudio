@@ -101,50 +101,50 @@
 </section>
 
 <style>
-  .avatar-panel { border: 1px solid rgba(255,255,255,.1); border-radius: 11px; background: rgba(255,255,255,.017); padding: clamp(.9rem, 2vw, 1.25rem); margin-top: 1rem; }
+  .avatar-panel { border: 1px solid var(--border); border-radius: 11px; background: var(--surface-soft); padding: clamp(.9rem, 2vw, 1.25rem); margin-top: 1rem; }
   .panel-head { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.5rem; align-items: end; margin-bottom: 1rem; }
   .panel-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin: .35rem 0 0; }
-  .panel-head h2 em { color: #d7ff48; font-style: italic; }
-  .panel-head > p { margin: 0 0 .2rem; color: #85837c; font-size: .68rem; line-height: 1.6; max-width: 48ch; }
+  .panel-head h2 em { color: var(--acid-text); font-style: italic; }
+  .panel-head > p { margin: 0 0 .2rem; color: var(--text-muted); font-size: .9rem; line-height: 1.6; max-width: 48ch; }
   .avatar-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 1.2rem; align-items: start; }
-  .dropzone { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; aspect-ratio: 3/4; max-height: 340px; border: 1px dashed rgba(255,255,255,.17); border-radius: 8px; background: rgba(0,0,0,.16); cursor: pointer; overflow: hidden; text-align: center; }
+  .dropzone { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; aspect-ratio: 3/4; max-height: 340px; border: 1px dashed var(--border-strong); border-radius: 8px; background: rgba(0,0,0,.16); cursor: pointer; overflow: hidden; text-align: center; }
   .dropzone:hover { border-color: rgba(215,255,72,.4); }
   .dropzone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .dropzone.has-image { border-style: solid; }
   .dropzone img { width: 100%; height: 100%; object-fit: cover; }
-  .change { position: absolute; bottom: .5rem; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: .25rem; background: rgba(5,5,7,.72); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: .25rem .5rem; font-size: .52rem; color: rgba(255,255,255,.8); backdrop-filter: blur(8px); }
-  .upload-icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.05); color: #d7ff48; margin-bottom: .2rem; }
-  .dropzone strong { font-size: .7rem; font-weight: 550; }
-  .dropzone > span:last-child { font-size: .55rem; color: #6f6d67; max-width: 26ch; line-height: 1.4; }
-  .demo-btn { display: inline-flex; align-items: center; gap: .25rem; border: 0; background: none; color: #85837c; font-size: .58rem; margin: .4rem 0 .7rem; padding: 0; }
-  .demo-btn:hover { color: #d7ff48; }
+  .change { position: absolute; bottom: .5rem; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: .25rem; background: rgba(5,5,7,.72); border: 1px solid var(--border-strong); border-radius: 999px; padding: .25rem .5rem; font-size: .77rem; color: var(--surface-strong); backdrop-filter: blur(8px); }
+  .upload-icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--acid-text); margin-bottom: .2rem; }
+  .dropzone strong { font-size: .7rem; font-weight: 610; }
+  .dropzone > span:last-child { font-size: .79rem; color: var(--text-faint); max-width: 26ch; line-height: 1.4; }
+  .demo-btn { display: inline-flex; align-items: center; gap: .25rem; border: 0; background: none; color: var(--text-muted); font-size: .81rem; margin: .4rem 0 .7rem; padding: 0; }
+  .demo-btn:hover { color: var(--acid-text); }
   .build-row { display: flex; align-items: center; gap: .5rem; margin-top: .6rem; }
   .build-row .btn { flex: 1; }
-  .cost { display: inline-flex; align-items: center; gap: .2rem; font-size: .53rem; color: #6f6d67; white-space: nowrap; }
+  .cost { display: inline-flex; align-items: center; gap: .2rem; font-size: .78rem; color: var(--text-faint); white-space: nowrap; }
   .build-track { margin-top: .4rem; }
-  .err { display: flex; align-items: center; gap: .25rem; color: #ff9b7f; font-size: .58rem; margin: .4rem 0 0; }
-  .upload-notes { display: flex; justify-content: space-between; gap: .4rem; margin-top: .7rem; padding-top: .5rem; border-top: 1px solid rgba(255,255,255,.06); font-size: .5rem; color: #5f5d58; }
+  .err { display: flex; align-items: center; gap: .25rem; color: #ff9b7f; font-size: .81rem; margin: .4rem 0 0; }
+  .upload-notes { display: flex; justify-content: space-between; gap: .4rem; margin-top: .7rem; padding-top: .5rem; border-top: 1px solid var(--border-soft); font-size: .5rem; color: var(--text-faint); }
   .upload-notes span { display: inline-flex; align-items: center; gap: .2rem; }
-  .pack-stage { border: 1px solid rgba(255,255,255,.08); border-radius: 8px; background: rgba(0,0,0,.14); padding: .8rem; min-height: 360px; }
+  .pack-stage { border: 1px solid var(--border); border-radius: 8px; background: rgba(0,0,0,.14); padding: .8rem; min-height: 360px; }
   .pack-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .6rem; }
-  .pack-head h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; margin: .1rem 0 .15rem; text-transform: capitalize; }
-  .pack-head span { font-size: .55rem; color: #77756f; }
-  .pack-check { color: #d7ff48; }
-  .sheet-frame { border: 1px solid rgba(255,255,255,.11); border-radius: 5px; overflow: hidden; background: #08080a; }
+  .pack-head h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; margin: .1rem 0 .15rem; text-transform: capitalize; }
+  .pack-head span { font-size: .79rem; color: var(--text-muted); }
+  .pack-check { color: var(--acid-text); }
+  .sheet-frame { border: 1px solid var(--border); border-radius: 5px; overflow: hidden; background: #08080a; }
   .sheet-frame img { width: 100%; display: block; }
   .angle-strip { display: flex; gap: .2rem; margin-top: .4rem; overflow-x: auto; }
   .angle { position: relative; flex: none; width: 38px; height: 50px; border-radius: 3px; overflow: hidden; }
   .angle img { width: 100%; height: 100%; object-fit: cover; }
-  .angle span { position: absolute; bottom: 1px; right: 1px; font-size: .4rem; color: rgba(255,255,255,.8); background: rgba(5,5,7,.6); padding: 0 .12rem; }
+  .angle span { position: absolute; bottom: 1px; right: 1px; font-size: .4rem; color: var(--surface-strong); background: rgba(5,5,7,.6); padding: 0 .12rem; }
   .pack-actions { display: flex; gap: .35rem; margin-top: .6rem; }
   .pack-actions .btn:first-child { flex: 1; }
-  .gate-note { margin: .5rem 0 0; font-size: .53rem; line-height: 1.45; color: #77756f; }
+  .gate-note { margin: .5rem 0 0; font-size: .78rem; line-height: 1.45; color: var(--text-muted); }
   .pack-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 320px; padding: 1rem; }
   .angle-orbit { position: relative; width: 90px; height: 90px; display: grid; place-items: center; color: #ff8caa; margin-bottom: .8rem; }
   .angle-orbit span { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,140,170,.55); transform-origin: center 46px; }
-  .pack-empty h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; margin: 0 0 .35rem; }
-  .pack-empty p { margin: 0; max-width: 44ch; font-size: .6rem; line-height: 1.6; color: #77756f; }
+  .pack-empty h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; margin: 0 0 .35rem; }
+  .pack-empty p { margin: 0; max-width: 44ch; font-size: .6rem; line-height: 1.6; color: var(--text-muted); }
   .angle-labels { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem; margin-top: .8rem; }
-  .angle-labels span { font-size: .47rem; color: #5f5d58; border: 1px solid rgba(255,255,255,.07); border-radius: 999px; padding: .15rem .35rem; }
+  .angle-labels span { font-size: .96rem; color: var(--text-faint); border: 1px solid var(--border); border-radius: 999px; padding: .15rem .35rem; }
   @media (max-width: 880px) { .panel-head, .avatar-grid { grid-template-columns: 1fr; gap: .8rem; } .dropzone { max-height: 280px; } }
 </style>

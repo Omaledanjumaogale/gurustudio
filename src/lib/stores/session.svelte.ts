@@ -33,14 +33,11 @@ class SessionStore {
     this.loading = true;
     try {
       const response = await fetch('/api/auth/me', { headers: { accept: 'application/json' } });
-      const payload = (await response.json()) as { account?: Account | null; renewsAt?: number | null; planExpired?: boolean };
+      const payload = (await response.json()) as { account?: Account | null };
       this.account = payload.account ?? null;
       this.loaded = true;
       if (this.account) {
-        studio.bindAccount(this.account, payload.renewsAt ?? null);
-        if (payload.planExpired) {
-          studio.toast('Your plan week ended — renew to keep downloads unlocked.', 'info');
-        }
+        studio.bindAccount(this.account);
         this.applyTheme(this.account.theme === 'light' ? 'light' : 'dark');
       }
     } catch {
@@ -80,7 +77,8 @@ class SessionStore {
     await fetch('/api/auth/logout', { method: 'POST' }).catch(() => undefined);
     this.account = null;
     this.loaded = false;
-    await goto('/login');
+    // Return the user to the public landing page, keeping their theme choice.
+    await goto('/');
   }
 
   async update(patch: { name?: string; theme?: string; onboardingSeen?: boolean }): Promise<void> {
@@ -108,7 +106,8 @@ class SessionStore {
   }
 
   toggleTheme(): void {
-    const next = this.account?.theme === 'light' ? 'dark' : 'light';
+    const current = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+    const next = current === 'light' ? 'dark' : 'light';
     this.applyTheme(next);
     if (this.account) {
       this.account = { ...this.account, theme: next };

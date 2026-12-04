@@ -206,21 +206,21 @@
     </section>
 
     <section class="pricing-section page" id="pricing">
-      <div class="section-intro split"><div><p class="eyebrow">Simple, weekly</p><h2 class="display">Start free.<br /><em>Own the output.</em></h2></div><p>Three outputs on the house. Watch and listen as much as you like. Download when you’re ready to make it real. Cancel any week.</p></div>
+      <div class="section-intro split"><div><p class="eyebrow">Pay once, create forever</p><h2 class="display">Pay for credits.<br /><em>Not subscriptions.</em></h2></div><p>Three creations on the house. When you're ready, load credits once — they never expire and stay in your wallet until you spend them. Every load pays 25% to the friend who invited you.</p></div>
       <div class="pricing-grid">
         {#each PLANS as plan}
           <div class="price-card" class:featured={plan.id === 'basic'}>
             {#if plan.id === 'basic'}<span class="price-badge">Most popular</span>{/if}
-            <div class="price-head"><p class="plan-name">{plan.name}</p><p class="plan-price">{plan.price === 0 ? 'Free' : formatNaira(plan.price)}<span>{plan.price === 0 ? ' · 3 outputs' : ` / ${plan.interval}`}</span></p><p class="plan-desc">{plan.description}</p></div>
+            <div class="price-head"><p class="plan-name">{plan.name}</p><p class="plan-price">{plan.price === 0 ? 'Free' : formatNaira(plan.price)}<span>{plan.price === 0 ? ' · 3 outputs' : ` · ${plan.credits.toLocaleString()} credits`}</span></p><p class="plan-desc">{plan.description}</p></div>
             <ul>{#each plan.features as feature}<li><Glyph name="check" size={13} />{feature}</li>{/each}</ul>
             <a href={plan.id === 'trial' ? '/app' : '/login'} class="btn" class:btn-acid={plan.id === 'basic'} class:btn-ghost={plan.id !== 'basic'}>{plan.cta}<Glyph name="arrowUpRight" size={14} /></a>
           </div>
         {/each}
       </div>
-      <p class="pricing-note"><Glyph name="lock" size={13} /> Naira pricing · cards handled by Paystack · invoices for enterprise · no hidden render fees.</p>
+      <p class="pricing-note"><Glyph name="lock" size={13} /> Naira pricing · credits never expire · every purchase pays your referrer 25% · no hidden render fees.</p>
       <a class="referral-banner" href="/register" rel="noopener">
         <span class="referral-banner-glyph"><Glyph name="sparkles" size={16} /></span>
-        <span class="referral-banner-text"><strong>Earn 25% every week someone you invite pays.</strong> Share your code after signing up — every renewal pays you too, automatically, across every E-WIN platform.</span>
+        <span class="referral-banner-text"><strong>Earn 25% every time someone you invite loads credits.</strong> Share your code after signing up — every purchase pays you, automatically, across every E-WIN platform.</span>
         <span class="referral-banner-cta">See how it works <Glyph name="arrowRight" size={13} /></span>
       </a>
     </section>

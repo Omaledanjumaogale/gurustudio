@@ -2,7 +2,7 @@
   import { page } from '$app/stores';
   import { studio } from '$lib/stores/studio.svelte';
   import { WORKSPACE_NAV, SYSTEM_NAV, STUDIO_NAV } from '$lib/data/nav';
-  import { formatNaira, formatNumber } from '$lib/utils/format';
+  import { formatNumber } from '$lib/utils/format';
   import Glyph from './Glyph.svelte';
   import Logo from './Logo.svelte';
   import Avatar from './Avatar.svelte';
@@ -60,12 +60,12 @@
   <div class="rail-foot">
     <div class="usage-card">
       <div class="usage-top">
-        <span class="micro">This week</span>
+        <span class="micro">Wallet</span>
         <span class="usage-plan">{plan === 'trial' ? 'Trial' : plan === 'basic' ? 'Studio' : 'Enterprise'}</span>
       </div>
       <p class="usage-number tabular">{formatNumber(remaining)} <span>credits left</span></p>
       <div class="progress-track"><span class="progress-fill" style={`width:${percent}%`}></span></div>
-      <div class="usage-meta"><span>{studio.usage.dailyOutputs}/{studio.usage.dailyCap} today</span><a href="/app/billing">{plan === 'trial' ? 'Upgrade' : formatNaira(plan === 'basic' ? 5000 : 20000)}/wk</a></div>
+      <div class="usage-meta"><span>{studio.usage.dailyOutputs}/{studio.usage.dailyCap} today</span><a href="/app/billing">{plan === 'trial' ? 'Load credits' : 'Top up'}</a></div>
     </div>
     <a class="profile" href="/app/settings">
       <Avatar name={studio.profile.name} seed={studio.profile.avatarSeed} size={34} />
@@ -76,48 +76,48 @@
 </aside>
 
 <style>
-  .rail { position: sticky; top: 0; height: 100dvh; width: 264px; flex: none; display: flex; flex-direction: column; border-right: 1px solid rgba(255,255,255,.08); background: rgba(8,8,10,.72); z-index: 30; }
+  .rail { position: sticky; top: 0; height: 100dvh; width: 264px; flex: none; display: flex; flex-direction: column; border-right: 1px solid var(--border); background: var(--glass); z-index: 30; }
   .rail-head { padding: 1.35rem 1.15rem .9rem; }
-  .workspace { margin-top: 1.15rem; display: flex; align-items: center; gap: .6rem; width: 100%; padding: .5rem; border-radius: 10px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.025); color: #f4f0e7; text-align: left; }
-  .workspace:hover { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.14); }
-  .ws-mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(140deg, #d7ff48, #6d8a1f); color: #0b0d05; display: grid; place-items: center; font-size: .66rem; font-weight: 760; flex: none; }
+  .workspace { margin-top: 1.15rem; display: flex; align-items: center; gap: .6rem; width: 100%; padding: .5rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text-primary); text-align: left; }
+  .workspace:hover { background: var(--surface); border-color: var(--border); }
+  .ws-mark { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(140deg, #d7ff48, #6d8a1f); color: #0b0d05; display: grid; place-items: center; font-size: .88rem; font-weight: 760; flex: none; }
   .ws-copy { display: flex; flex-direction: column; gap: .18rem; min-width: 0; flex: 1; }
-  .ws-copy strong { font-size: .78rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ws-copy span { font-size: .61rem; color: #86847d; text-transform: capitalize; }
+  .ws-copy strong { font-size: .78rem; font-weight: 640; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ws-copy span { font-size: .84rem; color: #86847d; text-transform: capitalize; }
   .rail-actions { padding: .3rem 1.15rem 1rem; display: flex; flex-direction: column; gap: .4rem; }
   .new-btn { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 38px; border-radius: 8px; background: #d7ff48; color: #0b0d05; font-size: .78rem; font-weight: 680; }
   .new-btn:hover { background: #e2ff7a; }
-  .search-btn { display: flex; align-items: center; gap: .5rem; min-height: 34px; padding: 0 .6rem; border-radius: 7px; border: 1px solid transparent; background: transparent; color: #88867f; font-size: .72rem; }
-  .search-btn:hover { border-color: rgba(255,255,255,.08); background: rgba(255,255,255,.03); color: #f4f0e7; }
+  .search-btn { display: flex; align-items: center; gap: .5rem; min-height: 34px; padding: 0 .6rem; border-radius: 7px; border: 1px solid transparent; background: transparent; color: #88867f; font-size: .94rem; }
+  .search-btn:hover { border-color: var(--border); background: var(--surface); color: var(--text-primary); }
   .search-btn span { flex: 1; text-align: left; }
-  .search-btn kbd { font-size: .58rem; color: #65635e; border: 1px solid rgba(255,255,255,.1); border-radius: 4px; padding: .15rem .25rem; }
+  .search-btn kbd { font-size: .81rem; color: #65635e; border: 1px solid var(--border); border-radius: 4px; padding: .15rem .25rem; }
   .rail-scroll { flex: 1; overflow-y: auto; padding: 0 1rem 1rem; }
-  .nav-label { margin: .85rem .35rem .45rem; font-size: .57rem; letter-spacing: .16em; text-transform: uppercase; color: #65635e; font-weight: 600; }
+  .nav-label { margin: .85rem .35rem .45rem; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: #65635e; font-weight: 640; }
   .nav-label.studio-label { display: flex; gap: .35rem; align-items: center; margin-top: 1.2rem; }
-  .nav-label.studio-label span { color: #8a8880; font-weight: 400; letter-spacing: 0; }
-  .nav-item { display: flex; align-items: center; gap: .65rem; min-height: 35px; padding: 0 .55rem; border-radius: 7px; color: #9b9992; font-size: .77rem; font-weight: 500; }
-  .nav-item:hover { color: #f4f0e7; background: rgba(255,255,255,.04); }
-  .nav-item.active { color: #f4f0e7; background: rgba(255,255,255,.07); box-shadow: inset 2px 0 #d7ff48; }
-  .nav-item.active :global(svg) { color: #d7ff48; }
-  .nav-live { margin-left: auto; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: rgba(215,255,72,.14); color: #d7ff48; display: grid; place-items: center; font-size: .56rem; font-weight: 700; }
+  .nav-label.studio-label span { color: #8a8880; font-weight: 500; letter-spacing: 0; }
+  .nav-item { display: flex; align-items: center; gap: .65rem; min-height: 35px; padding: 0 .55rem; border-radius: 7px; color: var(--text-secondary); font-size: .77rem; font-weight: 600; }
+  .nav-item:hover { color: var(--text-primary); background: var(--surface); }
+  .nav-item.active { color: var(--text-primary); background: var(--border); box-shadow: inset 2px 0 #d7ff48; }
+  .nav-item.active :global(svg) { color: var(--acid-text); }
+  .nav-live { margin-left: auto; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: rgba(215,255,72,.14); color: var(--acid-text); display: grid; place-items: center; font-size: .8rem; font-weight: 700; }
   .studios { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-  .studio-item { display: flex; align-items: center; gap: .42rem; padding: .38rem .4rem; border-radius: 6px; color: #8f8d86; font-size: .68rem; white-space: nowrap; }
-  .studio-item:hover { background: rgba(255,255,255,.04); color: #f4f0e7; }
-  .studio-item.active { background: rgba(255,255,255,.06); color: #f4f0e7; }
+  .studio-item { display: flex; align-items: center; gap: .42rem; padding: .38rem .4rem; border-radius: 6px; color: var(--text-muted); font-size: .9rem; white-space: nowrap; }
+  .studio-item:hover { background: var(--surface); color: var(--text-primary); }
+  .studio-item.active { background: var(--border-soft); color: var(--text-primary); }
   .studio-item.active .studio-glyph, .studio-item:hover .studio-glyph { color: var(--accent); }
-  .studio-glyph { display: grid; place-items: center; width: 19px; height: 19px; color: #77756f; flex: none; }
-  .rail-foot { padding: .8rem 1rem calc(.9rem + var(--safe-bottom)); border-top: 1px solid rgba(255,255,255,.07); }
-  .usage-card { border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: .7rem .75rem; background: linear-gradient(140deg, rgba(215,255,72,.055), rgba(255,255,255,.012)); }
+  .studio-glyph { display: grid; place-items: center; width: 19px; height: 19px; color: var(--text-muted); flex: none; }
+  .rail-foot { padding: .8rem 1rem calc(.9rem + var(--safe-bottom)); border-top: 1px solid var(--border); }
+  .usage-card { border: 1px solid var(--border); border-radius: 10px; padding: .7rem .75rem; background: linear-gradient(140deg, rgba(215,255,72,.055), var(--surface-soft)); }
   .usage-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; }
-  .usage-plan { font-size: .56rem; letter-spacing: .1em; text-transform: uppercase; color: #d7ff48; }
-  .usage-number { font-size: 1.05rem; font-weight: 620; margin: 0 0 .45rem; letter-spacing: -.03em; }
-  .usage-number span { font-size: .62rem; font-weight: 400; color: #85837c; letter-spacing: 0; }
-  .usage-meta { display: flex; justify-content: space-between; margin-top: .45rem; font-size: .59rem; color: #7f7d76; }
-  .usage-meta a { color: #d7ff48; }
+  .usage-plan { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--acid-text); }
+  .usage-number { font-size: 1.05rem; font-weight: 660; margin: 0 0 .45rem; letter-spacing: -.03em; }
+  .usage-number span { font-size: .85rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0; }
+  .usage-meta { display: flex; justify-content: space-between; margin-top: .45rem; font-size: .82rem; color: #7f7d76; }
+  .usage-meta a { color: var(--acid-text); }
   .profile { display: flex; align-items: center; gap: .55rem; margin-top: .7rem; padding: .4rem .2rem 0; }
   .profile > span:nth-child(2) { display: flex; flex-direction: column; gap: .1rem; flex: 1; min-width: 0; }
-  .profile strong { font-size: .72rem; font-weight: 560; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .profile span span { font-size: .6rem; color: #7d7b74; }
+  .profile strong { font-size: .94rem; font-weight: 620; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .profile span span { font-size: .6rem; color: var(--text-muted); }
   .profile :global(svg) { color: #5e5c57; }
   @media (max-width: 1100px) { .rail { width: 236px; } }
   @media (max-width: 900px) { .rail { display: none; } }
