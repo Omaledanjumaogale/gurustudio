@@ -2,6 +2,7 @@ import { json, type RequestHandler } from '@sveltejs/kit';
 import { generateImage, generateSpeech } from '$lib/server/generate';
 import { archiveItem, engineFor, serviceStatus, signMediaId } from '$lib/server/media';
 import type { MediaEnv } from '$lib/server/media';
+import { routeImageModel } from '$lib/server/router';
 import { MODEL_BINDINGS, DEFAULT_IMAGE_FAMILY, DEFAULT_SPEECH_MODEL, dimensionsFor, extensionFor } from '$lib/media/catalog';
 
 /** Studios whose output is a spoken track; everything visual falls through to images. */
@@ -34,9 +35,12 @@ export const POST: RequestHandler = async ({ request, platform, locals }) => {
 
   const studio = body.studio ?? 'image';
   const isSpeech = SPEECH_STUDIOS.has(studio);
-  const family = body.model && MODEL_BINDINGS[body.model]
-    ? body.model
-    : isSpeech ? DEFAULT_SPEECH_MODEL : DEFAULT_IMAGE_FAMILY;
+  // 'auto' hands the brief to the routing agent; a known family wins; unknown
+  // ids fall through to the studio default.
+  const routing = body.model === 'auto' && !isSpeech ? routeImageModel(prompt, studio) : null;
+  const family = routing?.family
+    ?? (body.model && MODEL_BINDINGS[body.model] ? body.model : null)
+    ?? (isSpeech ? DEFAULT_SPEECH_MODEL : DEFAULT_IMAGE_FAMILY);
   const binding = MODEL_BINDINGS[family];
   const { width, height } = dimensionsFor(body.aspect ?? '16:9');
   const seed = Number.isFinite(body.seed) ? Math.floor(Number(body.seed)) : Math.floor(Math.random() * 2_147_483_647);
@@ -103,5 +107,10 @@ export const POST: RequestHandler = async ({ request, platform, locals }) => {
     ]).catch(() => undefined);
   }
 
-  return json({ ok: true, engine: 'workers-ai', media });
+  return json({
+    ok: true,
+    engine: 'workers-ai',
+    media,
+    routing: routing ? { family: routing.family, label: routing.label, complexity: routing.complexity, reason: routing.reason } : undefined
+  });
 };

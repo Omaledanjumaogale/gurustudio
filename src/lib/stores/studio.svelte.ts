@@ -266,7 +266,7 @@ if (!this.workspace.cloudSync) void this.connectCloud().catch(() => undefined);
     };
     const run: Run = {
       id: uid("run"), studio: input.studio, projectId: input.projectId, title, prompt,
-      model: model.id, modelLabel: model.name, status: "queued", progress: 0, kind: quote.kind,
+      model: model.id, modelLabel: input.model === "auto" ? "Auto agent" : model.name, status: "queued", progress: 0, kind: quote.kind,
       accent: model.studios.includes(input.studio) ? model.cost > 150 ? "#ff8caa" : "#d7ff48" : "#8ac7ff",
       seed, aspect, resolution, duration, mode, createdAt: Date.now(), credits: quote.credits,
       favorite: false, settings, projectTitle: this.projects.find((project) => project.id === input.projectId)?.title
@@ -327,6 +327,7 @@ title: run.title
 const payload = await response.json().catch(() => ({})) as {
 ok?: boolean;
 error?: string;
+routing?: { family: string; label: string; complexity: number; reason: string };
 media?: { id: string; url: string; r2Url?: string | null; model: string; engine: 'workers-ai' | 'remote' | 'local'; contentType: string; bytes: number; neurons?: number; durationMs?: number; createdAt: number };
 };
 if (!payload.ok || !payload.media) {
@@ -334,8 +335,8 @@ this.toast(payload.error ? 'Live model unavailable — rendering the offline pre
 this.beginSimulation(runId);
 return;
 }
-const media = { ...payload.media, model: run.modelLabel, createdAt: payload.media.createdAt ?? Date.now() };
-this.runs = this.runs.map((item) => item.id === runId ? { ...item, status: "complete", progress: 100, media } : item);
+const media = { ...payload.media, model: payload.routing ? payload.routing.label : run.modelLabel, createdAt: payload.media.createdAt ?? Date.now() };
+this.runs = this.runs.map((item) => item.id === runId ? { ...item, status: "complete", progress: 100, media, note: payload.routing ? `Routed by the agent → ${payload.routing.label}. ${payload.routing.reason}` : item.note } : item);
 this.queue = this.queue.map((job) => job.runId === runId ? { ...job, status: "done", progress: 100, eta: "Ready" } : job);
 if (run.projectId) {
 this.projects = this.projects.map((project) => project.id === run.projectId ? { ...project, status: "review", updatedAt: Date.now(), coverRunId: project.coverRunId ?? run.id } : project);

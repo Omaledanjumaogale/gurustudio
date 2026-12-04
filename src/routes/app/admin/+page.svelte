@@ -24,10 +24,13 @@
   })).sort((a, b) => b.credits - a.credits));
   const totalStudioCredits = $derived(Math.max(1, studioUsage.reduce((sum, item) => sum + item.credits, 0)));
 
-  const health = $derived([
+  interface HealthRow { name: string; detail: string; status: 'operational' | 'degraded' | 'offline' }
+  let liveHealth = $state<HealthRow[]>([]);
+
+  const health = $derived<HealthRow[]>(liveHealth.length ? liveHealth : [
     { name: 'Cloudflare Pages', detail: 'edge · all regions', status: 'operational' },
-    { name: 'Convex sync', detail: 'realtime · workspaces', status: studio.workspace.cloudSync ? 'operational' : 'paused' },
-    { name: 'Model router', detail: `${formatNumber(MODEL_ROUTE_TOTAL)} routes · fallback on`, status: 'operational' },
+    { name: 'Convex sync', detail: 'realtime · workspaces', status: studio.workspace.cloudSync ? 'operational' : 'degraded' },
+    { name: 'Model router', detail: `${formatNumber(MODEL_ROUTE_TOTAL)} routes · agent picks by capacity`, status: 'operational' },
     { name: 'Render workers', detail: `${active} active · queue healthy`, status: 'operational' },
     { name: 'MCP endpoint', detail: '/api/mcp · bearer local', status: 'operational' }
   ]);
@@ -42,9 +45,43 @@
     studio.toast(`${key} ${flags[key] ? 'enabled' : 'disabled'}.`, 'info');
   }
 
+  /** Real probes: app health, media engine, ecosystem pillars and mail. */
   function healthCheck(): void {
     checking = true;
-    setTimeout(() => { checking = false; lastCheck = Date.now(); studio.toast('All systems operational. 5 checks passed.', 'success'); }, 900);
+    const checks = [
+      { name: 'App health', url: '/api/health' },
+      { name: 'Render engine', url: '/api/generate' },
+      { name: 'E-WIN portal', url: '/api/ewin/status' },
+      { name: 'Push service', url: '/api/push/key' }
+    ];
+    Promise.all(checks.map(async (check) => {
+      try {
+        const started = Date.now();
+        const response = await fetch(check.url, { headers: { accept: 'application/json' } });
+        const ok = response.ok;
+        let detail = `${response.status} · ${Date.now() - started}ms`;
+        let status: HealthRow['status'] = ok ? 'operational' : 'degraded';
+        if (check.url === '/api/generate' && ok) {
+          const payload = (await response.json()) as { engine?: string; storage?: { kv?: boolean; r2?: boolean } };
+          detail = `${payload.engine ?? 'local'} engine · KV ${payload.storage?.kv ? 'on' : 'off'} · R2 ${payload.storage?.r2 ? 'on' : 'off'}`;
+        }
+        if (check.url === '/api/ewin/status' && ok) {
+          const payload = (await response.json()) as { portal?: { ok?: boolean }; gurubot?: { ok?: boolean } };
+          status = payload.portal?.ok && payload.gurubot?.ok ? 'operational' : 'degraded';
+          detail = `portal ${payload.portal?.ok ? 'up' : 'down'} · gurubot ${payload.gurubot?.ok ? 'up' : 'down'}`;
+        }
+        return { name: check.name, detail, status } as HealthRow;
+      } catch {
+        return { name: check.name, detail: 'unreachable', status: 'offline' as const } as HealthRow;
+      }
+    })).then((rows) => {
+      liveHealth = [...rows.slice(0, 2),
+        { name: 'Convex sync', detail: studio.workspace.cloudSync ? 'realtime · workspaces' : 'local-first', status: studio.cloudStatus === 'live' ? 'operational' : 'degraded' },
+        ...rows.slice(2)];
+      lastCheck = Date.now();
+      const failing = liveHealth.filter((row) => row.status !== 'operational').length;
+      studio.toast(failing === 0 ? `All ${liveHealth.length} systems operational.` : `${failing} system${failing === 1 ? '' : 's'} degraded.`, failing === 0 ? 'success' : 'error');
+    }).finally(() => { checking = false; });
   }
 
   function exportAudit(): void {

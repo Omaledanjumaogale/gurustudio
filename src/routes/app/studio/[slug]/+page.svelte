@@ -42,6 +42,11 @@
   const slug = $derived(($page.params.slug ?? 'cinema') as StudioSlug);
   const studioData = $derived(getStudio(slug) ?? STUDIOS[0]);
   const modelChoices = $derived(modelsForStudio(slug));
+  // Agent routing: 'auto' lets the platform pick the cheapest capable model.
+  const AUTO = 'auto';
+  let routingPreview = $state<{ label: string; complexity: number; reason: string } | null>(null);
+  let routingBusy = $state(false);
+  let routingTimer: ReturnType<typeof setTimeout> | undefined;
   const titleWords = $derived(studioData.name.split(' '));
   const titleTail = $derived(titleWords[titleWords.length - 1]);
   const titleLead = $derived(titleWords.slice(0, -1).join(' '));
@@ -85,9 +90,37 @@
   });
 
   function pickModel(id: string): void {
+    if (id === AUTO) {
+      modelId = AUTO;
+      routingPreview = null;
+      scheduleRoutingPreview();
+      return;
+    }
+    routingPreview = null;
     const model = getModel(id);
     if (model) applyModel(model);
   }
+
+  /** Previews which tier the agent will pick for the current brief. */
+  function scheduleRoutingPreview(): void {
+    if (routingTimer) clearTimeout(routingTimer);
+    if (modelId !== AUTO || prompt.trim().length < 3) { routingPreview = null; return; }
+    routingBusy = true;
+    routingTimer = setTimeout(() => {
+      void fetch('/api/agent/route', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ prompt, studio: slug })
+      })
+        .then(async (response) => (await response.json()) as { ok?: boolean; decision?: { label: string; complexity: number; reason: string } })
+        .then((payload) => {
+          routingPreview = payload.ok && payload.decision ? { label: payload.decision.label, complexity: payload.decision.complexity, reason: payload.decision.reason } : null;
+        })
+        .catch(() => { routingPreview = null; })
+        .finally(() => { routingBusy = false; });
+    }, 600);
+  }
+
+  $effect(() => { if (modelId === AUTO) scheduleRoutingPreview(); });
 
   function makePlan(): void {
     if (!prompt.trim()) { studio.toast('Give the agent a brief first.', 'error'); return; }
@@ -176,7 +209,12 @@
 
         {#if advanced}
           <div class="settings">
-            <label class="setting"><span class="micro">Model</span><select value={modelId} onchange={(event) => pickModel((event.currentTarget as HTMLSelectElement).value)}>{#each modelChoices as model}<option value={model.id}>{model.name}{model.open ? ' · open' : ''}</option>{/each}</select></label>
+            <label class="setting"><span class="micro">Model</span><select value={modelId} onchange={(event) => pickModel((event.currentTarget as HTMLSelectElement).value)}><option value="auto">Auto — agent picks by capacity &amp; performance</option>{#each modelChoices as model}<option value={model.id}>{model.name}{model.open ? ' · open' : ''}</option>{/each}</select></label>
+              {#if modelId === AUTO && routingPreview}
+                <p class="routing-note"><Glyph name="sparkles" size={11} /> Agent → <strong>{routingPreview.label}</strong> (complexity {routingPreview.complexity}). {routingPreview.reason}</p>
+              {:else if modelId === AUTO && routingBusy}
+                <p class="routing-note"><Glyph name="loader" size={11} class="spin" /> Reading the brief…</p>
+              {/if}
             <label class="setting"><span class="micro">Aspect</span><select bind:value={aspect}>{#each currentModel.aspects as option}<option>{option}</option>{/each}</select></label>
             <label class="setting"><span class="micro">Resolution</span><select bind:value={resolution}>{#each currentModel.resolutions as option}<option>{option}</option>{/each}</select></label>
             {#if duration}<label class="setting"><span class="micro">Duration</span><select bind:value={duration}>{#each currentModel.durations.filter((value) => value > 0) as option}<option value={option}>{option}s</option>{/each}</select></label>{/if}
@@ -262,6 +300,10 @@
   .prompt-suggest button:hover { color: #a19f98; border-color: rgba(255,255,255,.15); }
   .settings { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; border-top: 1px solid rgba(255,255,255,.07); padding-top: .55rem; margin-bottom: .5rem; }
   .setting { display: flex; flex-direction: column; gap: .15rem; }
+  .routing-note { display: flex; align-items: flex-start; gap: .25rem; font-size: .46rem; line-height: 1.5; color: #b8b6ae; margin: .1rem 0 0; }
+  .routing-note strong { color: #d7ff48; }
+  .routing-note :global(.spin) { animation: route-spin 1s linear infinite; }
+  @keyframes route-spin { to { transform: rotate(360deg); } }
   .setting select { border: 1px solid rgba(255,255,255,.09); background: #141418; color: #c6c3bb; border-radius: 4px; font-size: .54rem; padding: .25rem; width: 100%; }
   .switch-setting { flex-direction: row; align-items: center; justify-content: space-between; }
   .switch { width: 27px; height: 15px; border: 0; border-radius: 999px; background: rgba(255,255,255,.12); position: relative; }
