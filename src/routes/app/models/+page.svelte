@@ -8,7 +8,7 @@
   import Glyph from '$lib/components/Glyph.svelte';
 
   const providerList = Array.from(new Set(MODEL_CATALOG.map((model) => model.provider))).sort();
-  const accents = ['#d7ff48', '#8ac7ff', '#f4c76b', '#ff8caa', '#b8a1ff', '#6fe3c1', '#ff6a3d'];
+  const accents = ['#34d399', '#8ac7ff', '#f4c76b', '#ff8caa', '#b8a1ff', '#6fe3c1', '#f97316'];
   let query = $state('');
   let provider = $state('all');
   let modality = $state('all');
@@ -93,13 +93,13 @@
 
 <style>
   .page-head { display: grid; grid-template-columns: 1.3fr .7fr; gap: 1.5rem; align-items: end; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
-  .page-head h1 { font-size: clamp(2.8rem, 5.4vw, 5rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: var(--acid-text); font-style: italic; }
+  .page-head h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: var(--acid-text); font-style: italic; }
   .page-head p:not(.eyebrow) { color: var(--text-muted); font-size: .7rem; line-height: 1.65; max-width: 62ch; margin: 0; }
-  .catalog-stat { text-align: right; } .catalog-stat .big { font-size: clamp(2.6rem, 4.6vw, 4.4rem); line-height: .9; letter-spacing: -.06em; font-weight: 620; color: var(--acid-text); } .catalog-stat .caption { font-size: .8rem; color: var(--text-muted); margin-top: .2rem; } .stat-line { display: flex; gap: .6rem; justify-content: flex-end; margin-top: .4rem; font-size: .96rem; color: var(--text-faint); }
+  .catalog-stat { text-align: right; } .catalog-stat .big { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: .9; letter-spacing: -.06em; font-weight: 620; color: var(--acid-text); } .catalog-stat .caption { font-size: .8rem; color: var(--text-muted); margin-top: .2rem; } .stat-line { display: flex; gap: .6rem; justify-content: flex-end; margin-top: .4rem; font-size: .96rem; color: var(--text-faint); }
   .filter-bar { display: flex; gap: .3rem; align-items: center; flex-wrap: wrap; margin: .9rem 0 .45rem; }
   .search { display: flex; align-items: center; gap: .3rem; border: 1px solid var(--border); border-radius: 999px; padding: .25rem .55rem; color: var(--text-faint); flex: 1; min-width: 180px; max-width: 340px; } .search input { background: none; border: 0; outline: 0; color: var(--text-secondary); font-size: .8rem; width: 100%; }
   .filter-bar select { border: 1px solid var(--border); background: var(--color-panel); color: var(--text-secondary); border-radius: 999px; font-size: .77rem; padding: .25rem .45rem; }
-  .open-toggle, .reset { display: inline-flex; align-items: center; gap: .2rem; border: 1px solid var(--border); background: none; border-radius: 999px; color: var(--text-muted); font-size: .77rem; padding: .25rem .45rem; } .open-toggle.on { color: var(--acid-text); border-color: rgba(215,255,72,.3); } .reset { color: var(--text-faint); }
+  .open-toggle, .reset { display: inline-flex; align-items: center; gap: .2rem; border: 1px solid var(--border); background: none; border-radius: 999px; color: var(--text-muted); font-size: .77rem; padding: .25rem .45rem; } .open-toggle.on { color: var(--acid-text); border-color: rgba(52,211,153,.3); } .reset { color: var(--text-faint); }
   .result-line { display: flex; justify-content: space-between; font-size: .5rem; color: var(--text-faint); margin-bottom: .5rem; } .hint { color: #3f3e3a; }
   .model-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; }
   .model-card { text-align: left; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-soft); padding: .6rem; color: inherit; display: flex; flex-direction: column; } .model-card:hover { border-color: color-mix(in srgb, var(--accent) 30%, transparent); background: var(--surface); }

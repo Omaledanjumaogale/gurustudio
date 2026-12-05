@@ -81,13 +81,13 @@
 
 <style>
   .page-head { display: grid; grid-template-columns: 1.2fr .8fr; gap: 1.5rem; align-items: end; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
-  .page-head h1 { font-size: clamp(2.8rem, 5.4vw, 5rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: var(--acid-text); font-style: italic; }
+  .page-head h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: var(--acid-text); font-style: italic; }
   .page-head p:not(.eyebrow) { color: var(--text-muted); font-size: .7rem; line-height: 1.65; max-width: 62ch; margin: 0; }
   .head-side { display: flex; gap: 1.3rem; justify-content: flex-end; } .gallery-stat { text-align: right; } .gallery-stat strong { display: block; font-size: 1.7rem; font-weight: 620; letter-spacing: -.04em; } .gallery-stat span { font-size: .5rem; color: var(--text-faint); }
   .toolbar { display: flex; justify-content: space-between; align-items: center; gap: .7rem; flex-wrap: wrap; margin: .9rem 0 .7rem; }
   .filter-row { display: flex; gap: .2rem; flex-wrap: wrap; }
   .filter-row button { display: inline-flex; align-items: center; gap: .2rem; border: 1px solid var(--border); background: none; border-radius: 999px; color: var(--text-muted); font-size: .78rem; padding: .24rem .48rem; }
-  .filter-row button.on, .filter-row button.fav { color: var(--acid-text); border-color: rgba(215,255,72,.3); background: rgba(215,255,72,.04); }
+  .filter-row button.on, .filter-row button.fav { color: var(--acid-text); border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.04); }
   .tool-right { display: flex; gap: .3rem; align-items: center; }
   .search { display: flex; align-items: center; gap: .3rem; border: 1px solid var(--border); border-radius: 999px; padding: .22rem .5rem; color: var(--text-faint); }
   .search input { background: none; border: 0; outline: 0; color: var(--text-secondary); font-size: .8rem; width: 140px; }

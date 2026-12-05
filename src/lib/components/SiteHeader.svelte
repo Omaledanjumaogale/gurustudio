@@ -36,7 +36,7 @@
 <style>
   .site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; border-bottom: 1px solid transparent; transition: background .25s ease, border-color .25s ease; }
   .site-nav::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--surface-strong), var(--scrim-soft) 70%, transparent); pointer-events: none; }
-  .nav-inner { width: min(100%, 1320px); margin: 0 auto; padding: 1rem clamp(1rem, 4vw, 2.5rem); display: flex; align-items: center; gap: 2rem; }
+  .nav-inner { width: min(100%, 1320px); margin: 0 auto; padding: 1rem clamp(1.4rem, 4vw, 2rem); display: flex; align-items: center; gap: 2rem; }
   .links { display: flex; align-items: center; gap: 1.45rem; flex: 1; }
   .links a { font-size: .94rem; color: var(--text-secondary); letter-spacing: .01em; }
   .links a:hover, .links a.active { color: var(--text-primary); }
@@ -44,7 +44,7 @@
   .signin { font-size: .94rem; color: var(--text-secondary); }
   .signin:hover { color: var(--text-primary); }
   .nav-cta { display: inline-flex; align-items: center; gap: .35rem; height: 34px; padding: 0 .8rem; border-radius: 6px; background: var(--color-acid); color: #0b0d05; font-size: .7rem; font-weight: 640; }
-  .nav-cta:hover { background: #d7ff48; }
+  .nav-cta:hover { background: #34d399; }
   .burger { display: none; border: 1px solid var(--border); background: var(--surface); border-radius: 6px; width: 36px; height: 36px; color: var(--text-primary); }
   .mobile-menu { display: none; }
   @media (max-width: 860px) {

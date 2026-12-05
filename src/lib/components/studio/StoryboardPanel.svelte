@@ -48,7 +48,7 @@
 <style>
   .storyboard { border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); padding: 1.1rem; margin-top: 1rem; }
   .plan-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-end; }
-  .plan-head h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: .4rem 0 .35rem; }
+  .plan-head h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin: .4rem 0 .35rem; }
   .logline { color: var(--text-secondary); font-size: .94rem; line-height: 1.5; margin: 0; max-width: 62ch; }
   .plan-actions { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: flex-end; }
   .plan-meta { display: flex; gap: .9rem; align-items: center; flex-wrap: wrap; padding: .65rem 0; margin: .8rem 0 .2rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: .81rem; color: var(--text-muted); }

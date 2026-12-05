@@ -102,7 +102,9 @@ export function freshState(): StudioStateSnapshot {
       renewsAt: now + 7 * 24 * 60 * 60 * 1000
     },
     projects: [],
-    runs: sampleRuns(),
+    // Production: new workspaces start empty. The studio's own empty states
+    // guide the first render; nothing is pre-populated with demo content.
+    runs: [],
     clips: [],
     voices: [],
     avatarSets: [],

@@ -8,7 +8,7 @@
   let brief = $state('Turn the Northstar interview tapes into a 90-second brand film with a consistent narrator and a quiet, human score.');
   let nodes = $state<Node[]>([
     { id: 'research', name: 'Research', role: 'Read sources, extract themes', tools: 'web · transcripts', accent: '#8ac7ff', on: true },
-    { id: 'director', name: 'Director', role: 'Lock the treatment and tone', tools: 'ViMax planner', accent: '#d7ff48', on: true },
+    { id: 'director', name: 'Director', role: 'Lock the treatment and tone', tools: 'ViMax planner', accent: '#34d399', on: true },
     { id: 'writer', name: 'Screenwriter', role: 'Write narration and shot beats', tools: 'agent · script', accent: '#f4c76b', on: true },
     { id: 'cast', name: 'Casting', role: 'Lock character and voice identity', tools: 'character lock', accent: '#ff8caa', on: true },
     { id: 'render', name: 'Render', role: 'Route every shot to the best model', tools: '960 routes', accent: '#b8a1ff', on: true },
@@ -84,11 +84,11 @@
 <style>
   .workflow-panel { border: 1px solid var(--border); border-radius: 11px; background: var(--surface-soft); padding: clamp(.9rem, 2vw, 1.25rem); margin-top: 1rem; }
   .panel-head { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.5rem; align-items: end; margin-bottom: 1rem; }
-  .panel-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin: .35rem 0 0; }
+  .panel-head h2 { font-size: clamp(1.4rem, 3.4vw, 2rem); margin: .35rem 0 0; }
   .panel-head h2 em { color: var(--acid-text); font-style: italic; }
   .panel-head > p { margin: 0 0 .2rem; color: var(--text-muted); font-size: .9rem; line-height: 1.6; max-width: 48ch; }
   .flow-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1rem; align-items: start; }
-  .flow-canvas { border: 1px solid var(--border); border-radius: 8px; background: radial-gradient(circle at 30% 30%, rgba(215,255,72,.045), transparent 45%), rgba(0,0,0,.16); padding: .7rem; }
+  .flow-canvas { border: 1px solid var(--border); border-radius: 8px; background: radial-gradient(circle at 30% 30%, rgba(52,211,153,.045), transparent 45%), rgba(0,0,0,.16); padding: .7rem; }
   .canvas-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .6rem; }
   .flow-state { display: inline-flex; align-items: center; gap: .3rem; font-size: .5rem; color: var(--text-muted); }
   .flow-line { display: flex; flex-direction: column; }
@@ -102,21 +102,21 @@
   .flow-node span { display: block; font-size: .96rem; color: var(--text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .node-switch { width: 20px; height: 11px; border-radius: 999px; background: var(--border); position: relative; flex: none; }
   .node-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); transition: transform .18s ease, background .18s ease; }
-  .node-switch.on { background: rgba(215,255,72,.18); }
-  .node-switch.on::after { transform: translateX(9px); background: #d7ff48; }
+  .node-switch.on { background: rgba(52,211,153,.18); }
+  .node-switch.on::after { transform: translateX(9px); background: #34d399; }
   .connector { display: flex; align-items: center; gap: .3rem; padding-left: 13px; height: 13px; color: #444; }
   .connector i { width: 1px; height: 100%; background: var(--border); }
   .flow-foot { display: flex; gap: .7rem; flex-wrap: wrap; border-top: 1px solid var(--border); margin-top: .5rem; padding-top: .5rem; font-size: .96rem; color: var(--text-faint); }
   .flow-foot span { display: inline-flex; align-items: center; gap: .2rem; }
   .flow-config { border: 1px solid var(--border); border-radius: 8px; background: rgba(0,0,0,.14); padding: .8rem; }
   textarea { width: 100%; border: 1px solid var(--border); border-radius: 6px; background: rgba(0,0,0,.2); color: var(--text-primary); font-size: .86rem; line-height: 1.55; padding: .5rem; resize: vertical; font-family: inherit; outline: 0; }
-  textarea:focus { border-color: rgba(215,255,72,.35); }
+  textarea:focus { border-color: rgba(52,211,153,.35); }
   .flow-summary { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: .6rem 0; padding: .45rem 0; }
   .flow-summary > div { display: flex; justify-content: space-between; padding: .18rem 0; font-size: .79rem; color: var(--text-muted); }
   .flow-summary strong { color: var(--text-primary); font-weight: 600; font-size: .8rem; }
   .run { width: 100%; }
   .flow-note { display: flex; gap: .25rem; align-items: flex-start; margin: .5rem 0 0; font-size: .96rem; line-height: 1.5; color: var(--text-faint); }
-  .last-run { display: flex; align-items: center; gap: .3rem; width: 100%; border: 1px solid rgba(215,255,72,.16); border-radius: 5px; background: rgba(215,255,72,.025); padding: .35rem .45rem; color: var(--text-secondary); font-size: .77rem; margin-top: .4rem; }
+  .last-run { display: flex; align-items: center; gap: .3rem; width: 100%; border: 1px solid rgba(52,211,153,.16); border-radius: 5px; background: rgba(52,211,153,.025); padding: .35rem .45rem; color: var(--text-secondary); font-size: .77rem; margin-top: .4rem; }
   .last-run :global(svg) { margin-left: auto; color: var(--acid-text); }
   @media (max-width: 880px) { .panel-head, .flow-grid { grid-template-columns: 1fr; gap: .8rem; } }
 </style>

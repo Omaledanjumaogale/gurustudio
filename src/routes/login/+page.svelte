@@ -90,7 +90,7 @@
 <style>
 .sso { display: grid; gap: .5rem; }
 .sso-btn { display: flex; align-items: center; justify-content: center; gap: .55rem; width: 100%; min-height: 44px; padding: .65rem; border-radius: 8px; border: 1px solid var(--line, var(--border)); background: var(--surface, var(--surface)); color: var(--fg, #fff); font-size: .96rem; font-weight: 580; transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease; }
-.sso-btn:hover { border-color: rgba(215,255,72,.45); box-shadow: 0 0 0 3px rgba(215,255,72,.08); transform: translateY(-1px); }
+.sso-btn:hover { border-color: rgba(52,211,153,.45); box-shadow: 0 0 0 3px rgba(52,211,153,.08); transform: translateY(-1px); }
 .sso-btn:active { transform: translateY(1px) scale(.99); }
 .or { display: flex; align-items: center; gap: .6rem; margin: 1.1rem 0; }
 .or span { height: 1px; flex: 1; background: var(--line, var(--border)); }
@@ -104,10 +104,10 @@ form { display: flex; flex-direction: column; }
 .password .field { padding-right: 3.6rem; }
 .peek { position: absolute; right: .45rem; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--text-secondary); font-size: .6rem; letter-spacing: .04em; min-height: 32px; padding: 0 .4rem; }
 .peek:hover { color: #fff; }
-.error { display: flex; gap: .35rem; align-items: flex-start; color: #ff9b7f; font-size: .87rem; line-height: 1.45; margin: .1rem 0 .55rem; }
+.error { display: flex; gap: .35rem; align-items: flex-start; color: #fdba74; font-size: .87rem; line-height: 1.45; margin: .1rem 0 .55rem; }
 .submit { width: 100%; margin-top: .2rem; min-height: 44px; }
 .switch { color: var(--muted-text, var(--text-secondary)); font-size: .94rem; margin: 1.15rem 0 0; text-align: center; }
 .switch a { color: var(--acid-text); font-weight: 610; }
-.referral { display: flex; align-items: flex-start; gap: .4rem; margin: .85rem 0 0; padding: .6rem .7rem; border: 1px solid rgba(215,255,72,.22); background: rgba(215,255,72,.04); border-radius: 7px; font-size: .85rem; line-height: 1.5; color: var(--muted-text, #a8a59d); }
+.referral { display: flex; align-items: flex-start; gap: .4rem; margin: .85rem 0 0; padding: .6rem .7rem; border: 1px solid rgba(52,211,153,.22); background: rgba(52,211,153,.04); border-radius: 7px; font-size: .85rem; line-height: 1.5; color: var(--muted-text, #a8a59d); }
 .referral strong { color: var(--acid-text); }
 </style>

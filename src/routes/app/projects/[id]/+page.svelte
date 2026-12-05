@@ -192,7 +192,7 @@
   .cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .cover-label { position: absolute; left: .5rem; bottom: .5rem; font-size: .73rem; letter-spacing: .07em; text-transform: uppercase; padding: .18rem .3rem; border-radius: 2px; background: rgba(5,5,7,.64); color: var(--surface-strong); backdrop-filter: blur(6px); }
   .head-copy { display: flex; flex-direction: column; justify-content: center; }
-  .head-copy h1 { font-size: clamp(2.4rem, 4.4vw, 4.2rem); line-height: .95; margin: .4rem 0 .5rem; }
+  .head-copy h1 { font-size: clamp(1.7rem, 4.4vw, 2.9rem); line-height: .95; margin: .4rem 0 .5rem; }
   .logline { color: var(--text-secondary); font-size: .96rem; line-height: 1.6; max-width: 64ch; margin: 0 0 .7rem; }
   .meta-row { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; margin-bottom: .7rem; }
   .meta-row > span { display: inline-flex; align-items: center; gap: .2rem; font-size: .77rem; color: var(--text-muted); }
@@ -221,13 +221,13 @@
   .cast-card { display: flex; align-items: center; gap: .45rem; border: 1px solid var(--border); border-radius: 6px; padding: .45rem; }
   .cast-art { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-size: 1.2rem; background: hsl(calc(var(--seed) * 1deg) 30% 26%); color: var(--text-primary); }
   .cast-card > div:nth-child(2) { flex: 1; min-width: 0; } .cast-card strong { display: block; font-size: .6rem; font-weight: 610; } .cast-card span { font-size: .96rem; color: var(--text-muted); } .cast-card p { margin: .1rem 0 0; font-size: .96rem; color: var(--text-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lock { border: 1px solid var(--border); background: none; border-radius: 999px; color: var(--text-faint); font-size: .73rem; padding: .15rem .3rem; display: inline-flex; align-items: center; gap: .12rem; white-space: nowrap; } .lock.locked { color: var(--acid-text); border-color: rgba(215,255,72,.28); }
+  .lock { border: 1px solid var(--border); background: none; border-radius: 999px; color: var(--text-faint); font-size: .73rem; padding: .15rem .3rem; display: inline-flex; align-items: center; gap: .12rem; white-space: nowrap; } .lock.locked { color: var(--acid-text); border-color: rgba(52,211,153,.28); }
   .run-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
   .side-col { display: flex; flex-direction: column; gap: .55rem; }
   .side-card { border: 1px solid var(--border); border-radius: 7px; background: var(--surface-soft); padding: .6rem; }
   .notes { margin: .3rem 0 0; font-size: .8rem; line-height: 1.6; color: var(--text-secondary); }
   .check-row { display: flex; justify-content: space-between; align-items: center; padding: .24rem 0; border-bottom: 1px solid var(--surface); font-size: .79rem; color: var(--text-secondary); } .check-row:last-child { border: 0; } .check-row :global(svg) { color: var(--acid-text); }
-  .agent-row { display: flex; gap: .4rem; margin-top: .3rem; } .agent-orb { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgba(215,255,72,.12); color: var(--acid-text); } .agent-row strong { display: block; font-size: .8rem; font-weight: 610; } .agent-row span { display: block; font-size: .96rem; color: var(--text-faint); line-height: 1.4; }
+  .agent-row { display: flex; gap: .4rem; margin-top: .3rem; } .agent-orb { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgba(52,211,153,.12); color: var(--acid-text); } .agent-row strong { display: block; font-size: .8rem; font-weight: 610; } .agent-row span { display: block; font-size: .96rem; color: var(--text-faint); line-height: 1.4; }
   .btn.small { margin-top: .45rem; width: 100%; font-size: .78rem; }
   .missing { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; } .missing :global(svg) { color: #f4c76b; } .missing h1 { font-size: 2.6rem; margin: .5rem 0 .2rem; } .missing p { color: var(--text-muted); font-size: .87rem; max-width: 40ch; }
   @media (max-width: 1080px) { .project-head { grid-template-columns: 1fr; } .cover { min-height: 240px; aspect-ratio: 16/9; } .project-body { grid-template-columns: 1fr; } .side-col { display: grid; grid-template-columns: 1fr 1fr; } .progress-band { grid-template-columns: 1fr; } }

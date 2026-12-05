@@ -327,9 +327,19 @@ title: run.title
 const payload = await response.json().catch(() => ({})) as {
 ok?: boolean;
 error?: string;
+reason?: string;
 routing?: { family: string; label: string; complexity: number; reason: string };
 media?: { id: string; url: string; r2Url?: string | null; model: string; engine: 'workers-ai' | 'remote' | 'local'; contentType: string; bytes: number; neurons?: number; durationMs?: number; createdAt: number };
 };
+// A 402 is the wallet refusing the job: fail the run outright — the free
+// offline preview must never bypass the credit meter.
+if (response.status === 402 || payload.reason === 'insufficient-credits') {
+this.runs = this.runs.map((item) => item.id === runId ? { ...item, status: "failed", note: payload.error ?? 'Not enough credits.' } : item);
+this.queue = this.queue.map((job) => job.runId === runId ? { ...job, status: "failed", eta: 'Blocked' } : job);
+this.toast(payload.error ?? 'Not enough credits — load the wallet to keep creating.', 'error');
+this.persist();
+return;
+}
 if (!payload.ok || !payload.media) {
 this.toast(payload.error ? 'Live model unavailable — rendering the offline preview.' : 'Rendering the offline preview.', 'info');
 this.beginSimulation(runId);
@@ -656,7 +666,7 @@ beginSimulation(runId: string): void {
     this.apply(initial());
     this.ready = true;
     this.persist();
-    this.toast("Workspace reset to the Northstar demo.", "success");
+    this.toast("Workspace cleared — you start from an empty studio.", "success");
   }
 }
 

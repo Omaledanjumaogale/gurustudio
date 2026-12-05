@@ -95,7 +95,7 @@
   .results { padding: .5rem; max-height: 48vh; overflow-y: auto; }
   .results > .micro { padding: .4rem .6rem .35rem; }
   .result { width: 100%; display: flex; align-items: center; gap: .65rem; padding: .55rem .6rem; border: 0; border-radius: 8px; background: none; text-align: left; color: var(--text-secondary); }
-  .result.active { background: rgba(215,255,72,.09); color: var(--text-primary); }
+  .result.active { background: rgba(52,211,153,.09); color: var(--text-primary); }
   .result-icon { width: 31px; height: 31px; border-radius: 7px; border: 1px solid var(--border); display: grid; place-items: center; color: var(--acid-text); background: var(--surface); flex: none; }
   .result-copy { display: flex; flex-direction: column; gap: .15rem; flex: 1; min-width: 0; }
   .result-copy strong { font-size: .78rem; font-weight: 600; }

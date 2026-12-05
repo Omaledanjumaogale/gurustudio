@@ -60,6 +60,7 @@
   let audio = $state(getDefaultModel('cinema').audio);
   let shotCount = $state(6);
   let planning = $state(false);
+  let enhancing = $state(false);
   let plan = $state<StoryboardPlan | null>(null);
   let selectedRun = $state<Run | null>(null);
   let advanced = $state(false);
@@ -152,6 +153,28 @@
     downloadStoryboardSrt(plan);
   }
 
+  async function enhancePrompt(): Promise<void> {
+    if (!prompt.trim() || enhancing) return;
+    enhancing = true;
+    try {
+      const response = await fetch('/api/agent/enhance', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ prompt, studio: slug })
+      });
+      const payload = (await response.json().catch(() => ({}))) as { ok?: boolean; prompt?: string; error?: string };
+      if (!payload.ok || !payload.prompt) {
+        studio.toast(payload.error ?? 'Enhance is unavailable — your draft is unchanged.', 'info');
+        return;
+      }
+      prompt = payload.prompt;
+      studio.toast('Draft enhanced with production detail — your idea, sharper.', 'success');
+    } catch {
+      studio.toast('Enhance is unavailable — your draft is unchanged.', 'info');
+    } finally {
+      enhancing = false;
+    }
+  }
+
   function quickGenerateFromCard(text: string): void {
     prompt = text;
     plan = null;
@@ -205,6 +228,11 @@
       <div class="brief-card">
         <div class="mode-row">{#each currentModel.modes.slice(0, 5) as option}<button class:on={mode === option} onclick={() => mode = option}>{option}</button>{/each}</div>
         <textarea bind:value={prompt} rows="4" placeholder={STARTERS[slug] ?? 'Describe what you want to make…'} aria-label="Studio brief"></textarea>
+        <div class="brief-tools">
+          <button class="enhance-btn" onclick={() => void enhancePrompt()} disabled={enhancing || planning} title="AI enhance — sharpen your draft without changing your idea">
+            {#if enhancing}<Glyph name="loader" size={13} class="spin" /> Enhancing…{:else}<Glyph name="sparkle" size={13} /> AI enhance{/if}
+          </button>
+        </div>
         <div class="prompt-suggest">{#each suggestions.slice(0, 2) as suggestion}<button onclick={() => quickGenerateFromCard(suggestion)}>{suggestion}</button>{/each}</div>
 
         {#if advanced}
@@ -272,7 +300,7 @@
   .crumbs .current { color: var(--text-secondary); }
   .studio-head { display: grid; grid-template-columns: 1.25fr .75fr; gap: 1.6rem; align-items: end; padding-bottom: 1.4rem; border-bottom: 1px solid var(--border); }
   .studio-mark { width: 34px; height: 34px; border-radius: 7px; display: grid; place-items: center; color: #0b0d05; margin-bottom: .8rem; }
-  .studio-head h1 { font-size: clamp(2.8rem, 5.6vw, 5.2rem); margin: .5rem 0 .4rem; line-height: .94; }
+  .studio-head h1 { font-size: clamp(2rem, 5.6vw, 3.5rem); margin: .5rem 0 .4rem; line-height: .94; }
   .studio-head h1 em { color: var(--accent); font-style: italic; }
   .pitch { font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.5rem); color: var(--text-primary); margin: 0 0 .45rem; }
   .desc { color: var(--text-muted); font-size: .7rem; line-height: 1.65; max-width: 66ch; margin: 0 0 .8rem; }
@@ -286,15 +314,19 @@
   .special { margin-top: .9rem; }
   .composer-block, .recent-block { margin-top: 1.6rem; }
   .block-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: .7rem; }
-  .block-bar h2 { font-size: clamp(1.6rem, 2.7vw, 2.2rem); margin: .25rem 0 0; }
+  .block-bar h2 { font-size: clamp(1.4rem, 2.7vw, 2rem); margin: .25rem 0 0; }
   .advanced-toggle { display: inline-flex; align-items: center; gap: .28rem; border: 1px solid var(--border); background: none; border-radius: 999px; color: var(--text-muted); font-size: .8rem; padding: .28rem .5rem; }
-  .advanced-toggle:hover { color: var(--acid-text); border-color: rgba(215,255,72,.3); }
+  .advanced-toggle:hover { color: var(--acid-text); border-color: rgba(52,211,153,.3); }
   .composer-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: .7rem; align-items: stretch; }
   .brief-card { border: 1px solid var(--border); border-radius: 9px; background: linear-gradient(160deg, var(--surface), var(--surface-soft)); padding: .75rem; display: flex; flex-direction: column; }
   .mode-row { display: flex; gap: .2rem; flex-wrap: wrap; margin-bottom: .4rem; }
   .mode-row button { border: 1px solid var(--border); background: none; border-radius: 999px; color: var(--text-muted); font-size: .77rem; padding: .2rem .45rem; }
   .mode-row button.on { background: color-mix(in srgb, var(--accent) 11%, transparent); border-color: color-mix(in srgb, var(--accent) 32%, transparent); color: var(--accent); }
   textarea { width: 100%; border: 0; background: none; resize: vertical; outline: none; color: var(--text-primary); font-size: clamp(.8rem, 1.1vw, .94rem); line-height: 1.55; padding: .35rem .1rem; font-family: inherit; min-height: 5.5em; }
+  .brief-tools { display: flex; justify-content: flex-end; margin: .1rem 0 .35rem; }
+  .enhance-btn { display: inline-flex; align-items: center; gap: .35rem; height: 32px; padding: 0 .65rem; border-radius: 999px; border: 1px solid rgba(52,211,153,.4); background: rgba(52,211,153,.08); color: var(--acid-text); font-size: .74rem; font-weight: 640; cursor: pointer; }
+  .enhance-btn:hover { background: rgba(52,211,153,.16); }
+  .enhance-btn:disabled { opacity: .55; cursor: wait; }
   .prompt-suggest { display: flex; gap: .25rem; margin-bottom: .5rem; overflow-x: auto; }
   .prompt-suggest button { border: 1px solid var(--border); background: none; border-radius: 999px; color: var(--text-faint); font-size: .5rem; padding: .2rem .4rem; max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .prompt-suggest button:hover { color: var(--text-secondary); border-color: var(--border-strong); }

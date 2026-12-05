@@ -44,13 +44,13 @@
   .shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,.28), transparent 24%, transparent 60%, rgba(0,0,0,.55)); pointer-events: none; }
   .kind { position: absolute; z-index: 2; top: .5rem; left: .5rem; font-size: .5rem; letter-spacing: .13em; color: var(--surface-strong); background: rgba(5,5,7,.55); border: 1px solid var(--border); padding: .2rem .32rem; border-radius: 3px; backdrop-filter: blur(6px); }
   .play { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--scrim); border: 1px solid var(--border-strong); color: var(--text-primary); backdrop-filter: blur(8px); opacity: 0; transition: opacity .2s ease, background .2s ease; }
-  .thumb:hover .play, .thumb:focus-visible .play { opacity: 1; background: rgba(215,255,72,.9); color: #0b0d05; border-color: transparent; }
+  .thumb:hover .play, .thumb:focus-visible .play { opacity: 1; background: rgba(52,211,153,.9); color: #0b0d05; border-color: transparent; }
   .fav { position: absolute; z-index: 2; right: .5rem; top: .5rem; width: 24px; height: 24px; border-radius: 50%; background: rgba(5,5,7,.55); color: #ff8caa; display: grid; place-items: center; backdrop-filter: blur(6px); }
   .progress-overlay { position: absolute; z-index: 2; inset: auto .55rem .55rem; display: flex; flex-direction: column; gap: .3rem; }
   .progress-label { font-size: .8rem; color: var(--text-primary); letter-spacing: .07em; text-transform: uppercase; }
   .bar { height: 3px; background: var(--border-strong); border-radius: 999px; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: #d7ff48; border-radius: inherit; transition: width .4s ease; }
-  .state.failed { position: absolute; z-index: 2; bottom: .55rem; left: .55rem; display: flex; gap: .25rem; align-items: center; font-size: .79rem; color: #ff9b7f; background: rgba(5,5,7,.6); padding: .2rem .35rem; border-radius: 4px; }
+  .bar i { display: block; height: 100%; background: #34d399; border-radius: inherit; transition: width .4s ease; }
+  .state.failed { position: absolute; z-index: 2; bottom: .55rem; left: .55rem; display: flex; gap: .25rem; align-items: center; font-size: .79rem; color: #fdba74; background: rgba(5,5,7,.6); padding: .2rem .35rem; border-radius: 4px; }
   .body { display: flex; align-items: flex-start; gap: .5rem; padding: .55rem .1rem 0; }
   .copy { flex: 1; min-width: 0; }
   h3 { margin: 0; font-size: .78rem; font-weight: 600; letter-spacing: -.012em; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

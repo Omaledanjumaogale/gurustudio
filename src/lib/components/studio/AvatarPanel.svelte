@@ -40,9 +40,9 @@
   }
 
   async function demo(): Promise<void> {
-    const uri = artworkDataUri({ seed: 8841, studio: 'avatars', title: 'Demo portrait', prompt: 'Studio portrait, soft key, dark background.', accent: '#ff8caa', aspect: '3:4', kind: 'source', label: 'DEMO / PORTRAIT' });
+    const uri = artworkDataUri({ seed: 8841, studio: 'avatars', title: 'Sample portrait', prompt: 'Studio portrait, soft key, dark background.', accent: '#ff8caa', aspect: '3:4', kind: 'source', label: 'SAMPLE / PORTRAIT' });
     const blob = await fetch(uri).then((response) => response.blob());
-    accept(new File([blob], 'demo-portrait.svg', { type: 'image/svg+xml' }));
+    accept(new File([blob], 'sample-portrait.svg', { type: 'image/svg+xml' }));
   }
 
   function download(): void {
@@ -69,7 +69,7 @@
           <span>PNG, JPEG, WebP or SVG · front-facing works best</span>
         {/if}
       </label>
-      <button class="demo-btn" onclick={() => void demo()}><Glyph name="sparkles" size={13} /> Use a demo portrait</button>
+      <button class="demo-btn" onclick={() => void demo()}><Glyph name="sparkles" size={13} /> Use a sample portrait</button>
       <label class="label" for="character-name">Character name</label>
       <input class="field" id="character-name" bind:value={name} placeholder="Character name" />
       <div class="build-row">
@@ -103,12 +103,12 @@
 <style>
   .avatar-panel { border: 1px solid var(--border); border-radius: 11px; background: var(--surface-soft); padding: clamp(.9rem, 2vw, 1.25rem); margin-top: 1rem; }
   .panel-head { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.5rem; align-items: end; margin-bottom: 1rem; }
-  .panel-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin: .35rem 0 0; }
+  .panel-head h2 { font-size: clamp(1.4rem, 3.4vw, 2rem); margin: .35rem 0 0; }
   .panel-head h2 em { color: var(--acid-text); font-style: italic; }
   .panel-head > p { margin: 0 0 .2rem; color: var(--text-muted); font-size: .9rem; line-height: 1.6; max-width: 48ch; }
   .avatar-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 1.2rem; align-items: start; }
   .dropzone { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; aspect-ratio: 3/4; max-height: 340px; border: 1px dashed var(--border-strong); border-radius: 8px; background: rgba(0,0,0,.16); cursor: pointer; overflow: hidden; text-align: center; }
-  .dropzone:hover { border-color: rgba(215,255,72,.4); }
+  .dropzone:hover { border-color: rgba(52,211,153,.4); }
   .dropzone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .dropzone.has-image { border-style: solid; }
   .dropzone img { width: 100%; height: 100%; object-fit: cover; }
@@ -122,7 +122,7 @@
   .build-row .btn { flex: 1; }
   .cost { display: inline-flex; align-items: center; gap: .2rem; font-size: .78rem; color: var(--text-faint); white-space: nowrap; }
   .build-track { margin-top: .4rem; }
-  .err { display: flex; align-items: center; gap: .25rem; color: #ff9b7f; font-size: .81rem; margin: .4rem 0 0; }
+  .err { display: flex; align-items: center; gap: .25rem; color: #fdba74; font-size: .81rem; margin: .4rem 0 0; }
   .upload-notes { display: flex; justify-content: space-between; gap: .4rem; margin-top: .7rem; padding-top: .5rem; border-top: 1px solid var(--border-soft); font-size: .5rem; color: var(--text-faint); }
   .upload-notes span { display: inline-flex; align-items: center; gap: .2rem; }
   .pack-stage { border: 1px solid var(--border); border-radius: 8px; background: rgba(0,0,0,.14); padding: .8rem; min-height: 360px; }

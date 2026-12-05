@@ -31,7 +31,7 @@
     .dock-item.active { color: var(--text-primary); }
     .dock-icon { display: grid; place-items: center; width: 34px; height: 30px; border-radius: 9px; }
     .dock-item.active .dock-icon { background: var(--border-soft); color: var(--acid-text); }
-    .dock-item.primary .dock-icon { background: #d7ff48; color: #0b0d05; width: 40px; height: 40px; margin-top: -17px; box-shadow: 0 8px 22px rgba(215,255,72,.18); }
+    .dock-item.primary .dock-icon { background: #34d399; color: #0b0d05; width: 40px; height: 40px; margin-top: -17px; box-shadow: 0 8px 22px rgba(52,211,153,.18); }
     .dock-item.primary { color: var(--acid-text); }
     .dock-item.primary span:last-child { margin-top: .15rem; }
   }

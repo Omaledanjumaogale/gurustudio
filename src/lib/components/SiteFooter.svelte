@@ -38,8 +38,8 @@
   .foot-links a:hover { color: var(--acid-text); }
   .foot-bottom { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--border); font-size: .85rem; color: var(--text-faint); flex-wrap: wrap; }
   .foot-bottom div { display: flex; gap: 1.2rem; }
-  .big-word { display: flex; align-items: flex-start; gap: .3rem; font-family: var(--font-display); font-size: clamp(4rem, 14vw, 13rem); line-height: .72; letter-spacing: -.05em; color: var(--surface); margin: 1rem 0 -.1em; white-space: nowrap; }
-  .big-word span { color: rgba(215,255,72,.07); }
+  .big-word { display: flex; align-items: flex-start; gap: .3rem; font-family: var(--font-display); font-size: clamp(2.9rem, 14vw, 8.8rem); line-height: .72; letter-spacing: -.05em; color: var(--surface); margin: 1rem 0 -.1em; white-space: nowrap; }
+  .big-word span { color: rgba(52,211,153,.07); }
   .big-word :global(svg) { color: var(--acid-text); opacity: .4; margin-top: .5rem; }
   @media (max-width: 760px) { .foot-top { grid-template-columns: 1fr; gap: 2rem; } .foot-links { gap: 1rem; } .big-word { font-size: 22vw; } }
 </style>

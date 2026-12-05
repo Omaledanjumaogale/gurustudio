@@ -4,9 +4,16 @@ import { archiveItem, engineFor, serviceStatus, signMediaId } from '$lib/server/
 import type { MediaEnv } from '$lib/server/media';
 import { routeImageModel } from '$lib/server/router';
 import { MODEL_BINDINGS, DEFAULT_IMAGE_FAMILY, DEFAULT_SPEECH_MODEL, dimensionsFor, extensionFor } from '$lib/media/catalog';
+import { estimateCredits } from '$lib/data/plans';
 
 /** Studios whose output is a spoken track; everything visual falls through to images. */
 const SPEECH_STUDIOS = new Set(['voice', 'podcast']);
+
+/** Server-side credit meter: the wallet is the only meter and the server is the ledger. */
+function costFor(studio: string, family: string): number {
+  const base = SPEECH_STUDIOS.has(studio) ? 12 : family === 'flux-schnell' ? 14 : family === 'flux-2-klein-pro' ? 34 : 22;
+  return estimateCredits({ baseCost: base, duration: 5, resolution: '1080p', audio: false });
+}
 
 export const prerender = false;
 
@@ -47,6 +54,19 @@ export const POST: RequestHandler = async ({ request, platform, locals }) => {
 
   if (engineFor(env) === 'none') {
     return json({ ok: true, engine: 'local', media: null, reason: 'no-provider' });
+  }
+
+  // Strict credits: the wallet on the account is the source of truth. The
+  // server estimates the cost before a single neuron is spent and refuses
+  // overdrawn wallets — the client's local count is never trusted.
+  const cost = costFor(studio, family);
+  if (env.DB) {
+    const wallet = await env.DB.prepare('SELECT credits FROM accounts WHERE id = ?').bind(locals.account.id)
+      .first<{ credits: number }>().catch(() => null);
+    const balance = wallet ? Number(wallet.credits) : null;
+    if (balance !== null && balance < cost) {
+      return json({ ok: false, error: `Not enough credits — this output costs ${cost} and your wallet holds ${Math.max(0, balance)}. Load credits to keep creating.`, reason: 'insufficient-credits' }, { status: 402 });
+    }
   }
 
   const started = Date.now();
@@ -103,7 +123,9 @@ export const POST: RequestHandler = async ({ request, platform, locals }) => {
         id, item.accountId, studio, prompt, item.title, item.model, item.engine, item.contentType, item.bytes, item.aspect, seed, archived.r2Key ?? null, item.createdAt
       ),
       env.DB.prepare('INSERT OR IGNORE INTO usage_daily (account_id, day, outputs, credits, neurons) VALUES (?, ?, 0, 0, 0)').bind(item.accountId, day),
-      env.DB.prepare('UPDATE usage_daily SET outputs = outputs + 1, neurons = neurons + ? WHERE account_id = ? AND day = ?').bind(result.neurons ?? 0, item.accountId, day)
+      env.DB.prepare('UPDATE usage_daily SET outputs = outputs + 1, credits = credits + ?, neurons = neurons + ? WHERE account_id = ? AND day = ?').bind(cost, result.neurons ?? 0, item.accountId, day),
+      // Debit the wallet only after a successful render — never before.
+      env.DB.prepare('UPDATE accounts SET credits = MAX(0, credits - ?) WHERE id = ?').bind(cost, item.accountId)
     ]).catch(() => undefined);
   }
 
@@ -111,6 +133,7 @@ export const POST: RequestHandler = async ({ request, platform, locals }) => {
     ok: true,
     engine: 'workers-ai',
     media,
+    creditsSpent: cost,
     routing: routing ? { family: routing.family, label: routing.label, complexity: routing.complexity, reason: routing.reason } : undefined
   });
 };

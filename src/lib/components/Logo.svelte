@@ -13,7 +13,7 @@
 <style>
   .logo { display: inline-flex; align-items: center; gap: .7rem; color: var(--text-primary); }
   .logo-mark { display: grid; grid-template-columns: repeat(3, 5px); gap: 3px; align-items: end; height: 20px; }
-  .logo-mark span { display: block; width: 5px; border-radius: 1px; background: #d7ff48; }
+  .logo-mark span { display: block; width: 5px; border-radius: 1px; background: #34d399; }
   .logo-mark span:nth-child(1) { height: 9px; }
   .logo-mark span:nth-child(2) { height: 20px; }
   .logo-mark span:nth-child(3) { height: 13px; background: var(--text-primary); }

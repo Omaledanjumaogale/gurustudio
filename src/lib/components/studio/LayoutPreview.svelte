@@ -40,17 +40,17 @@
   .panel :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
   .panel.single { grid-row: 1 / -1; }
   .panel.single.tracked :global(img) { transform: scale(1.18); object-position: 50% 35%; }
-  .seam { background: rgba(215,255,72,.28); box-shadow: 0 0 12px rgba(215,255,72,.15); }
+  .seam { background: rgba(52,211,153,.28); box-shadow: 0 0 12px rgba(52,211,153,.15); }
   .split-main { position: relative; overflow: hidden; }
   .split-main > :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .product-box { position: absolute; right: 6%; top: 18%; width: 34%; height: 64%; border-radius: 4px; overflow: hidden; border: 1px solid var(--border-strong); }
   .product-box :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .caption { position: absolute; left: 7%; right: 7%; display: flex; align-items: center; justify-content: center; z-index: 4; pointer-events: none; }
   .caption span { font-size: clamp(.62rem, 2vw, .78rem); font-weight: 700; line-height: 1.18; text-align: center; text-transform: uppercase; letter-spacing: -.01em; color: #fff; background: rgba(5,5,7,.55); padding: .16rem .3rem; border-radius: 2px; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
-  .caption.on-seam span { background: #08080a; border: 1px solid rgba(215,255,72,.55); color: var(--acid-text); }
+  .caption.on-seam span { background: #08080a; border: 1px solid rgba(52,211,153,.55); color: var(--acid-text); }
   .safe-top, .safe-bottom { position: absolute; left: 0; right: 0; height: 8%; pointer-events: none; border: 1px dashed rgba(138,199,255,.2); z-index: 3; }
   .safe-top { top: 0; border-top: 0; } .safe-bottom { bottom: 0; border-bottom: 0; }
   .phone-foot { display: flex; justify-content: space-between; align-items: center; gap: .3rem; padding: 6px 4px 1px; }
   .phone-foot .micro { font-size: .96rem; letter-spacing: .05em; color: var(--text-faint); text-transform: none; }
-  .badge { font-size: .94rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acid-text); border: 1px solid rgba(215,255,72,.25); padding: .15rem .25rem; border-radius: 3px; white-space: nowrap; }
+  .badge { font-size: .94rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acid-text); border: 1px solid rgba(52,211,153,.25); padding: .15rem .25rem; border-radius: 3px; white-space: nowrap; }
 </style>

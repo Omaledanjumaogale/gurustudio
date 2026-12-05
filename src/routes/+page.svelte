@@ -15,7 +15,7 @@
   const heroSpec: ArtworkSpec = {
     seed: 92041, studio: 'cinema', title: 'The Last Signal',
     prompt: 'A radio astronomer alone at the edge of the Atacama desert hears a voice she recognises.',
-    accent: '#d7ff48', aspect: '4:5', kind: 'feature / 01', label: 'CINEMA / LTX-2'
+    accent: '#34d399', aspect: '4:5', kind: 'feature / 01', label: 'CINEMA / LTX-2'
   };
   const heroSrc = '/renders/signal-dish.jpg';
 
@@ -34,9 +34,9 @@
   const thirdSrc = '/renders/sahara-bottle.jpg';
 
   const presets = [
-    { label: 'Thriller feature', studio: 'cinema' as const, accent: '#d7ff48', prompt: 'A radio astronomer alone at the edge of the Atacama desert hears a voice she recognises. Slow-burn, 35mm, practical light.', title: 'The Last Signal', seed: 92041, src: '/renders/signal-face.jpg' },
+    { label: 'Thriller feature', studio: 'cinema' as const, accent: '#34d399', prompt: 'A radio astronomer alone at the edge of the Atacama desert hears a voice she recognises. Slow-burn, 35mm, practical light.', title: 'The Last Signal', seed: 92041, src: '/renders/signal-face.jpg' },
     { label: 'Two-person short', studio: 'shorts' as const, accent: '#ff8caa', prompt: 'Two friends in a neon Lagos night market. Keep both faces in frame, stack the wide shot, captions on the seam.', title: 'After Dark', seed: 64012, src: '/renders/lagos-rooftop.jpg' },
-    { label: 'Brand film', studio: 'marketing' as const, accent: '#ff6a3d', prompt: 'A perfume made from harmattan dust and orange blossom. One product truth, five placements, no voiceover.', title: 'Harmattan No. 1', seed: 28014, src: '/renders/sahara-car.jpg' },
+    { label: 'Brand film', studio: 'marketing' as const, accent: '#f97316', prompt: 'A perfume made from harmattan dust and orange blossom. One product truth, five placements, no voiceover.', title: 'Harmattan No. 1', seed: 28014, src: '/renders/sahara-car.jpg' },
     { label: 'Music cue', studio: 'music' as const, accent: '#b8a1ff', prompt: 'A slow, dusty afrobeat cue. 72 BPM, talking drum, warm analog bass, for the moment before a confession.', title: 'Before the Rain', seed: 77103, src: '/renders/lowtide-vinyl.jpg' }
   ];
 
