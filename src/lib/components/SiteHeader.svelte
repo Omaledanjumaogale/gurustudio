@@ -38,12 +38,12 @@
   .site-nav::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--surface-strong), var(--scrim-soft) 70%, transparent); pointer-events: none; }
   .nav-inner { width: min(100%, 1320px); margin: 0 auto; padding: 1rem clamp(1rem, 4vw, 2.5rem); display: flex; align-items: center; gap: 2rem; }
   .links { display: flex; align-items: center; gap: 1.45rem; flex: 1; }
-  .links a { font-size: .94rem; color: #9c9a94; letter-spacing: .01em; }
+  .links a { font-size: .94rem; color: var(--text-secondary); letter-spacing: .01em; }
   .links a:hover, .links a.active { color: var(--text-primary); }
   .nav-right { display: flex; align-items: center; gap: .9rem; }
-  .signin { font-size: .94rem; color: #b7b4ac; }
+  .signin { font-size: .94rem; color: var(--text-secondary); }
   .signin:hover { color: var(--text-primary); }
-  .nav-cta { display: inline-flex; align-items: center; gap: .35rem; height: 34px; padding: 0 .8rem; border-radius: 6px; background: var(--text-primary); color: #0a0a0c; font-size: .7rem; font-weight: 640; }
+  .nav-cta { display: inline-flex; align-items: center; gap: .35rem; height: 34px; padding: 0 .8rem; border-radius: 6px; background: var(--color-acid); color: #0b0d05; font-size: .7rem; font-weight: 640; }
   .nav-cta:hover { background: #d7ff48; }
   .burger { display: none; border: 1px solid var(--border); background: var(--surface); border-radius: 6px; width: 36px; height: 36px; color: var(--text-primary); }
   .mobile-menu { display: none; }
@@ -53,7 +53,7 @@
     .nav-inner { justify-content: space-between; gap: 1rem; }
     .nav-right { gap: .5rem; }
     .nav-cta { height: 33px; }
-    .mobile-menu { display: flex; flex-direction: column; padding: .5rem 1rem 1.2rem; margin: 0 1rem; background: rgba(12,12,15,.97); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+    .mobile-menu { display: flex; flex-direction: column; padding: .5rem 1rem 1.2rem; margin: 0 1rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
     .mobile-menu > a { display: flex; align-items: center; justify-content: space-between; padding: .8rem .35rem; border-bottom: 1px solid var(--border-soft); font-size: .9rem; }
     .mm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .8rem; }
     .mm-actions .btn { width: 100%; }

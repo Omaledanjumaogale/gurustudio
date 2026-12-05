@@ -193,7 +193,7 @@
   .cover-label { position: absolute; left: .5rem; bottom: .5rem; font-size: .73rem; letter-spacing: .07em; text-transform: uppercase; padding: .18rem .3rem; border-radius: 2px; background: rgba(5,5,7,.64); color: var(--surface-strong); backdrop-filter: blur(6px); }
   .head-copy { display: flex; flex-direction: column; justify-content: center; }
   .head-copy h1 { font-size: clamp(2.4rem, 4.4vw, 4.2rem); line-height: .95; margin: .4rem 0 .5rem; }
-  .logline { color: #b8b5ad; font-size: .96rem; line-height: 1.6; max-width: 64ch; margin: 0 0 .7rem; }
+  .logline { color: var(--text-secondary); font-size: .96rem; line-height: 1.6; max-width: 64ch; margin: 0 0 .7rem; }
   .meta-row { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; margin-bottom: .7rem; }
   .meta-row > span { display: inline-flex; align-items: center; gap: .2rem; font-size: .77rem; color: var(--text-muted); }
   .status-select { display: inline-flex; align-items: center; gap: .25rem; border: 1px solid var(--border); border-radius: 999px; padding: .18rem .4rem; }

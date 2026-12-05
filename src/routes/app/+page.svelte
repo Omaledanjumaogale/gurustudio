@@ -22,7 +22,6 @@
   const plan = $derived(studio.usage.plan);
   const creditsLeft = $derived(Math.max(0, studio.usage.weeklyCredits - studio.usage.creditsUsed));
 const trialLeft = $derived(Math.max(0, studio.usage.trialCap - studio.usage.trialUsed));
-  const outputPercent = $derived(Math.min(100, Math.round((studio.usage.dailyOutputs / studio.usage.dailyCap) * 100)));
   const activeStudioData = $derived(getStudio(activeStudio));
   const defaultModel = $derived(getDefaultModel(activeStudio));
 
@@ -103,7 +102,7 @@ const trialLeft = $derived(Math.max(0, studio.usage.trialCap - studio.usage.tria
 
   <section class="metrics">
     <div><span class="micro">{plan === 'trial' ? 'Free outputs' : 'Credits left'}</span><strong class="tabular">{formatNumber(plan === 'trial' ? trialLeft : creditsLeft)}</strong><span class="metric-sub">{plan === 'trial' ? `of ${studio.usage.trialCap} on the trial` : `of ${formatNumber(studio.usage.weeklyCredits)} in your wallet`}</span></div>
-    <div><span class="micro">Outputs today</span><strong class="tabular">{studio.usage.dailyOutputs}<em>/{studio.usage.dailyCap}</em></strong><span class="mini-track"><i style={`width:${outputPercent}%`}></i></span></div>
+    <div><span class="micro">Outputs today</span><strong class="tabular">{studio.usage.dailyOutputs}</strong><span class="metric-sub">unlimited — credits are the meter</span></div>
     <div><span class="micro">Rendering now</span><strong class="tabular">{liveRuns.length.toString().padStart(2, '0')}</strong><span class="metric-sub">{studio.queue.filter((job) => job.status === 'running').length} on the local engine</span></div>
     <div><span class="micro">Projects</span><strong class="tabular">{studio.projects.length.toString().padStart(2, '0')}</strong><span class="metric-sub">{studio.runs.length} runs in the library</span></div>
   </section>
@@ -202,7 +201,7 @@ const trialLeft = $derived(Math.max(0, studio.usage.trialCap - studio.usage.tria
   .all-studios { display: inline-flex; gap: .25rem; align-items: center; font-size: .81rem; color: var(--text-faint); padding-left: .5rem; border-left: 1px solid var(--border); margin-left: .2rem; white-space: nowrap; }
   .model-badge { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: .25rem .5rem; white-space: nowrap; }
   .composer textarea { width: 100%; border: 0; background: none; resize: none; outline: none; color: var(--text-primary); font-size: clamp(.86rem, 1.2vw, 1rem); line-height: 1.55; padding: .5rem .4rem .2rem; font-family: inherit; }
-  .composer textarea::placeholder { color: #66645f; }
+  .composer textarea::placeholder { color: var(--text-faint); }
   .composer-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: .7rem; padding-top: .5rem; border-top: 1px solid var(--border); }
   .suggestions { display: flex; gap: .3rem; }
   .suggestions button { border: 1px solid var(--border); background: var(--surface-soft); border-radius: 999px; color: var(--text-muted); font-size: .8rem; padding: .3rem .5rem; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
@@ -214,10 +213,7 @@ const trialLeft = $derived(Math.max(0, studio.usage.trialCap - studio.usage.tria
   .metrics > div { padding: .8rem 1rem; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: .2rem; }
   .metrics > div:last-child { border-right: 0; }
   .metrics strong { font-size: 1.3rem; font-weight: 620; letter-spacing: -.035em; line-height: 1.1; }
-  .metrics strong em { font-style: normal; color: var(--text-faint); font-size: .8rem; }
   .metric-sub { font-size: .8rem; color: var(--text-faint); }
-  .mini-track { height: 2px; background: var(--border); border-radius: 999px; margin-top: .2rem; overflow: hidden; }
-  .mini-track i { display: block; height: 100%; background: #d7ff48; }
   .dash-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(270px, .72fr); gap: 1.8rem; align-items: start; }
   .dash-main { min-width: 0; display: flex; flex-direction: column; gap: 2rem; }
   .block-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: .8rem; }

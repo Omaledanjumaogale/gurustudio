@@ -91,7 +91,7 @@
           {#if plan.id === 'basic'}<span class="ribbon">Most popular</span>{/if}
           <div class="plan-top"><div><h3>{plan.name}</h3><p>{plan.description}</p></div>{#if plan.id === studio.usage.plan}<span class="current-pill">Current</span>{/if}</div>
           <div class="price"><strong>{price(plan)}</strong>{#if plan.price}<span>· {formatNumber(plan.credits)} credits</span>{/if}</div>
-          <div class="plan-spec"><span>{plan.seats}</span><span>{plan.dailyCap} outputs / day</span></div>
+          <div class="plan-spec"><span>{plan.seats}</span><span>{formatNumber(plan.credits)} credits</span></div>
           <ul>{#each plan.features as feature}<li><Glyph name="check" size={12} /> {feature}</li>{/each}</ul>
           <button class="btn" class:btn-acid={plan.id === 'basic'} class:btn-ghost={plan.id !== 'basic'} onclick={() => choose(plan)} disabled={plan.id === 'trial' && studio.usage.plan === 'trial'}>{plan.id === studio.usage.plan ? 'Loaded — top up again' : plan.cta}</button>
         </article>

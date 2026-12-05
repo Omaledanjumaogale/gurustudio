@@ -48,7 +48,7 @@
 
 <style>
   .a2hs-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(4,5,4,.62); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 1.2rem; }
-  .a2hs { position: relative; width: min(360px, 100%); background: #101210; border: 1px solid rgba(215,255,72,.22); border-radius: 16px; padding: 1.5rem 1.3rem 1.2rem; text-align: center; box-shadow: 0 30px 70px -30px rgba(0,0,0,.8), 0 0 40px rgba(215,255,72,.08); }
+  .a2hs { position: relative; width: min(360px, 100%); background: var(--color-panel); border: 1px solid rgba(215,255,72,.22); border-radius: 16px; padding: 1.5rem 1.3rem 1.2rem; text-align: center; box-shadow: 0 30px 70px -30px rgba(0,0,0,.8), 0 0 40px rgba(215,255,72,.08); }
   .close { position: absolute; top: .6rem; right: .6rem; background: transparent; border: 0; color: var(--text-faint); cursor: pointer; padding: .3rem; }
   .mark { width: 52px; height: 52px; margin: 0 auto .8rem; border-radius: 14px; background: rgba(215,255,72,.1); border: 1px solid rgba(215,255,72,.3); display: grid; place-items: center; color: var(--acid-text); }
   h2 { font-size: 1.05rem; margin: 0 0 .3rem; color: var(--text-primary); }

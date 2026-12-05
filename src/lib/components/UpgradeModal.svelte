@@ -67,6 +67,6 @@
   .plan .btn { width: 100%; }
   .trial-row { display: flex; justify-content: center; gap: .5rem; align-items: center; margin-top: 1.2rem; font-size: .94rem; color: #7f7d76; flex-wrap: wrap; }
   .trial-row button { display: inline-flex; align-items: center; gap: .3rem; background: none; border: 0; color: var(--acid-text); font-size: .94rem; }
-  .fine { margin: 1.1rem 0 0; color: #66645f; font-size: .85rem; line-height: 1.5; text-align: center; }
+  .fine { margin: 1.1rem 0 0; color: var(--text-faint); font-size: .85rem; line-height: 1.5; text-align: center; }
   @media (max-width: 700px) { .plans { grid-template-columns: 1fr; } ul { min-height: 0; } .modal { border-radius: 16px; } }
 </style>

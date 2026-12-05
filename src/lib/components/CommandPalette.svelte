@@ -100,7 +100,7 @@
   .result-copy { display: flex; flex-direction: column; gap: .15rem; flex: 1; min-width: 0; }
   .result-copy strong { font-size: .78rem; font-weight: 600; }
   .result-copy span { font-size: .86rem; color: var(--text-muted); }
-  .result > :global(svg) { color: #5e5c57; }
+  .result > :global(svg) { color: var(--text-faint); }
   .empty { padding: 1.4rem .8rem; color: var(--text-muted); font-size: .8rem; text-align: center; }
   .foot { display: flex; gap: 1rem; padding: .6rem .9rem; border-top: 1px solid var(--border); color: var(--text-faint); font-size: .81rem; }
   .foot span { display: flex; align-items: center; gap: .25rem; }

@@ -204,7 +204,7 @@
   .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; }
   .how-step { border: 1px solid var(--border); border-radius: 7px; padding: .7rem; display: flex; gap: .55rem; align-items: flex-start; }
   .how-num { width: 1.3rem; height: 1.3rem; border-radius: 50%; background: rgba(215,255,72,.12); color: var(--acid-text); display: grid; place-items: center; font-size: .6rem; font-weight: 700; flex-shrink: 0; }
-  .how-step p { margin: 0; font-size: .8rem; line-height: 1.55; color: #b8b6ae; }
+  .how-step p { margin: 0; font-size: .8rem; line-height: 1.55; color: var(--text-secondary); }
   .how-step strong { color: inherit; }
 
   .lower { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
@@ -217,7 +217,7 @@
   .kind { text-transform: uppercase; letter-spacing: .08em; font-size: .73rem; padding: .12rem .35rem; border-radius: 4px; background: var(--border-soft); }
   .kind-referral { background: rgba(215,255,72,.12); color: var(--acid-text); }
   .kind-payout { background: rgba(255,140,170,.12); color: #ff8caa; }
-  .detail { flex: 1; color: #b8b6ae; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .detail { flex: 1; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .amount { font-weight: 640; }
   .amount.credit { color: var(--acid-text); }
   .name { flex: 1; }

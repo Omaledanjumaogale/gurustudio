@@ -300,7 +300,7 @@
   .prompt-suggest button:hover { color: var(--text-secondary); border-color: var(--border-strong); }
   .settings { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; border-top: 1px solid var(--border); padding-top: .55rem; margin-bottom: .5rem; }
   .setting { display: flex; flex-direction: column; gap: .15rem; }
-  .routing-note { display: flex; align-items: flex-start; gap: .25rem; font-size: .96rem; line-height: 1.5; color: #b8b6ae; margin: .1rem 0 0; }
+  .routing-note { display: flex; align-items: flex-start; gap: .25rem; font-size: .96rem; line-height: 1.5; color: var(--text-secondary); margin: .1rem 0 0; }
   .routing-note strong { color: var(--acid-text); }
   .routing-note :global(.spin) { animation: route-spin 1s linear infinite; }
   @keyframes route-spin { to { transform: rotate(360deg); } }

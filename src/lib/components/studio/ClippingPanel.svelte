@@ -178,7 +178,7 @@
   .moment-copy { display: flex; flex-direction: column; gap: .1rem; min-width: 0; flex: 1; }
   .moment-copy strong { font-size: .84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .moment-copy span { font-size: .5rem; color: var(--text-faint); }
-  .moment-copy em { font-style: normal; font-size: .96rem; color: #8d8b84; }
+  .moment-copy em { font-style: normal; font-size: .96rem; color: var(--text-secondary); }
   .moment-detail { border: 1px solid var(--border); border-radius: 8px; padding: .75rem; background: rgba(0,0,0,.12); }
   .detail-head { display: flex; justify-content: space-between; gap: .5rem; align-items: flex-start; margin-bottom: .6rem; }
   .detail-head h3 { margin: .2rem 0 0; font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; line-height: 1.1; }

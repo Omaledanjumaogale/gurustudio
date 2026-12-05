@@ -116,8 +116,10 @@ describe('entitlements', () => {
     expect(canGenerate({ ...usage, trialUsed: 3 }).ok).toBe(false);
   });
 
-  it('enforces daily caps and weekly credits', () => {
-    expect(canGenerate({ ...usage, plan: 'basic', dailyOutputs: 3 }).ok).toBe(false);
+  it('meters by credits only — no daily cap', () => {
+    // Generation stays open on a paid plan; the credits wallet is the only meter.
+    expect(canGenerate({ ...usage, plan: 'basic', dailyOutputs: 3, weeklyCredits: 5000, creditsUsed: 100 }).ok).toBe(true);
+    expect(canGenerate({ ...usage, plan: 'basic', dailyOutputs: 999, weeklyCredits: 5000, creditsUsed: 100 }).ok).toBe(true);
     expect(canGenerate({ ...usage, plan: 'basic', weeklyCredits: 5000, creditsUsed: 5000 }).ok).toBe(false);
   });
 
