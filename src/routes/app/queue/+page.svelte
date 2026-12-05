@@ -81,7 +81,7 @@
 
 <style>
   .page-head { display: grid; grid-template-columns: 1.2fr .8fr; gap: 1.4rem; align-items: end; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
-  .page-head h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: var(--acid-text); font-style: italic; }
+  .page-head h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: var(--acid-text); font-style: italic; }
   .page-head p:not(.eyebrow) { color: var(--text-muted); font-size: .7rem; line-height: 1.65; max-width: 60ch; margin: 0; }
   .engine-card { border: 1px solid rgba(52,211,153,.18); border-radius: 8px; background: linear-gradient(150deg, rgba(52,211,153,.05), var(--surface-soft)); padding: .65rem .75rem; }
   .engine-top { display: flex; align-items: center; gap: .35rem; font-size: .6rem; } .engine-top strong { font-weight: 610; } .engine-top .mono { margin-left: auto; color: var(--text-faint); font-size: .96rem; }

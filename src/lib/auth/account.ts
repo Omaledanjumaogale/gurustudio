@@ -20,6 +20,8 @@ export interface Account {
   providers: string[];
   /** Studio credits in the wallet — never expire, recharge only on purchase. */
   credits?: number;
+  /** Feature flags persisted on the account (admin console controls). */
+  flags?: Record<string, boolean>;
 }
 
 export interface ReferralVerification {

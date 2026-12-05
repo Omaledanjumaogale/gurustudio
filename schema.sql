@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS accounts (
   referral_code TEXT NOT NULL UNIQUE,
   referred_by TEXT,
   credits INTEGER NOT NULL DEFAULT 0,
+  flags TEXT,
   onboarding_seen INTEGER NOT NULL DEFAULT 0,
   theme TEXT NOT NULL DEFAULT 'dark',
   created_at INTEGER NOT NULL,

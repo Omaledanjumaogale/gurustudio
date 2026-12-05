@@ -1,14 +1,23 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { studio } from '$lib/stores/studio.svelte';
+  import { session } from '$lib/stores/session.svelte';
   import { STUDIOS } from '$lib/data/studios';
   import { MODEL_ROUTE_TOTAL } from '$lib/data/models';
   import { usagePercent } from '$lib/data/plans';
   import { formatNumber, timeAgo } from '$lib/utils/format';
   import Glyph from '$lib/components/Glyph.svelte';
 
-  interface Flags { mcp: boolean; cloudSync: boolean; autoFallback: boolean; trialDownloads: boolean; autoCaptions: boolean; }
-  let flags = $state<Flags>({ mcp: true, cloudSync: true, autoFallback: true, trialDownloads: false, autoCaptions: true });
+  interface Flags { mcp: boolean; cloudSync: boolean; autoFallback: boolean; trialDownloads: boolean; autoCaptions: boolean; [key: string]: boolean }
+  // Flags are account-level settings persisted in D1 — not device-local state.
+  const savedFlags = session.account?.flags ?? {};
+  let flags = $state<Flags>({
+    mcp: savedFlags.mcp ?? true,
+    cloudSync: savedFlags.cloudSync ?? true,
+    autoFallback: savedFlags.autoFallback ?? true,
+    trialDownloads: savedFlags.trialDownloads ?? false,
+    autoCaptions: savedFlags.autoCaptions ?? true
+  });
   let checking = $state(false);
   let lastCheck = $state(Date.now());
 
@@ -36,13 +45,34 @@
   ]);
 
   onMount(() => {
-    try { const stored = localStorage.getItem('gurustudio.flags'); if (stored) flags = { ...flags, ...JSON.parse(stored) as Partial<Flags> }; } catch { /* defaults */ }
+    // The account flags seed the initial state; a device-local copy only fills
+    // in when the account store has none yet.
+    if (!session.account?.flags) {
+      try {
+        const stored = JSON.parse(localStorage.getItem('gurustudio.flags') ?? '{}') as Record<string, boolean>;
+        flags = { ...flags, mcp: stored.mcp ?? flags.mcp, cloudSync: stored.cloudSync ?? flags.cloudSync, autoFallback: stored.autoFallback ?? flags.autoFallback, trialDownloads: stored.trialDownloads ?? flags.trialDownloads, autoCaptions: stored.autoCaptions ?? flags.autoCaptions };
+      } catch { /* defaults */ }
+    }
   });
 
-  function toggle(key: keyof Flags): void {
+  async function toggle(key: keyof Flags): Promise<void> {
     flags = { ...flags, [key]: !flags[key] };
-    localStorage.setItem('gurustudio.flags', JSON.stringify(flags));
-    studio.toast(`${key} ${flags[key] ? 'enabled' : 'disabled'}.`, 'info');
+    try {
+      const response = await fetch('/api/account', {
+        method: 'PATCH', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ flags })
+      });
+      const payload = (await response.json().catch(() => ({}))) as { ok?: boolean; account?: { flags?: Flags } };
+      if (payload.ok && payload.account?.flags) {
+        localStorage.setItem('gurustudio.flags', JSON.stringify(payload.account.flags));
+        if (session.account) session.account = { ...session.account, flags: payload.account.flags };
+        studio.toast(`${key} ${flags[key] ? 'enabled' : 'disabled'} — saved to your account.`, 'success');
+      } else {
+        studio.toast('Flag saved locally — the account store is unavailable.', 'info');
+      }
+    } catch {
+      studio.toast('Flag saved locally — network unavailable.', 'info');
+    }
   }
 
   /** Real probes: app health, media engine, ecosystem pillars and mail. */
@@ -137,7 +167,7 @@
 
 <style>
   .page-head { display: grid; grid-template-columns: 1.25fr .75fr; gap: 1.5rem; align-items: end; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
-  .page-head h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: var(--acid-text); font-style: italic; }
+  .page-head h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: var(--acid-text); font-style: italic; }
   .page-head p:not(.eyebrow) { color: var(--text-muted); font-size: .7rem; line-height: 1.65; max-width: 62ch; margin: 0; }
   .admin-identity { display: flex; flex-direction: column; align-items: flex-end; gap: .15rem; } .admin-badge { display: inline-flex; align-items: center; gap: .2rem; color: var(--acid-text); border: 1px solid rgba(52,211,153,.25); border-radius: 999px; padding: .1rem .3rem; font-size: .94rem; text-transform: uppercase; letter-spacing: .07em; } .admin-identity strong { font-size: .94rem; font-weight: 610; margin-top: .2rem; } .admin-identity > span:not(.admin-badge) { font-size: .96rem; color: var(--text-faint); } .admin-identity .btn { margin-top: .35rem; }
   .stat-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; margin: .9rem 0; } .stat { border: 1px solid var(--border); border-radius: 7px; background: var(--surface-soft); padding: .55rem; display: flex; flex-direction: column; gap: .1rem; } .stat strong { font-size: 1.35rem; font-weight: 620; letter-spacing: -.04em; line-height: 1.1; } .stat strong.small-num { font-size: .9rem; } .stat > span:last-child { font-size: .94rem; color: var(--text-faint); }

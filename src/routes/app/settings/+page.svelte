@@ -163,7 +163,7 @@
 
 <style>
   .page-head { display: grid; grid-template-columns: 1.25fr .75fr; gap: 1.4rem; align-items: end; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
-  .page-head h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: var(--acid-text); font-style: italic; }
+  .page-head h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: var(--acid-text); font-style: italic; }
   .page-head p:not(.eyebrow) { color: var(--text-muted); font-size: .7rem; line-height: 1.65; max-width: 60ch; margin: 0; }
   .identity-card { display: flex; align-items: center; gap: .6rem; justify-content: flex-end; } .identity-card > div { display: flex; flex-direction: column; } .identity-card strong { font-size: .94rem; font-weight: 610; } .identity-card span { font-size: .5rem; color: var(--text-muted); } .plan-tag { color: var(--acid-text) !important; text-transform: capitalize; margin-top: .1rem; }
   .settings-layout { display: grid; grid-template-columns: 190px 1fr; gap: .9rem; margin-top: .9rem; align-items: start; }

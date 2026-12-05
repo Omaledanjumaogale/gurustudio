@@ -111,7 +111,7 @@
 
 <style>
   .page-head { display: grid; grid-template-columns: 1.2fr .8fr; gap: 1.5rem; align-items: end; padding-bottom: 1.3rem; border-bottom: 1px solid var(--border); }
-  .page-head h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); margin: .45rem 0; line-height: .94; }
+  .page-head h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); margin: .45rem 0; line-height: .94; }
   .page-head h1 em { color: var(--acid-text); font-style: italic; }
   .page-head p:not(.eyebrow) { color: var(--text-muted); font-size: .7rem; line-height: 1.65; max-width: 62ch; margin: 0; }
   .head-side { display: flex; align-items: flex-end; gap: 1rem; justify-content: flex-end; flex-wrap: wrap; }

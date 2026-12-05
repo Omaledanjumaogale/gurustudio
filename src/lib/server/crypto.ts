@@ -68,6 +68,7 @@ export interface AccountRow {
   referred_by: string | null;
   onboarding_seen: number;
   theme: string;
+  flags: string | null;
   created_at: number;
   updated_at: number;
   last_seen_at: number | null;
@@ -93,8 +94,18 @@ export function toPublicAccount(row: AccountRow): PublicAccount {
     createdAt: row.created_at,
     onboardingSeen: Boolean(row.onboarding_seen),
     hasPassword: Boolean(row.password_hash),
-    providers: [row.google_id ? 'google' : '', row.github_id ? 'github' : '', row.password_hash ? 'password' : ''].filter(Boolean)
+    providers: [row.google_id ? 'google' : '', row.github_id ? 'github' : '', row.password_hash ? 'password' : ''].filter(Boolean),
+    flags: parseFlags(row.flags)
   };
+}
+
+function parseFlags(raw: string | null): Record<string, boolean> {
+  try {
+    const parsed = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
+    return typeof parsed === 'object' && parsed !== null ? parsed as Record<string, boolean> : {};
+  } catch {
+    return {};
+  }
 }
 
 export interface SessionRow {

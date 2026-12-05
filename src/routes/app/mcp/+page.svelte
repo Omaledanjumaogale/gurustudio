@@ -87,7 +87,7 @@
 
 <style>
   .page-head { display: grid; grid-template-columns: 1.25fr .75fr; gap: 1.5rem; align-items: end; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
-  .page-head h1 { font-size: clamp(2rem, 5.4vw, 3.4rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: var(--acid-text); font-style: italic; }
+  .page-head h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: var(--acid-text); font-style: italic; }
   .page-head p:not(.eyebrow) { color: var(--text-muted); font-size: .7rem; line-height: 1.65; max-width: 62ch; margin: 0; }
   .mcp-stats { display: flex; gap: 1.1rem; justify-content: flex-end; } .mcp-stats div { display: flex; flex-direction: column; text-align: right; } .mcp-stats strong { font-size: 1.4rem; font-weight: 620; line-height: 1; } .mcp-stats span { font-size: .73rem; color: var(--text-faint); }
   .endpoint-card { border: 1px solid rgba(52,211,153,.18); border-radius: 8px; background: linear-gradient(150deg, rgba(52,211,153,.04), var(--surface-soft)); padding: .7rem; margin: .9rem 0; }

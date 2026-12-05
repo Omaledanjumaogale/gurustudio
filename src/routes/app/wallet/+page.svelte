@@ -177,7 +177,7 @@
 <style>
   .wallet-page { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 3rem; }
   .page-head { display: grid; grid-template-columns: 1.2fr .8fr; gap: 1.5rem; align-items: end; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
-  .page-head h1 { font-size: clamp(1.9rem, 5.2vw, 3.1rem); margin: .45rem 0; line-height: .94; }
+  .page-head h1 { font-size: clamp(1.65rem, 3.1vw, 2.2rem); margin: .45rem 0; line-height: .94; }
   .page-head h1 em { color: var(--acid-text); font-style: italic; }
   .page-head p:not(.eyebrow) { color: var(--text-muted); font-size: .7rem; line-height: 1.65; max-width: 60ch; margin: 0; }
   .id-card { border: 1px solid var(--border); border-radius: 7px; background: var(--surface-soft); padding: .9rem; display: flex; flex-direction: column; gap: .3rem; align-items: flex-start; }
