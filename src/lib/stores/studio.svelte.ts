@@ -276,7 +276,8 @@ if (!this.workspace.cloudSync) void this.connectCloud().catch(() => undefined);
       ...this.usage,
       plan: this.usage.plan,
       dailyOutputs: this.usage.dailyOutputs + 1,
-      creditsUsed: Math.min(this.usage.weeklyCredits || Number.MAX_SAFE_INTEGER, this.usage.creditsUsed + quote.credits),
+      // Credit debits happen on the server after a successful render — the
+      // client only tracks the trial's three free outputs locally.
       trialUsed: this.usage.plan === "trial" ? Math.min(this.usage.trialCap, this.usage.trialUsed + 1) : this.usage.trialUsed
     };
     const job: QueueJob = {
