@@ -8,7 +8,7 @@ GuruStudio is an independent implementation. This document records what was stud
 - **REA** was loaded as the reverse-engineering workflow reference. It was used to reason about app surfaces, state and integration seams.
 - **Ghidra** was not available in this environment (no `ghidraRun`, and the targets here are source repositories rather than native binaries). No decompilation was performed.
 - No repository was cloned wholesale into the product. Patterns were reimplemented in SvelteKit/TypeScript.
-- `research/upstream-notes/` contains the collected metadata, READMEs and tree summaries used for the audit.
+- The collected metadata, READMEs and tree summaries used for the audit were working notes and are not shipped in this repository; the matrix below is the record of what was studied.
 
 ## Repository matrix
 

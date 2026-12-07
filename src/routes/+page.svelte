@@ -37,7 +37,7 @@
     { label: 'Thriller feature', studio: 'cinema' as const, accent: '#34d399', prompt: 'A radio astronomer alone at the edge of the Atacama desert hears a voice she recognises. Slow-burn, 35mm, practical light.', title: 'The Last Signal', seed: 92041, src: '/renders/signal-face.jpg' },
     { label: 'Two-person short', studio: 'shorts' as const, accent: '#ff8caa', prompt: 'Two friends in a neon Lagos night market. Keep both faces in frame, stack the wide shot, captions on the seam.', title: 'After Dark', seed: 64012, src: '/renders/lagos-rooftop.jpg' },
     { label: 'Brand film', studio: 'marketing' as const, accent: '#f97316', prompt: 'A perfume made from harmattan dust and orange blossom. One product truth, five placements, no voiceover.', title: 'Harmattan No. 1', seed: 28014, src: '/renders/sahara-car.jpg' },
-    { label: 'Music cue', studio: 'music' as const, accent: '#b8a1ff', prompt: 'A slow, dusty afrobeat cue. 72 BPM, talking drum, warm analog bass, for the moment before a confession.', title: 'Before the Rain', seed: 77103, src: '/renders/lowtide-vinyl.jpg' }
+    { label: 'Music cue', studio: 'music' as const, accent: 'var(--color-violet)', prompt: 'A slow, dusty afrobeat cue. 72 BPM, talking drum, warm analog bass, for the moment before a confession.', title: 'Before the Rain', seed: 77103, src: '/renders/lowtide-vinyl.jpg' }
   ];
 
   let presetIndex = $state(0);
@@ -95,6 +95,7 @@
             <span class="ui-chip"><span class="live-dot"></span> shot 04 / 18</span>
             <span class="ui-chip mono">00:00:14:08</span>
           </div>
+          <div class="stage-scrim" aria-hidden="true"></div>
           <div class="stage-caption"><span>An astronomer listens.</span><span>35mm · 2.39:1 · Dolby</span></div>
         </div>
         <div class="stage-side">

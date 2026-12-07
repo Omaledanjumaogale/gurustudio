@@ -2,12 +2,12 @@ import type { Character, Shot, StoryboardPlan, StudioSlug } from '$lib/types';
 import { accentFrom, palette, seedFrom } from '$lib/utils/random';
 
 const GENRES: Array<{ keywords: string[]; genre: string; accent: string }> = [
-  { keywords: ["space", "star", "signal", "robot", "future", "orbit", "alien", "sci-fi"], genre: "Sci-fi", accent: "#8ac7ff" },
+  { keywords: ["space", "star", "signal", "robot", "future", "orbit", "alien", "sci-fi"], genre: "Sci-fi", accent: "#38bdf8" },
   { keywords: ["fashion", "perfume", "campaign", "luxury", "brand", "product"], genre: "Fashion / Campaign", accent: "#ff8caa" },
   { keywords: ["documentary", "city", "portrait", "real", "maker", "field"], genre: "Documentary", accent: "#f4c76b" },
-  { keywords: ["music", "song", "dance", "concert", "album", "dusk"], genre: "Music film", accent: "#b8a1ff" },
-  { keywords: ["horror", "dark", "night", "ghost", "fear", "blood"], genre: "Horror", accent: "#ff6a3d" },
-  { keywords: ["kids", "family", "animation", "cute", "adventure"], genre: "Animation / Family", accent: "#d7ff48" },
+  { keywords: ["music", "song", "dance", "concert", "album", "dusk"], genre: "Music film", accent: "#a78bfa" },
+  { keywords: ["horror", "dark", "night", "ghost", "fear", "blood"], genre: "Horror", accent: "#f97316" },
+  { keywords: ["kids", "family", "animation", "cute", "adventure"], genre: "Animation / Family", accent: "#34d399" },
   { keywords: ["comedy", "funny", "satire", "warm"], genre: "Comedy", accent: "#f4c76b" }
 ];
 

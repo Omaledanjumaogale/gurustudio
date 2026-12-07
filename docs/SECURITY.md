@@ -42,13 +42,15 @@ form-action 'self';
 
 ## Authentication and authorization
 
-The demo workspace is single-user and local. Before charging real customers, add:
+Identity is real: D1 accounts with PBKDF2 password hashing, server-issued `gs_session` cookies, Google/GitHub OAuth and E-WIN identity codes. `hooks.server.ts` redirects every `/app*` request to `/login` when there is no session, and `/app/admin` additionally requires `role = superadmin`.
 
-- a real identity provider (Clerk, Auth0, Supabase Auth or Cloudflare Access);
-- server-side session validation for every `/api/*` call that spends credits;
+Credit spending is enforced server-side: `/api/generate` debits the ledger once and returns `402` when funds are short. The client never self-charges.
+
+Still to add before multi-tenant scale:
+
 - workspace membership checks for shared projects;
-- signed download URLs or short-lived tokens;
-- rate limiting per identity and IP on generation and MCP endpoints.
+- rate limiting per identity and IP on generation and MCP endpoints (a `AUTH_LIMITER` binding is already wired for auth);
+- short-lived signed URLs for media downloads.
 
 **The current `gateDownload()` is UI entitlement, not cryptographic enforcement.** A determined user can read local state. Do not treat it as a paywall for valuable assets until downloads are served by an authorized backend.
 

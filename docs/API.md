@@ -1,6 +1,6 @@
 # API
 
-All routes are stateless, JSON-only and safe to call from agents. They never mutate a workspace or spend credits.
+Public routes are stateless, JSON-only and safe to call from agents. They never mutate a workspace or spend credits. Authenticated routes are documented further down and always act on the signed-in account.
 
 Base URL: `http://localhost:5173` in development, your Pages domain in production.
 
@@ -122,6 +122,61 @@ Errors follow JSON-RPC (`-32700`, `-32600`, `-32601`). Tool failures return `isE
 ## CORS
 
 `/api/mcp` allows `GET`, `POST` and `OPTIONS` from any origin for agent interoperability. Production deployments should replace the wildcard with an allowlist and require a bearer token.
+---
+
+## Authenticated routes
+
+These routes require the `gs_session` cookie and act on the caller's own account. They never accept a workspace id from the client — the session decides whose ledger is touched.
+
+## `GET /api/account`
+
+Returns the signed-in account: profile, workspace name, plan and effective flags.
+
+```bash
+curl -s https://gurustudio.ewinproject.org/api/account -H "cookie: gs_session=<token>" | jq
+```
+
+## `PATCH /api/account`
+
+Updates profile fields and persisted feature flags. Flags are written to `accounts.flags` so they survive a device change.
+
+## `GET /api/wallet`
+
+Wallet balance plus the ledger entries behind it. Amounts are integers in kobo; nothing is computed client-side.
+
+## `POST /api/wallet/checkout`
+
+Activates a plan and writes a real subscription receipt. The body carries the plan id; the server resolves the price, writes the ledger row and credits a referrer 25% of a first payment. Insufficient funds returns `402`.
+
+## `GET /api/invoices`
+
+Returns downloadable receipts derived from the same ledger. There is no separate invoice table to drift out of sync.
+
+## `POST /api/generate`
+
+The credit-gated generation envelope. The composer calls this before any local render.
+
+- `402` — insufficient credits. The client must not fall back to a free offline render.
+- The debit happens **once, server-side**, from the ledger row.
+- The response describes the run; rendering stays on the device.
+
+## `GET /api/ewin/status`
+
+Live health of the two E-WIN pillars this product depends on. The app shell launcher and the footer read this; neither hardcodes a status string.
+
+```json
+{
+  "ok": true,
+  "portal": { "url": "https://ewinproject.org", "ok": true, "status": 200, "latencyMs": 303 },
+  "gurubot": {
+    "url": "https://gurubot.ewinproject.org",
+    "ok": true, "status": 200, "latencyMs": 310,
+    "service": { "status": "operational", "providers": { "configured": 5, "total": 30 } }
+  },
+  "apps": [{ "slug": "ewin", "name": "E-WIN Project", "url": "https://ewinproject.org", "role": "..." }]
+}
+```
+
 
 ## Limits
 

@@ -101,30 +101,30 @@
 </AuthLayout>
 
 <style>
-.referred { display: flex; align-items: flex-start; gap: .5rem; padding: .7rem .8rem; border: 1px solid rgba(52,211,153,.25); border-radius: 8px; background: rgba(52,211,153,.05); color: var(--muted-text, #b9b6ad); font-size: .9rem; line-height: 1.5; margin-bottom: 1rem; }
+.referred { display: flex; align-items: flex-start; gap: .5rem; padding: .7rem .8rem; border: 1px solid rgba(52,211,153,.25); border-radius: var(--r-sm); background: rgba(52,211,153,.05); color: var(--muted-text, #b9b6ad); font-size: var(--fs-base); line-height: 1.5; margin-bottom: 1rem; }
 .referred strong { color: var(--acid-text); }
 .referred.invalid { border-color: rgba(255,155,127,.35); background: rgba(255,155,127,.06); }
 .sso { display: grid; gap: .5rem; }
-.sso-btn { display: flex; align-items: center; justify-content: center; gap: .55rem; width: 100%; min-height: 44px; padding: .65rem; border-radius: 8px; border: 1px solid var(--line, var(--border)); background: var(--surface, var(--surface)); color: var(--fg, #fff); font-size: .96rem; font-weight: 580; }
+.sso-btn { display: flex; align-items: center; justify-content: center; gap: .55rem; width: 100%; min-height: 44px; padding: .65rem; border-radius: var(--r-sm); border: 1px solid var(--line, var(--border)); background: var(--surface, var(--surface)); color: var(--text-primary); font-size: var(--fs-base); font-weight: 580; }
 .sso-btn:hover { border-color: rgba(52,211,153,.45); }
 .or { display: flex; align-items: center; gap: .6rem; margin: .95rem 0; }
 .or span { height: 1px; flex: 1; background: var(--line, var(--border)); }
-.or p { margin: 0; color: var(--muted-text, #6b6860); font-size: .79rem; text-transform: uppercase; letter-spacing: .11em; }
+.or p { margin: 0; color: var(--muted-text, #6b6860); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .11em; }
 form { display: flex; flex-direction: column; }
 .password { position: relative; }
 .password .field { padding-right: 3.6rem; }
-.peek { position: absolute; right: .45rem; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--text-secondary); font-size: .6rem; min-height: 32px; padding: 0 .4rem; }
-.strength { display: flex; align-items: center; gap: .5rem; margin: -.35rem 0 .6rem; font-size: .81rem; color: var(--muted-text, #8a877f); }
+.peek { position: absolute; right: .45rem; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--text-secondary); font-size: var(--fs-2xs); min-height: 32px; padding: 0 .4rem; }
+.strength { display: flex; align-items: center; gap: .5rem; margin: -.35rem 0 .6rem; font-size: var(--fs-xs); color: var(--muted-text, #8a877f); }
 .bars { display: flex; gap: .2rem; }
 .bars i { display: block; width: 26px; height: 3px; border-radius: 999px; background: var(--border); }
 .bars i.on { background: #34d399; }
-.bars i.warn { background: #fdba74; }
-.terms { display: flex; gap: .5rem; align-items: flex-start; font-size: .86rem; line-height: 1.5; color: var(--muted-text, var(--text-secondary)); margin: .2rem 0 .75rem; }
+.bars i.warn { background: #fb923c; }
+.terms { display: flex; gap: .5rem; align-items: flex-start; font-size: var(--fs-base); line-height: 1.5; color: var(--muted-text, var(--text-secondary)); margin: .2rem 0 .75rem; }
 .terms input { margin-top: .15rem; accent-color: var(--acid-text); width: 15px; height: 15px; flex: none; }
 .terms a { color: var(--acid-text); text-decoration: underline; text-underline-offset: 2px; }
-.error { display: flex; gap: .35rem; align-items: flex-start; color: #fdba74; font-size: .87rem; line-height: 1.45; margin: 0 0 .55rem; }
+.error { display: flex; gap: .35rem; align-items: flex-start; color: #fb923c; font-size: var(--fs-base); line-height: 1.45; margin: 0 0 .55rem; }
 .submit { width: 100%; min-height: 44px; }
-.switch { color: var(--muted-text, var(--text-secondary)); font-size: .94rem; margin: 1.1rem 0 0; text-align: center; }
+.switch { color: var(--muted-text, var(--text-secondary)); font-size: var(--fs-base); margin: 1.1rem 0 0; text-align: center; }
 .switch a { color: var(--acid-text); font-weight: 610; }
-.fine { color: var(--muted-text, #6b6860); font-size: .81rem; line-height: 1.55; text-align: center; margin: .75rem 0 0; }
+.fine { color: var(--muted-text, #6b6860); font-size: var(--fs-xs); line-height: 1.55; text-align: center; margin: .75rem 0 0; }
 </style>

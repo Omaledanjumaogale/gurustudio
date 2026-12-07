@@ -18,11 +18,11 @@ export interface MailResult {
 const DEFAULT_FROM = 'GuruStudio <onboarding@resend.dev>';
 
 function shell(title: string, bodyHtml: string): string {
-  return `<div style="font-family:Georgia,serif;background:#0b0d08;padding:24px 12px">
-  <div style="max-width:560px;margin:0 auto;background:#101210;border:1px solid #26281f;border-radius:12px;overflow:hidden">
-    <div style="background:#d7ff48;padding:18px 28px"><strong style="font-size:19px;color:#0b0d08">GuruStudio</strong></div>
+  return `<div style="font-family:Georgia,serif;background:#04120c;padding:24px 12px">
+  <div style="max-width:560px;margin:0 auto;background:#0f1417;border:1px solid #232a2b;border-radius:12px;overflow:hidden">
+    <div style="background:#34d399;padding:18px 28px"><strong style="font-size:19px;color:#04120c">GuruStudio</strong></div>
     <div style="padding:28px"><h2 style="color:#f4f0e7;margin:0 0 10px;font-size:20px">${title}</h2>${bodyHtml}</div>
-    <div style="padding:16px 28px;border-top:1px solid #26281f"><span style="color:#5d5b52;font-size:11px">E-WIN Project Ecosystem · Lagos / Worldwide</span></div>
+    <div style="padding:16px 28px;border-top:1px solid #232a2b"><span style="color:#8f8d86;font-size:11px">E-WIN Project Ecosystem · Lagos / Worldwide</span></div>
   </div>
 </div>`;
 }
@@ -51,16 +51,16 @@ export async function sendMail(env: Record<string, unknown>, input: MailInput): 
 export function welcomeEmail(name: string, referralCode: string, ewinId: string): string {
   return shell(
     'Your studio is open.',
-    `<p style="color:#a5a299;font-size:14px;line-height:1.6">Welcome, ${name}. Direct films, cut shorts, paint frames and publish voices — every render plans itself before it costs you a credit.</p>
-     <p style="color:#a5a299;font-size:14px;line-height:1.6">Your referral code is <strong style="color:#d7ff48">${referralCode}</strong> and your E-WIN identity is <strong style="color:#d7ff48">${ewinId}</strong>. Share your invite link and earn 25% of every payment your downline makes, renewals included.</p>
-     <p style="margin:18px 0 0"><a href="https://gurustudio.ewinproject.org/app" style="background:#d7ff48;color:#0b0d08;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px">Open the studio</a></p>`
+    `<p style="color:#b8b5ad;font-size:14px;line-height:1.6">Welcome, ${name}. Direct films, cut shorts, paint frames and publish voices — every render plans itself before it costs you a credit.</p>
+     <p style="color:#b8b5ad;font-size:14px;line-height:1.6">Your referral code is <strong style="color:#34d399">${referralCode}</strong> and your E-WIN identity is <strong style="color:#34d399">${ewinId}</strong>. Share your invite link and earn 25% of every payment your downline makes, renewals included.</p>
+     <p style="margin:18px 0 0"><a href="https://gurustudio.ewinproject.org/app" style="background:#34d399;color:#04120c;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px">Open the studio</a></p>`
   );
 }
 
 export function referralEarnedEmail(amount: string, payer: string): string {
   return shell(
     'You just earned.',
-    `<p style="color:#a5a299;font-size:14px;line-height:1.6"><strong style="color:#d7ff48">${amount}</strong> landed in your wallet from ${payer}'s payment. It is available now — pay out to your E-WIN central wallet any time.</p>
-     <p style="margin:18px 0 0"><a href="https://gurustudio.ewinproject.org/app/wallet" style="background:#d7ff48;color:#0b0d08;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px">Open the wallet</a></p>`
+    `<p style="color:#b8b5ad;font-size:14px;line-height:1.6"><strong style="color:#34d399">${amount}</strong> landed in your wallet from ${payer}'s payment. It is available now — pay out to your E-WIN central wallet any time.</p>
+     <p style="margin:18px 0 0"><a href="https://gurustudio.ewinproject.org/app/wallet" style="background:#34d399;color:#04120c;text-decoration:none;font-weight:700;font-size:14px;padding:10px 18px;border-radius:8px">Open the wallet</a></p>`
   );
 }

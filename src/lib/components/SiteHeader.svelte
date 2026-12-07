@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { page } from '$app/stores';
   import Logo from './Logo.svelte';
   import Glyph from './Glyph.svelte';
 
   let open = $state(false);
+  let scrolled = $state(false);
   const path = $derived($page.url.pathname);
   const links = [
     { label: 'Studios', href: '/#studios' },
@@ -11,9 +13,16 @@
     { label: 'Models', href: '/#models' },
     { label: 'Pricing', href: '/#pricing' }
   ];
+
+  onMount(() => {
+    const onScroll = () => { scrolled = window.scrollY > 12; };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  });
 </script>
 
-<header class="site-nav" class:scrolled={false}>
+<header class="site-nav" class:scrolled class:open>
   <div class="nav-inner">
     <Logo href="/" />
     <nav class="links" aria-label="Main">
@@ -34,27 +43,88 @@
 </header>
 
 <style>
-  .site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 60; border-bottom: 1px solid transparent; transition: background .25s ease, border-color .25s ease; }
-  .site-nav::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--surface-strong), var(--scrim-soft) 70%, transparent); pointer-events: none; }
-  .nav-inner { width: min(100%, 1320px); margin: 0 auto; padding: 1rem clamp(1.4rem, 4vw, 2rem); display: flex; align-items: center; gap: 2rem; }
-  .links { display: flex; align-items: center; gap: 1.45rem; flex: 1; }
-  .links a { font-size: .94rem; color: var(--text-secondary); letter-spacing: .01em; }
+  .site-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 60;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    transition: background .25s ease, border-color .25s ease, backdrop-filter .25s ease;
+  }
+  /* The marketing hero is dark, so the bar starts transparent and only
+     materialises once the page scrolls — no white wash, no content bleed. */
+  .site-nav.scrolled {
+    background: var(--glass);
+    border-bottom-color: var(--border);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+  }
+  .site-nav.open { background: var(--glass); backdrop-filter: blur(20px) saturate(150%); }
+  .nav-inner {
+    width: min(100%, 1320px);
+    margin: 0 auto;
+    padding: .88rem clamp(1.25rem, 4vw, 2rem);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .links { display: flex; align-items: center; gap: 1.6rem; flex: 1; }
+  .links a {
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    letter-spacing: .005em;
+    transition: color .2s ease;
+  }
   .links a:hover, .links a.active { color: var(--text-primary); }
-  .nav-right { display: flex; align-items: center; gap: .9rem; }
-  .signin { font-size: .94rem; color: var(--text-secondary); }
+  .nav-right { display: flex; align-items: center; gap: .55rem; }
+  .signin {
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    padding: 0 .5rem;
+    transition: color .2s ease;
+  }
   .signin:hover { color: var(--text-primary); }
-  .nav-cta { display: inline-flex; align-items: center; gap: .35rem; height: 34px; padding: 0 .8rem; border-radius: 6px; background: var(--color-acid); color: #0b0d05; font-size: .7rem; font-weight: 640; }
-  .nav-cta:hover { background: #34d399; }
-  .burger { display: none; border: 1px solid var(--border); background: var(--surface); border-radius: 6px; width: 36px; height: 36px; color: var(--text-primary); }
+  /* One CTA geometry across the product: pill, 34px tall, 13px label. */
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    height: 36px;
+    padding: 0 .95rem;
+    border-radius: var(--r-pill);
+    background: var(--color-acid);
+    color: #04120c;
+    font-size: var(--fs-sm);
+    font-weight: 640;
+    letter-spacing: -.005em;
+    box-shadow: 0 6px 22px -10px rgba(16, 185, 129, .8);
+    transition: background .2s ease, transform .2s ease;
+  }
+  .nav-cta:hover { background: #4ade80; transform: translateY(-1px); }
+  .burger {
+    display: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--r-sm);
+    width: 36px; height: 36px;
+    color: var(--text-primary);
+  }
   .mobile-menu { display: none; }
   @media (max-width: 860px) {
     .links, .signin { display: none; }
     .burger { display: grid; place-items: center; }
     .nav-inner { justify-content: space-between; gap: 1rem; }
-    .nav-right { gap: .5rem; }
-    .nav-cta { height: 33px; }
-    .mobile-menu { display: flex; flex-direction: column; padding: .5rem 1rem 1.2rem; margin: 0 1rem; background: var(--surface-strong); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
-    .mobile-menu > a { display: flex; align-items: center; justify-content: space-between; padding: .8rem .35rem; border-bottom: 1px solid var(--border-soft); font-size: .9rem; }
+    .mobile-menu {
+      display: flex;
+      flex-direction: column;
+      padding: .5rem 1rem 1.2rem;
+      margin: 0 1rem 1rem;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      box-shadow: var(--shadow-3);
+    }
+    .mobile-menu > a { display: flex; align-items: center; justify-content: space-between; padding: .8rem .35rem; border-bottom: 1px solid var(--border-soft); font-size: var(--fs-base); }
     .mm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .8rem; }
     .mm-actions .btn { width: 100%; }
   }

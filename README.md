@@ -8,7 +8,7 @@ GuruStudio is a local-first, installable studio for directors, editors and small
 
 ![GuruStudio dashboard](docs/media/dashboard.png)
 
-*The seeded Northstar Pictures workspace — director greeting, agent composer, live credits and the production queue.*
+*The workspace dashboard — director greeting, agent composer, live credits and the production queue.*
 
 ---
 
@@ -44,7 +44,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. The landing page is public; `/app` is the workspace. The workspace starts with a seeded demo production (`Northstar Pictures`, five projects, runs, clips, voices and avatar sets) so every screen is populated immediately.
+Open `http://localhost:5173`. The landing page is public; `/app` is the authenticated workspace. New accounts start empty: every studio ships empty states that guide the first render, and nothing is pre-populated with demo content.
 
 ### Scripts
 
@@ -63,7 +63,7 @@ Open `http://localhost:5173`. The landing page is public; `/app` is the workspac
 | Route | Purpose |
 | --- | --- |
 | `/` | Marketing site, prompt lab and live preview |
-| `/login` | Split-screen entry with demo workspace |
+| `/login` | Split-screen entry: email/password, Google, GitHub and E-WIN identity |
 | `/app` | Dashboard, quick composer, projects, queue |
 | `/app/studio/[slug]` | All 14 studio workspaces |
 | `/app/projects` | Project board |
@@ -114,13 +114,21 @@ Or connect the repository in the Cloudflare dashboard:
 - **Build output directory:** `.svelte-kit/cloudflare`
 - **Node version:** 20 or newer
 
-Set `PUBLIC_APP_URL` and, if used, `PUBLIC_CONVEX_URL` in the Pages environment. Keep provider secrets server-side; never expose them as `PUBLIC_*`.
+Bindings (`DB`, `MEDIA_KV`, `R2_BUCKET`, `AI`, `AUTH_LIMITER`) are declared in `wrangler.toml`; secrets (`AGNES_AI_KEY`, `RESEND_API_KEY`, `SUPER_ADMIN_EMAIL`, `VAPID_*`, `MEDIA_SIGNING_KEY`, OAuth client pairs) are set with `wrangler pages secret put`. See [`.env.example`](.env.example) for the full list. Keep provider secrets server-side; never expose them as `PUBLIC_*`.
 
 ## API
 
 | Endpoint | Method | Description |
 | --- | --- | --- |
 | `/api/health` | GET | Service and catalog status |
+| `/api/ewin/status` | GET | Live health of the E-WIN hub and GuruBot |
+| `/api/auth/login` | POST | Password sign-in and session cookie |
+| `/api/auth/register` | POST | Create an account and referral code |
+| `/api/account` | GET/PATCH | Profile, flags and preferences |
+| `/api/wallet` | GET | Wallet balance and ledger |
+| `/api/wallet/checkout` | POST | Activate a plan and credit the referrer |
+| `/api/invoices` | GET | Subscription receipts from the ledger |
+| `/api/generate` | POST | Credit-gated generation envelope |
 | `/api/youtube/oembed` | GET | Allowlisted YouTube metadata proxy |
 | `/api/agent/plan` | POST | Storyboard from a concept |
 | `/api/shorts/plan` | POST | Moments, layouts and subtitles |
@@ -151,7 +159,7 @@ _headers              Cloudflare Pages security and cache headers
 
 ## Design
 
-Ink `#08080a` canvas, bone `#f4f0e7` type, acid `#d7ff48` signal. Instrument Serif for editorial display, Inter for interface. Procedural artwork is seeded from the prompt, so every project, shot and gallery tile has a deterministic visual identity.
+Ink `#07090b` canvas, bone `#f4f0e7` type, green `#34d399` signal, orange `#f97316` for destructive moments. Sora for display, Inter for interface, and a six-token accent ring (green, rose, sky, gold, orange, violet) so every studio has a stable identity. All type sizes, radii and elevations come from one ladder in `src/app.css` — see the `--fs-*`, `--r-*` and `--shadow-*` tokens.
 
 ## Testing
 
@@ -167,7 +175,14 @@ GuruStudio's architecture was informed by a study of ViMax, LTX-Video, Wan 2.2, 
 
 ## Status
 
-This repository is a complete, rendering front-end studio with local engines and optional cloud sync. Remote provider generation, live payments and multi-tenant authorization are adapter points: the UI, data model, API envelopes and gates are in place, but they require your provider keys and server-side billing before charging real customers.
+Production-ready for the current scope, with every claim below verifiable against the live deployment:
+
+- **Auth** — D1-backed accounts with PBKDF2 password hashing, session cookies, Google/GitHub OAuth and E-WIN identity codes. The super admin is promoted automatically and can optionally use a break-glass password.
+- **Billing** — E-WIN wallet checkout writes a real subscription ledger row in D1, activates the plan and credits a referrer 25% of the first payment. Invoices and receipts are generated from that ledger and downloadable.
+- **Credit enforcement** — `/api/generate` debits the server ledger only and returns `402` when funds are insufficient; the client never self-charges.
+- **Ecosystem** — the app shell and footer read live health from `/api/ewin/status` for the E-WIN hub and GuruBot; there are no hardcoded "operational" strings.
+
+Still honest adapter points: remote provider routing beyond Workers AI and Agnes AI needs the corresponding keys, OAuth needs the callbacks registered in the Google and GitHub consoles, and Resend mail to non-owner addresses needs a verified sending domain.
 
 More views: [landing page](docs/media/landing.png) · [Cinema Studio](docs/media/cinema.png).
 

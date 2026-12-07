@@ -21,7 +21,7 @@
 <svelte:head>
   <title>GuruStudio — the agentic AI production studio</title>
   <meta name="description" content="Input a concept. GuruStudio's agents handle the script, storyboard, cast, shots, sound and final cut — across 14 studios and 800+ model routes." />
-  <meta name="theme-color" content="#08080a" />
+  <meta name="theme-color" content="#07090b" />
   <meta name="color-scheme" content="dark" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />

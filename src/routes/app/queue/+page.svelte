@@ -82,33 +82,33 @@
 <style>
   .page-head { display: grid; grid-template-columns: 1.2fr .8fr; gap: 1.4rem; align-items: end; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
   .page-head h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); margin: .45rem 0; line-height: .94; } .page-head h1 em { color: var(--acid-text); font-style: italic; }
-  .page-head p:not(.eyebrow) { color: var(--text-muted); font-size: .7rem; line-height: 1.65; max-width: 60ch; margin: 0; }
-  .engine-card { border: 1px solid rgba(52,211,153,.18); border-radius: 8px; background: linear-gradient(150deg, rgba(52,211,153,.05), var(--surface-soft)); padding: .65rem .75rem; }
-  .engine-top { display: flex; align-items: center; gap: .35rem; font-size: .6rem; } .engine-top strong { font-weight: 610; } .engine-top .mono { margin-left: auto; color: var(--text-faint); font-size: .96rem; }
-  .engine-stats { display: flex; gap: 1.2rem; padding: .55rem 0; } .engine-stats div { display: flex; flex-direction: column; } .engine-stats strong { font-size: 1.2rem; font-weight: 620; line-height: 1; } .engine-stats span { font-size: .73rem; color: var(--text-faint); }
-  .engine-foot { display: flex; align-items: center; gap: .25rem; border-top: 1px solid rgba(52,211,153,.13); padding-top: .4rem; font-size: .96rem; color: var(--text-muted); }
+  .page-head p:not(.eyebrow) { color: var(--text-muted); font-size: var(--fs-xs); line-height: 1.65; max-width: 60ch; margin: 0; }
+  .engine-card { border: 1px solid rgba(52,211,153,.18); border-radius: var(--r-sm); background: linear-gradient(150deg, rgba(52,211,153,.05), var(--surface-soft)); padding: .65rem .75rem; }
+  .engine-top { display: flex; align-items: center; gap: .35rem; font-size: var(--fs-2xs); } .engine-top strong { font-weight: 610; } .engine-top .mono { margin-left: auto; color: var(--text-faint); font-size: var(--fs-base); }
+  .engine-stats { display: flex; gap: 1.2rem; padding: .55rem 0; } .engine-stats div { display: flex; flex-direction: column; } .engine-stats strong { font-size: var(--fs-xl); font-weight: 620; line-height: 1; } .engine-stats span { font-size: var(--fs-xs); color: var(--text-faint); }
+  .engine-foot { display: flex; align-items: center; gap: .25rem; border-top: 1px solid rgba(52,211,153,.13); padding-top: .4rem; font-size: var(--fs-base); color: var(--text-muted); }
   .queue-tabs { display: flex; gap: .3rem; margin: .8rem 0 .6rem; }
-  .queue-tabs button { border: 1px solid var(--border); background: none; border-radius: 999px; padding: .22rem .5rem; color: var(--text-muted); font-size: .79rem; }
+  .queue-tabs button { border: 1px solid var(--border); background: none; border-radius: 999px; padding: .22rem .5rem; color: var(--text-muted); font-size: var(--fs-xs); }
   .queue-tabs button.on { color: var(--acid-text); border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.04); } .queue-tabs button span { color: var(--text-faint); margin-left: .15rem; }
   .queue-body { display: grid; grid-template-columns: 1fr 280px; gap: .9rem; align-items: start; }
   .queue-list { display: flex; flex-direction: column; gap: .5rem; }
-  .job { display: grid; grid-template-columns: 150px 1fr; gap: .55rem; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-soft); overflow: hidden; }
+  .job { display: grid; grid-template-columns: 150px 1fr; gap: .55rem; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface-soft); overflow: hidden; }
   .job-art { position: relative; border: 0; padding: 0; background: var(--color-panel); min-height: 110px; } .job-art :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .job-live { position: absolute; left: .35rem; bottom: .35rem; display: inline-flex; align-items: center; gap: .2rem; background: rgba(4,4,6,.66); border-radius: 2px; padding: .12rem .22rem; font-size: .96rem; color: var(--acid-text); }
+  .job-live { position: absolute; left: .35rem; bottom: .35rem; display: inline-flex; align-items: center; gap: .2rem; background: rgba(4,4,6,.66); border-radius: var(--r-xs); padding: .12rem .22rem; font-size: var(--fs-base); color: var(--acid-text); }
   .job-body { padding: .5rem .55rem .5rem .1rem; min-width: 0; } .job-head { display: flex; justify-content: space-between; gap: .4rem; align-items: flex-start; }
-  .job-head h2 { font-size: .94rem; font-weight: 620; margin: .12rem 0 0; } .eta { font-size: .96rem; color: var(--text-faint); white-space: nowrap; }
+  .job-head h2 { font-size: var(--fs-base); font-weight: 620; margin: .12rem 0 0; } .eta { font-size: var(--fs-base); color: var(--text-faint); white-space: nowrap; }
   .job.done .eta { color: var(--acid-text); } .job.failed .eta { color: #ff8caa; }
-  .job-progress { display: flex; align-items: center; gap: .35rem; margin: .45rem 0; } .job-progress .progress-track { flex: 1; } .job-progress > span { font-size: .73rem; color: var(--text-muted); min-width: 28px; text-align: right; }
-  .job-meta { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; font-size: .73rem; color: var(--text-faint); } .job-meta > span { display: inline-flex; align-items: center; gap: .15rem; }
-  .job-actions { display: flex; gap: .35rem; margin-left: auto; } .job-actions button { border: 0; background: none; color: var(--text-muted); font-size: .96rem; display: inline-flex; align-items: center; gap: .15rem; } .job-actions button:hover { color: var(--acid-text); }
-  .queue-side { display: flex; flex-direction: column; gap: .55rem; } .side-card { border: 1px solid var(--border); border-radius: 7px; background: var(--surface-soft); padding: .6rem; }
-  .mini-bars { display: flex; align-items: flex-end; gap: 3px; height: 58px; margin: .3rem 0 .5rem; } .mini-bars span { flex: 1; background: var(--border); border-radius: 1px; } .mini-bars span.on { background: rgba(52,211,153,.42); }
-  .side-row { display: flex; justify-content: space-between; padding: .22rem 0; border-bottom: 1px solid var(--surface); font-size: .5rem; color: var(--text-faint); } .side-row:last-child { border: 0; } .side-row strong { color: var(--text-secondary); font-weight: 600; }
-  .side-copy { font-size: .78rem; line-height: 1.55; color: var(--text-muted); margin: .25rem 0 .45rem; }
-  .checkpoint { display: flex; align-items: center; gap: .25rem; font-size: .96rem; color: var(--text-faint); } .checkpoint :global(svg) { color: var(--acid-text); } .checkpoint strong { margin-left: auto; color: var(--text-secondary); font-weight: 600; }
-  .route-row { display: flex; align-items: center; gap: .35rem; padding: .28rem 0; border-bottom: 1px solid var(--surface); font-size: .5rem; color: var(--text-secondary); } .route-row:last-child { border: 0; } .route-row strong { margin-left: auto; color: var(--acid-text); font-size: .73rem; font-weight: 600; }
-  .route-orb { width: 23px; height: 23px; border-radius: 4px; display: grid; place-items: center; background: var(--surface); font-size: .94rem; color: var(--text-secondary); }
-  .empty { display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px dashed var(--border); border-radius: 9px; padding: 2.6rem 1rem; } .empty :global(svg) { color: var(--acid-text); } .empty h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.7rem; margin: .5rem 0 .2rem; } .empty p { color: var(--text-muted); font-size: .6rem; margin: 0 0 .8rem; }
+  .job-progress { display: flex; align-items: center; gap: .35rem; margin: .45rem 0; } .job-progress .progress-track { flex: 1; } .job-progress > span { font-size: var(--fs-xs); color: var(--text-muted); min-width: 28px; text-align: right; }
+  .job-meta { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; font-size: var(--fs-xs); color: var(--text-faint); } .job-meta > span { display: inline-flex; align-items: center; gap: .15rem; }
+  .job-actions { display: flex; gap: .35rem; margin-left: auto; } .job-actions button { border: 0; background: none; color: var(--text-muted); font-size: var(--fs-base); display: inline-flex; align-items: center; gap: .15rem; } .job-actions button:hover { color: var(--acid-text); }
+  .queue-side { display: flex; flex-direction: column; gap: .55rem; } .side-card { border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface-soft); padding: .6rem; }
+  .mini-bars { display: flex; align-items: flex-end; gap: 3px; height: 58px; margin: .3rem 0 .5rem; } .mini-bars span { flex: 1; background: var(--border); border-radius: var(--r-xs); } .mini-bars span.on { background: rgba(52,211,153,.42); }
+  .side-row { display: flex; justify-content: space-between; padding: .22rem 0; border-bottom: 1px solid var(--surface); font-size: var(--fs-2xs); color: var(--text-faint); } .side-row:last-child { border: 0; } .side-row strong { color: var(--text-secondary); font-weight: 600; }
+  .side-copy { font-size: var(--fs-xs); line-height: 1.55; color: var(--text-muted); margin: .25rem 0 .45rem; }
+  .checkpoint { display: flex; align-items: center; gap: .25rem; font-size: var(--fs-base); color: var(--text-faint); } .checkpoint :global(svg) { color: var(--acid-text); } .checkpoint strong { margin-left: auto; color: var(--text-secondary); font-weight: 600; }
+  .route-row { display: flex; align-items: center; gap: .35rem; padding: .28rem 0; border-bottom: 1px solid var(--surface); font-size: var(--fs-2xs); color: var(--text-secondary); } .route-row:last-child { border: 0; } .route-row strong { margin-left: auto; color: var(--acid-text); font-size: var(--fs-xs); font-weight: 600; }
+  .route-orb { width: 23px; height: 23px; border-radius: var(--r-xs); display: grid; place-items: center; background: var(--surface); font-size: var(--fs-base); color: var(--text-secondary); }
+  .empty { display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px dashed var(--border); border-radius: var(--r-sm); padding: 2.6rem 1rem; } .empty :global(svg) { color: var(--acid-text); } .empty h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-3xl); margin: .5rem 0 .2rem; } .empty p { color: var(--text-muted); font-size: var(--fs-2xs); margin: 0 0 .8rem; }
   @media (max-width: 1080px) { .page-head { grid-template-columns: 1fr; align-items: start; } .queue-body { grid-template-columns: 1fr; } .queue-side { display: grid; grid-template-columns: 1fr 1fr; } }
   @media (max-width: 640px) { .job { grid-template-columns: 100px 1fr; } .queue-side { grid-template-columns: 1fr; } .job-meta { gap: .35rem; } .job-actions { width: 100%; margin-left: 0; } }
 </style>

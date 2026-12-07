@@ -1,7 +1,9 @@
 import adapter from '@sveltejs/adapter-cloudflare';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
-const building = process.env.NODE_ENV === 'production';
+// Default to the Cloudflare adapter so a plain "vite build" can never produce
+// a non-deployable bundle that silently ships without an adapter.
+const building = process.env.DISABLE_ADAPTER !== '1';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {

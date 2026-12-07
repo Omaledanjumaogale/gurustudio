@@ -23,6 +23,6 @@
     border: 1px solid var(--border-strong);
   }
   .avatar::before { content: ''; position: absolute; inset: -20% 25% 45% -20%; border-radius: 50%; background: radial-gradient(circle, var(--text-secondary), transparent 65%); }
-  .avatar-initials { position: relative; z-index: 1; font-size: calc(var(--size) * .3); font-weight: 680; letter-spacing: -.02em; color: var(--surface-strong); text-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  .avatar-initials { position: relative; z-index: 1; font-size: calc(var(--size) * .3); font-weight: 680; letter-spacing: -.02em; color: var(--text-primary); text-shadow: 0 1px 4px rgba(0,0,0,.4); }
   .avatar.ring { box-shadow: 0 0 0 2px var(--color-ink), 0 0 0 3px rgba(52,211,153,.45); }
 </style>

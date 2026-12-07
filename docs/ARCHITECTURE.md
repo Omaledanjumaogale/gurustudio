@@ -105,10 +105,11 @@ Server routes are thin and stateless. They validate input, bound payloads, allow
 
 ## Design system
 
-- Canvas: ink `#08080a`, panels translucent white, hairline borders.
-- Accent: acid `#d7ff48`; secondary ember, sky, violet, rose, gold.
-- Display: Instrument Serif; UI: Inter; data: tabular numerals and monospace.
-- Layout: desktop rail + content; mobile topbar + bottom dock + drawer.
+- Canvas: ink `#07090b`, translucent-white panels, hairline borders, three-step elevation.
+- Accent: green `#34d399` signal; the supporting accent ring is rose `#ff8caa`, sky `#38bdf8`, gold `#f4c76b`, orange `#f97316` and violet `#a78bfa`.
+- Type: Sora for display, Inter for UI, tabular numerals and monospace for data. One ten-step scale (`--fs-2xs` … `--fs-4xl`) and one six-step radius ladder (`--r-xs` … `--r-pill`) defined in `src/app.css`; components never hardcode a size or radius.
+- Theming: every colour is a semantic token (`--text-*`, `--surface*`, `--border*`, `--glass`) remapped by `html.light`, so light mode is a token swap rather than a second stylesheet.
+- Layout: desktop rail + content; mobile topbar + bottom dock + drawer. A sticky header materialises only after scroll.
 - Motion: short, reduced-motion aware; no decorative blocking.
 
 ## Extension points

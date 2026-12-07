@@ -101,7 +101,7 @@ class SessionStore {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     document.documentElement.style.colorScheme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f6f2' : '#08080a');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f7f7f3' : '#07090b');
     localStorage.setItem('gurustudio.theme', theme);
   }
 

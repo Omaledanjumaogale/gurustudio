@@ -27,11 +27,11 @@
   .dock { display: none; }
   @media (max-width: 900px) {
     .dock { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; padding: .45rem .4rem calc(.45rem + var(--safe-bottom)); background: var(--surface-strong); border-top: 1px solid var(--border); backdrop-filter: blur(20px); }
-    .dock-item { display: flex; flex-direction: column; align-items: center; gap: .22rem; padding: .3rem .1rem; color: var(--text-muted); font-size: .79rem; letter-spacing: .02em; background: none; border: 0; }
+    .dock-item { display: flex; flex-direction: column; align-items: center; gap: .22rem; padding: .3rem .1rem; color: var(--text-muted); font-size: var(--fs-xs); letter-spacing: .02em; background: none; border: 0; }
     .dock-item.active { color: var(--text-primary); }
-    .dock-icon { display: grid; place-items: center; width: 34px; height: 30px; border-radius: 9px; }
+    .dock-icon { display: grid; place-items: center; width: 34px; height: 30px; border-radius: var(--r-sm); }
     .dock-item.active .dock-icon { background: var(--border-soft); color: var(--acid-text); }
-    .dock-item.primary .dock-icon { background: #34d399; color: #0b0d05; width: 40px; height: 40px; margin-top: -17px; box-shadow: 0 8px 22px rgba(52,211,153,.18); }
+    .dock-item.primary .dock-icon { background: #34d399; color: #04120c; width: 40px; height: 40px; margin-top: -17px; box-shadow: 0 8px 22px rgba(52,211,153,.18); }
     .dock-item.primary { color: var(--acid-text); }
     .dock-item.primary span:last-child { margin-top: .15rem; }
   }

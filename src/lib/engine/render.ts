@@ -165,7 +165,7 @@ export async function renderRunVideo(run: Run, options: VideoRenderOptions = {})
     if (line) context.fillText(line, width * 0.06, lineY);
     context.fillStyle = "rgba(247,244,236,0.35)";
     context.fillRect(width * 0.06, height * 0.925, width * 0.88, 2);
-    context.fillStyle = "#d7ff48";
+    context.fillStyle = "#34d399";
     context.fillRect(width * 0.06, height * 0.925, width * 0.88 * t, 2);
     options.onProgress?.(t);
     if (t < 1) {
@@ -308,7 +308,7 @@ export async function buildAvatarPack(file: File, name: string, onProgress?: (p:
     context.fillStyle = "rgba(247,244,236,0.55)";
     context.font = "500 19px Inter, sans-serif";
     context.fillText(`GURUSTUDIO / ${name.toUpperCase()} / ANGLE ${String(index + 1).padStart(2, "0")}`, 48, height - 82);
-    context.fillStyle = "#d7ff48";
+    context.fillStyle = "#34d399";
     context.fillRect(48, height - 54, 72, 3);
     const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
     if (!blob) throw new Error("Could not encode an angle.");

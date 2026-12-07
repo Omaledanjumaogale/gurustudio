@@ -16,6 +16,7 @@
   import Glyph from './Glyph.svelte';
   import Logo from './Logo.svelte';
   import Avatar from './Avatar.svelte';
+  import EcosystemMenu from './EcosystemMenu.svelte';
 
   let { children } = $props();
   let menuOpen = $state(false);
@@ -75,6 +76,7 @@
           <Glyph name={studio.cloudStatus === 'live' ? 'cloud' : studio.cloudStatus === 'error' ? 'cloudOff' : 'drive'} size={14} />
           <span>{studio.cloudStatus === 'live' ? 'Synced' : 'Local'}</span>
         </span>
+        <EcosystemMenu />
         <a class="credits" href="/app/billing"><Glyph name="zap" size={13} /><span class="tabular">{formatNumber(Math.max(0, studio.usage.weeklyCredits - studio.usage.creditsUsed))}</span><em>credits</em></a>
         {#if isSuperAdmin}
           <a class="console-toggle" href={isAdminArea ? '/app' : '/app/admin'} title={isAdminArea ? 'Switch to the user dashboard' : 'Switch to the admin console'}>
@@ -115,6 +117,11 @@
             <button onclick={() => go(item.href)} class:active={path === item.href}><Glyph name={item.glyph} size={17} />{item.label}</button>
           {/each}
         </div>
+        <p class="micro drawer-label">E-WIN ecosystem</p>
+        <div class="drawer-links">
+          <a href="https://ewinproject.org" target="_blank" rel="noopener"><Glyph name="globe" size={17} />E-WIN Hub</a>
+          <a href="https://gurubot.ewinproject.org" target="_blank" rel="noopener"><Glyph name="orbit" size={17} />GuruBot</a>
+        </div>
         <p class="micro drawer-label">Site</p>
         <div class="drawer-links">
           <button onclick={() => go('/')}><Glyph name="home" size={17} />Homepage</button>
@@ -144,47 +151,47 @@
   .topbar { position: sticky; top: 0; z-index: 25; height: 62px; padding: 0 clamp(1rem, 2.6vw, 1.8rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--border); background: var(--glass); backdrop-filter: blur(20px) saturate(130%); }
   .topbar-left { display: flex; align-items: center; gap: .75rem; min-width: 0; }
   .menu-btn, .mobile-logo { display: none; }
-  .crumb { display: flex; align-items: center; gap: .4rem; font-size: .7rem; color: var(--text-faint); min-width: 0; }
+  .crumb { display: flex; align-items: center; gap: .4rem; font-size: var(--fs-xs); color: var(--text-faint); min-width: 0; }
   .crumb strong { color: var(--text-primary); font-weight: 580; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .topbar-right { display: flex; align-items: center; gap: .55rem; }
-  .search-trigger { display: flex; align-items: center; gap: .45rem; height: 33px; padding: 0 .65rem; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text-muted); font-size: .9rem; }
+  .search-trigger { display: flex; align-items: center; gap: .45rem; height: 33px; padding: 0 .65rem; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); color: var(--text-muted); font-size: var(--fs-base); }
   .search-trigger:hover { background: var(--surface); color: var(--text-secondary); }
-  .search-trigger kbd { margin-left: .9rem; font-size: .8rem; border: 1px solid var(--border); border-radius: 3px; padding: .1rem .25rem; }
-  .sync { display: inline-flex; align-items: center; gap: .3rem; font-size: .6rem; color: var(--text-muted); padding: 0 .35rem; }
+  .search-trigger kbd { margin-left: .9rem; font-size: var(--fs-xs); border: 1px solid var(--border); border-radius: var(--r-xs); padding: .1rem .25rem; }
+  .sync { display: inline-flex; align-items: center; gap: .3rem; font-size: var(--fs-2xs); color: var(--text-muted); padding: 0 .35rem; }
   .sync.live { color: var(--acid-text); }
-  .credits { display: inline-flex; align-items: center; gap: .3rem; height: 31px; padding: 0 .6rem; border-radius: 999px; border: 1px solid rgba(52,211,153,.18); background: rgba(52,211,153,.055); color: var(--acid-text); font-size: .9rem; }
-  .credits em { font-style: normal; font-size: .8rem; color: var(--text-faint); }
-  .console-toggle { display: inline-flex; align-items: center; gap: .32rem; height: 31px; padding: 0 .65rem; border-radius: 999px; border: 1px solid rgba(140,120,255,.35); background: linear-gradient(135deg, rgba(140,120,255,.14), rgba(80,60,200,.08)); color: #9a7fff; font-size: .88rem; font-weight: 640; letter-spacing: .02em; transition: box-shadow .18s ease, transform .12s ease; }
-  .console-toggle:hover { box-shadow: 0 0 16px rgba(140,120,255,.4); }
+  .credits { display: inline-flex; align-items: center; gap: .3rem; height: 31px; padding: 0 .6rem; border-radius: 999px; border: 1px solid rgba(52,211,153,.18); background: rgba(52,211,153,.055); color: var(--acid-text); font-size: var(--fs-base); }
+  .credits em { font-style: normal; font-size: var(--fs-xs); color: var(--text-faint); }
+  .console-toggle { display: inline-flex; align-items: center; gap: .32rem; height: 31px; padding: 0 .65rem; border-radius: var(--r-pill); border: 1px solid rgba(167,139,250,.35); background: linear-gradient(135deg, rgba(167,139,250,.14), rgba(124,58,237,.08)); color: var(--color-violet); font-size: var(--fs-base); font-weight: 640; letter-spacing: .02em; transition: box-shadow .18s ease, transform .12s ease; }
+  .console-toggle:hover { box-shadow: 0 0 16px rgba(167,139,250,.4); }
   .console-toggle:active { transform: scale(.96); }
   .bell { position: relative; width: 33px; height: 33px; }
-  .bell i { position: absolute; top: 8px; right: 8px; width: 5px; height: 5px; border-radius: 50%; background: #f97316; }
+  .bell i { position: absolute; top: 8px; right: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--color-ember); }
   .theme-btn { width: 33px; height: 33px; }
-  .home-link, .signout-btn { display: inline-flex; align-items: center; gap: .35rem; height: 31px; padding: 0 .6rem; border-radius: 999px; border: 1px solid var(--border); background: none; color: var(--text-secondary); font-size: .88rem; font-weight: 610; cursor: pointer; white-space: nowrap; }
+  .home-link, .signout-btn { display: inline-flex; align-items: center; gap: .35rem; height: 31px; padding: 0 .6rem; border-radius: 999px; border: 1px solid var(--border); background: none; color: var(--text-secondary); font-size: var(--fs-base); font-weight: 610; cursor: pointer; white-space: nowrap; }
   .home-link:hover, .signout-btn:hover { color: var(--text-primary); border-color: var(--border-strong); background: var(--surface); }
-  .signout-btn { color: #fdba74; border-color: rgba(249,115,22,.25); }
-  .signout-btn:hover { color: #ff8471; border-color: rgba(249,115,22,.5); background: rgba(249,115,22,.08); }
-  .drawer-signout { color: #fdba74 !important; }
-  .drawer-signout:hover { color: #ff8471 !important; background: rgba(249,115,22,.08) !important; }
+  .signout-btn { color: var(--color-ember); border-color: rgba(249,115,22,.25); }
+  .signout-btn:hover { color: #fb923c; border-color: rgba(249,115,22,.5); background: rgba(249,115,22,.08); }
+  .drawer-signout { color: var(--color-ember) !important; }
+  .drawer-signout:hover { color: #fb923c !important; background: rgba(249,115,22,.08) !important; }
   .avatar-btn { border: 0; background: none; padding: 0; border-radius: 50%; }
   .content { flex: 1; min-width: 0; padding-bottom: 2rem; }
   .drawer-backdrop { position: fixed; inset: 0; z-index: 80; background: var(--backdrop); backdrop-filter: blur(5px); display: flex; justify-content: flex-start; }
   .drawer { width: min(340px, 88vw); height: 100dvh; background: var(--color-ink-2); border-right: 1px solid var(--border); display: flex; flex-direction: column; animation: slide-in .22s ease both; }
   @keyframes slide-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
   .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1rem .8rem; }
-  .drawer-user { display: flex; align-items: center; gap: .6rem; margin: 0 1rem 1rem; padding: .7rem; border: 1px solid var(--border); border-radius: 10px; }
+  .drawer-user { display: flex; align-items: center; gap: .6rem; margin: 0 1rem 1rem; padding: .7rem; border: 1px solid var(--border); border-radius: var(--r-md); }
   .drawer-user div { display: flex; flex-direction: column; gap: .15rem; flex: 1; min-width: 0; }
-  .drawer-user strong { font-size: .76rem; }
-  .drawer-user span { font-size: .86rem; color: var(--text-muted); }
-  .drawer-user a { text-transform: uppercase; font-size: .79rem; }
+  .drawer-user strong { font-size: var(--fs-xs); }
+  .drawer-user span { font-size: var(--fs-base); color: var(--text-muted); }
+  .drawer-user a { text-transform: uppercase; font-size: var(--fs-xs); }
   .drawer-scroll { flex: 1; overflow-y: auto; padding: 0 1rem; }
   .drawer-scroll .micro { margin: .4rem .4rem .5rem; }
   .drawer-links { display: flex; flex-direction: column; gap: 1px; }
-  .drawer-links button { display: flex; align-items: center; gap: .6rem; min-height: 38px; padding: 0 .55rem; border: 0; border-radius: 7px; background: none; color: var(--text-secondary); font-size: .78rem; text-align: left; }
-  .drawer-links button.active, .drawer-links button:hover { background: var(--surface); color: var(--text-primary); }
+  .drawer-links button, .drawer-links a { display: flex; align-items: center; gap: .6rem; min-height: 38px; padding: 0 .55rem; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-secondary); font-size: var(--fs-xs); text-align: left; }
+  .drawer-links button.active, .drawer-links button:hover, .drawer-links a:hover { background: var(--surface); color: var(--text-primary); }
   .drawer-label { margin-top: 1.2rem !important; }
   .drawer-studios { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-  .drawer-studios button { display: flex; align-items: center; gap: .4rem; padding: .4rem; border: 0; border-radius: 6px; background: none; color: var(--text-muted); font-size: .9rem; text-align: left; }
+  .drawer-studios button { display: flex; align-items: center; gap: .4rem; padding: .4rem; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); font-size: var(--fs-base); text-align: left; }
   .drawer-studios button:hover { background: var(--surface); color: var(--text-primary); }
   .drawer-studios span { color: var(--accent); display: grid; place-items: center; width: 20px; }
   .drawer-foot { padding: .8rem 1rem calc(1rem + var(--safe-bottom)); border-top: 1px solid var(--border); }
