@@ -11,6 +11,8 @@ export interface ArtworkSpec {
   aspect: string;
   kind?: string;
   label?: string;
+  /** Suppress the drawn title/label/kind text (caption is overlaid by the caller). */
+  bare?: boolean;
 }
 
 export function artDimensions(aspect: string, longEdge = 1440) {
@@ -146,7 +148,7 @@ export function buildArtwork(spec: ArtworkSpec): string {
     <rect width="${width}" height="${height}" fill="url(#accentGlow)" opacity="0.18" style="mix-blend-mode:screen"/>
     <rect width="${width}" height="${height}" filter="url(#grain)" opacity="0.62"/>
     <rect width="${width}" height="${height}" fill="none" stroke="${light}" stroke-opacity="0.1" stroke-width="1"/>
-    ${titleBlock(spec, width, height, "#f7f4ec", "rgba(247,244,236,.55)", margin)}
+    ${spec.bare ? "" : titleBlock(spec, width, height, "#f7f4ec", "rgba(247,244,236,.55)", margin)}
     <text x="${width - margin}" y="${margin + 8}" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-size="${Math.round(width * 0.012)}" letter-spacing="3" fill="${light}" opacity="0.5">GURU / ${escapeXml(spec.studio.toUpperCase())} / ${(spec.seed % 999).toString().padStart(3, "0")}</text>
   </svg>`;
   return svg;

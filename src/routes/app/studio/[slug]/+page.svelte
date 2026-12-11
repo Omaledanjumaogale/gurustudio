@@ -69,7 +69,7 @@
   const currentModel = $derived(getModel(modelId) ?? getDefaultModel(slug));
   const quote = $derived(studio.quote({ studio: slug, prompt, model: modelId, mode, aspect, resolution, duration, audio }));
   const recentRuns = $derived(studio.runs.filter((run) => run.studio === slug).slice(0, 4));
-  const previewSpec = $derived({ seed: seedFrom(prompt + slug), studio: slug, title: plan?.title ?? titleFromPrompt(prompt, studioData.shortName), prompt, accent: studioData.accent, aspect: aspect === '9:16' ? '9:16' : aspect === '1:1' ? '1:1' : '16:9', kind: `${currentModel.name} / ${mode}`, label: `GURU / ${studioData.shortName.toUpperCase()}` } as ArtworkSpec);
+  const previewSpec = $derived({ seed: seedFrom(prompt + slug), studio: slug, title: plan?.title ?? titleFromPrompt(prompt, studioData.shortName), prompt, accent: studioData.accent, aspect: aspect === '9:16' ? '9:16' : aspect === '1:1' ? '1:1' : '16:9', kind: `${currentModel.name} / ${mode}`, label: `GURU / ${studioData.shortName.toUpperCase()}`, bare: true } as ArtworkSpec);
   const suggestions = $derived(PROMPT_SUGGESTIONS[slug as string] ?? [STARTERS[slug] ?? studioData.pitch]);
 
   function applyModel(model: Model): void {
@@ -352,11 +352,11 @@
   .live-tag { display: inline-flex; align-items: center; gap: .25rem; font-size: var(--fs-base); color: var(--text-muted); }
   .monitor-art { position: relative; flex: 1; min-height: 220px; border-radius: var(--r-sm); border: 1px solid var(--border); }
   .monitor-art :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .monitor-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(4,4,6,.85)); pointer-events: none; }
+  .monitor-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 42%, rgba(4,4,6,.92)); pointer-events: none; }
   .monitor-overlay { position: absolute; z-index: 2; top: .4rem; right: .4rem; left: .4rem; display: flex; gap: .2rem; justify-content: flex-end; }
   .monitor-overlay span { background: rgba(5,5,7,.62); border: 1px solid var(--border); border-radius: var(--r-xs); font-size: var(--fs-base); color: var(--text-primary); padding: .12rem .22rem; backdrop-filter: blur(6px); }
   .monitor-caption { position: absolute; z-index: 2; left: .55rem; right: .55rem; bottom: .5rem; }
-  .monitor-caption p { margin: 0; font-family: var(--font-display); font-size: var(--fs-md); line-height: 1.05; }
+  .monitor-caption p { margin: 0; font-family: var(--font-display); font-size: var(--fs-md); line-height: 1.05; text-shadow: 0 1px 12px rgba(0,0,0,.8); }
   .monitor-caption span { font-size: var(--fs-base); color: var(--text-secondary); }
   .monitor-notes { display: flex; gap: .3rem; flex-wrap: wrap; padding: .45rem .15rem .1rem; }
   .monitor-notes > div { display: inline-flex; align-items: center; gap: .18rem; font-size: var(--fs-xs); color: var(--text-faint); }

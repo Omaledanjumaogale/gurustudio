@@ -78,7 +78,7 @@
 
   <form onsubmit={submit} novalidate>
     <label class="label" for="name">Full name</label>
-    <input class="field" id="name" bind:value={name} autocomplete="name" placeholder="Omale Danjuma Ogale" required />
+    <input class="field" id="name" bind:value={name} autocomplete="name" placeholder="Your full name" required />
     <label class="label" for="email">Work email</label>
     <input class="field" id="email" type="email" bind:value={email} autocomplete="email" inputmode="email" placeholder="you@studio.com" required />
     <label class="label" for="password">Password</label>
@@ -96,7 +96,7 @@
     </button>
   </form>
 
-  <p class="switch">Already have an account? <a href="/login">Sign in</a></p>
+  <p class="auth-switch">Already have an account? <a href="/login">Sign in</a></p>
   <p class="fine">Your account is linked to the E-WIN Project ecosystem with a permanent E-WIN ID and referral code.</p>
 </AuthLayout>
 
@@ -124,7 +124,7 @@ form { display: flex; flex-direction: column; }
 .terms a { color: var(--acid-text); text-decoration: underline; text-underline-offset: 2px; }
 .error { display: flex; gap: .35rem; align-items: flex-start; color: #fb923c; font-size: var(--fs-base); line-height: 1.45; margin: 0 0 .55rem; }
 .submit { width: 100%; min-height: 44px; }
-.switch { color: var(--muted-text, var(--text-secondary)); font-size: var(--fs-base); margin: 1.1rem 0 0; text-align: center; }
-.switch a { color: var(--acid-text); font-weight: 610; }
+.auth-switch { width: 100%; color: var(--muted-text, var(--text-secondary)); font-size: var(--fs-base); margin: 1.1rem 0 0; text-align: center; }
+.auth-switch a { color: var(--acid-text); font-weight: 610; }
 .fine { color: var(--muted-text, #6b6860); font-size: var(--fs-xs); line-height: 1.55; text-align: center; margin: .75rem 0 0; }
 </style>

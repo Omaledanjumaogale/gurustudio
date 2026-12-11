@@ -83,7 +83,7 @@
     </button>
   </form>
 
-  <p class="switch">New to GuruStudio? <a href={`/register${ref ? `?ref=${ref}` : ''}`}>Create your studio</a></p>
+  <p class="auth-switch">New to GuruStudio? <a href={`/register${ref ? `?ref=${ref}` : ''}`}>Create your studio</a></p>
   {#if ref}<p class="referral"><Glyph name="gift" size={13} /> Referred by <strong>{ref}</strong> — they earn 25% of every payment you make here.</p>{/if}
 </AuthLayout>
 
@@ -106,8 +106,8 @@ form { display: flex; flex-direction: column; }
 .peek:hover { color: var(--text-primary); }
 .error { display: flex; gap: .35rem; align-items: flex-start; color: #fb923c; font-size: var(--fs-base); line-height: 1.45; margin: .1rem 0 .55rem; }
 .submit { width: 100%; margin-top: .2rem; min-height: 44px; }
-.switch { color: var(--muted-text, var(--text-secondary)); font-size: var(--fs-base); margin: 1.15rem 0 0; text-align: center; }
-.switch a { color: var(--acid-text); font-weight: 610; }
+.auth-switch { width: 100%; color: var(--muted-text, var(--text-secondary)); font-size: var(--fs-base); margin: 1.15rem 0 0; text-align: center; }
+.auth-switch a { color: var(--acid-text); font-weight: 610; }
 .referral { display: flex; align-items: flex-start; gap: .4rem; margin: .85rem 0 0; padding: .6rem .7rem; border: 1px solid rgba(52,211,153,.22); background: rgba(52,211,153,.04); border-radius: var(--r-sm); font-size: var(--fs-sm); line-height: 1.5; color: var(--muted-text, #a8a59d); }
 .referral strong { color: var(--acid-text); }
 </style>
