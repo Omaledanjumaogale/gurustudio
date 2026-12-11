@@ -5,6 +5,7 @@
   import type { Clip, Run } from '$lib/types';
   import Glyph from '../Glyph.svelte';
   import Artwork from '../Artwork.svelte';
+  import { stillForSeed } from '$lib/engine/artwork';
   import LayoutPreview from './LayoutPreview.svelte';
   import { chooseShortLayout } from '$lib/engine/layout';
 
@@ -115,7 +116,7 @@
         {#each moments as clip, index}
           <button class="moment" class:active={active === index} onclick={() => active = index}>
             <span class="moment-index mono">{String(index + 1).padStart(2, '0')}</span>
-            <div class="moment-art"><Artwork spec={{ seed: clip.thumbnailSeed, studio: 'shorts', title: clip.title, prompt: clip.transcript, accent: clip.accent, aspect: '9:16', kind: `${clip.speakers > 1 ? 'two-up' : 'face-track'}`, label: clip.source }} alt={clip.title} /><span class="virality"><Glyph name="trending" size={10} />{clip.virality}</span></div>
+            <div class="moment-art"><Artwork spec={{ seed: clip.thumbnailSeed, studio: 'shorts', title: clip.title, prompt: clip.transcript, accent: clip.accent, aspect: '9:16', kind: `${clip.speakers > 1 ? 'two-up' : 'face-track'}`, label: clip.source }} src={parseYouTubeId(clip.sourceUrl) ? youtubeThumbnail(parseYouTubeId(clip.sourceUrl) as string) : stillForSeed(clip.thumbnailSeed)} alt={clip.title} /><span class="virality"><Glyph name="trending" size={10} />{clip.virality}</span></div>
             <div class="moment-copy"><strong>{clip.title}</strong><span>{formatTimecode(clip.start)}–{formatTimecode(clip.end)} · {clip.speakers > 1 ? '2 speakers' : '1 speaker'}</span><em>{describeClip(clip)}</em></div>
           </button>
         {/each}

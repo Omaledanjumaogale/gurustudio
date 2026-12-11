@@ -19,6 +19,14 @@ export const prerender = false;
 
 const VERSION = '1.0.0';
 
+async function sha256Hex(text: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+/** Provider-side exhaustion (daily neuron quota / rate limit) — nothing is charged on these. */
+const QUOTA_HINT = /quota|neurons?\b|rate.?limit|too many|429|capacity/i;
+
 export const GET: RequestHandler = async ({ platform }) => {
   const env = (platform?.env ?? {}) as MediaEnv;
   return json(serviceStatus(env, VERSION), { headers: { 'cache-control': 'no-store' } });
@@ -60,7 +68,21 @@ export const POST: RequestHandler = async ({ request, platform, locals }) => {
   // server estimates the cost before a single neuron is spent and refuses
   // overdrawn wallets — the client's local count is never trusted.
   const cost = costFor(studio, family);
-  if (env.DB) {
+  let cacheKey: string | null = null;
+  let cached: { bytes: Uint8Array; contentType: string; model: string; neurons: number } | null = null;
+  if (!isSpeech && env.MEDIA_KV) {
+    try {
+      cacheKey = `imgcache:${await sha256Hex(`${family}|${width}x${height}|${seed}|${prompt}`)}`;
+      const hit = await env.MEDIA_KV.get(cacheKey, 'arrayBuffer').catch(() => null);
+      if (hit instanceof ArrayBuffer && hit.byteLength > 0) {
+        const meta = (await env.MEDIA_KV.get(`${cacheKey}:meta`, 'json').catch(() => null)) as { contentType?: string; model?: string } | null;
+        cached = { bytes: new Uint8Array(hit), contentType: meta?.contentType ?? 'image/jpeg', model: meta?.model ?? binding.id, neurons: 0 };
+      }
+    } catch {
+      cached = null;
+    }
+  }
+  if (!cached && env.DB) {
     const wallet = await env.DB.prepare('SELECT credits FROM accounts WHERE id = ?').bind(locals.account.id)
       .first<{ credits: number }>().catch(() => null);
     const balance = wallet ? Number(wallet.credits) : null;
@@ -71,12 +93,28 @@ export const POST: RequestHandler = async ({ request, platform, locals }) => {
 
   const started = Date.now();
   let result;
-  try {
-    result = isSpeech
-      ? await generateSpeech(env, binding, prompt)
-      : await generateImage(env, { prompt, binding, width, height, steps: 4, seed });
-  } catch (err) {
-    return json({ ok: false, engine: 'local', error: err instanceof Error ? err.message : 'Generation failed', media: null }, { status: 502 });
+  if (cached) {
+    result = cached;
+  } else {
+    try {
+      result = isSpeech
+        ? await generateSpeech(env, binding, prompt)
+        : await generateImage(env, { prompt, binding, width, height, steps: 4, seed });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Generation failed';
+      if (QUOTA_HINT.test(message)) {
+        return json({ ok: false, engine: 'local', error: 'Generation capacity is busy right now (provider rate limit or daily quota). Nothing was charged — please retry in a few minutes.', media: null, reason: 'provider-quota' }, { status: 429 });
+      }
+      return json({ ok: false, engine: 'local', error: message, media: null }, { status: 502 });
+    }
+    if (!isSpeech && env.MEDIA_KV && cacheKey) {
+      try {
+        await env.MEDIA_KV.put(cacheKey, result.bytes.slice().buffer as ArrayBuffer, { expirationTtl: 60 * 60 * 24 * 30 });
+        await env.MEDIA_KV.put(`${cacheKey}:meta`, JSON.stringify({ contentType: result.contentType, model: result.model, neurons: result.neurons ?? 0 }), { expirationTtl: 60 * 60 * 24 * 30 });
+      } catch {
+        // The prompt cache is best-effort; the render itself already succeeded.
+      }
+    }
   }
 
   const id = crypto.randomUUID();
@@ -123,9 +161,9 @@ export const POST: RequestHandler = async ({ request, platform, locals }) => {
         id, item.accountId, studio, prompt, item.title, item.model, item.engine, item.contentType, item.bytes, item.aspect, seed, archived.r2Key ?? null, item.createdAt
       ),
       env.DB.prepare('INSERT OR IGNORE INTO usage_daily (account_id, day, outputs, credits, neurons) VALUES (?, ?, 0, 0, 0)').bind(item.accountId, day),
-      env.DB.prepare('UPDATE usage_daily SET outputs = outputs + 1, credits = credits + ?, neurons = neurons + ? WHERE account_id = ? AND day = ?').bind(cost, result.neurons ?? 0, item.accountId, day),
+      env.DB.prepare('UPDATE usage_daily SET outputs = outputs + 1, credits = credits + ?, neurons = neurons + ? WHERE account_id = ? AND day = ?').bind(cached ? 0 : cost, cached ? 0 : (result.neurons ?? 0), item.accountId, day),
       // Debit the wallet only after a successful render — never before.
-      env.DB.prepare('UPDATE accounts SET credits = MAX(0, credits - ?) WHERE id = ?').bind(cost, item.accountId)
+      env.DB.prepare('UPDATE accounts SET credits = MAX(0, credits - ?) WHERE id = ?').bind(cached ? 0 : cost, item.accountId)
     ]).catch(() => undefined);
   }
 
@@ -133,7 +171,7 @@ export const POST: RequestHandler = async ({ request, platform, locals }) => {
     ok: true,
     engine: 'workers-ai',
     media,
-    creditsSpent: cost,
+    creditsSpent: cached ? 0 : cost,
     routing: routing ? { family: routing.family, label: routing.label, complexity: routing.complexity, reason: routing.reason } : undefined
   });
 };

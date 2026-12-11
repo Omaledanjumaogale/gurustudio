@@ -15,6 +15,25 @@ export interface ArtworkSpec {
   bare?: boolean;
 }
 
+/** Real generated stills shipped with the app, used in place of procedural cover art. */
+export const ARTWORK_STILLS = [
+  '/renders/signal-dish.jpg',
+  '/renders/signal-face.jpg',
+  '/renders/signal-dish-dawn.jpg',
+  '/renders/lagos-rooftop.jpg',
+  '/renders/sahara-bottle.jpg',
+  '/renders/sahara-car.jpg',
+  '/renders/orbit-kids.jpg',
+  '/renders/orbit-cockpit.jpg',
+  '/renders/lowtide-vinyl.jpg',
+  '/renders/lowtide-keyboard.jpg'
+] as const;
+
+/** Deterministic real-still pick for a seed, so covers/moments/shots show real frames. */
+export function stillForSeed(seed: number): string {
+  return ARTWORK_STILLS[Math.abs(Math.floor(seed)) % ARTWORK_STILLS.length];
+}
+
 export function artDimensions(aspect: string, longEdge = 1440) {
   switch (aspect) {
     case "9:16": return { width: Math.round(longEdge * 0.5625), height: longEdge };

@@ -6,7 +6,7 @@
   import type { MusicTrack, Run } from '$lib/types';
   import Artwork from '../Artwork.svelte';
   import Glyph from '../Glyph.svelte';
-  import type { ArtworkSpec } from '$lib/engine/artwork';
+  import { stillForSeed, type ArtworkSpec } from '$lib/engine/artwork';
 
   let { onopen }: { onopen: (run: Run) => void } = $props();
   let prompt = $state('Slow Afrobeat strings under a lone trumpet, dusk on a rooftop, warm tape hiss, no drums for the first eight bars.');
@@ -79,7 +79,7 @@
     <div class="music-stage">
       {#if track}
         <div class="track-card">
-          <div class="cover"><Artwork spec={coverSpec} alt={track.title} /><span class="cover-tag"><Glyph name="audioWave" size={11} /> original</span></div>
+          <div class="cover"><Artwork spec={coverSpec} src={stillForSeed(coverSpec.seed)} alt={track.title} /><span class="cover-tag"><Glyph name="audioWave" size={11} /> original</span></div>
           <div class="track-info"><p class="micro">Now playing</p><h3>{track.title}</h3><span>{genre} · {bpm} BPM · {mood}</span></div>
           <audio controls src={audioUrl}></audio>
           <div class="track-actions"><button class="btn btn-ghost" onclick={download}><Glyph name={studio.canDownload() ? 'download' : 'lock'} size={14} /> WAV</button><button class="btn btn-acid" onclick={renderRun}><Glyph name="sparkles" size={14} /> Send to render queue</button></div>

@@ -2,7 +2,7 @@
   import { studio } from '$lib/stores/studio.svelte';
   import { getStudio } from '$lib/data/studios';
   import { timeAgo } from '$lib/utils/format';
-  import type { ArtworkSpec } from '$lib/engine/artwork';
+  import { stillForSeed, type ArtworkSpec } from '$lib/engine/artwork';
   import type { QueueJob, Run } from '$lib/types';
   import Artwork from '$lib/components/Artwork.svelte';
   import Glyph from '$lib/components/Glyph.svelte';
@@ -56,7 +56,7 @@
       {#if visible.length}
         {#each visible as job (job.id)}
           <article class="job" class:done={job.status === 'done'} class:failed={job.status === 'failed'}>
-            <button class="job-art" onclick={() => openJob(job)} aria-label={`Open ${job.title}`}><Artwork spec={specFor(job)} alt={job.title} />{#if job.status === 'running'}<span class="job-live"><span class="live-dot"></span>{job.progress}%</span>{/if}</button>
+            <button class="job-art" onclick={() => openJob(job)} aria-label={`Open ${job.title}`}><Artwork spec={specFor(job)} src={runFor(job)?.media?.url ?? stillForSeed(specFor(job).seed)} alt={job.title} />{#if job.status === 'running'}<span class="job-live"><span class="live-dot"></span>{job.progress}%</span>{/if}</button>
             <div class="job-body">
               <div class="job-head"><div><p class="micro">{getStudio(job.studio)?.name} · {job.status}</p><h2>{job.title}</h2></div><span class="eta">{job.status === 'running' ? `ETA ${job.eta}` : job.status === 'waiting' ? 'Waiting for a worker' : job.status === 'done' ? 'Ready' : 'Failed'}</span></div>
               <div class="job-progress"><div class="progress-track"><div class="progress-fill" style={`width:${job.progress}%`}></div></div><span class="mono">{job.progress}%</span></div>

@@ -2,7 +2,7 @@
   import type { StoryboardPlan } from '$lib/types';
   import Artwork from '../Artwork.svelte';
   import Glyph from '../Glyph.svelte';
-  import type { ArtworkSpec } from '$lib/engine/artwork';
+  import { stillForSeed, type ArtworkSpec } from '$lib/engine/artwork';
 
   let { plan, onCreateProject, onGenerate, onDownloadSrt }: {
     plan: StoryboardPlan;
@@ -32,7 +32,7 @@
   <div class="shot-strip scroll-x">
     {#each plan.shots as shot, index}
       <div class="shot">
-        <div class="shot-art art-frame"><Artwork spec={specFor(index)} alt={shot.title} /><span class="shot-num mono">{String(shot.index).padStart(2, '0')}</span><span class="shot-dur">{shot.duration}s</span></div>
+        <div class="shot-art art-frame"><Artwork spec={specFor(index)} src={stillForSeed(shot.seed)} alt={shot.title} /><span class="shot-num mono">{String(shot.index).padStart(2, '0')}</span><span class="shot-dur">{shot.duration}s</span></div>
         <h3>{shot.title}</h3>
         <p>{shot.description}</p>
         <span class="camera"><Glyph name="aperture" size={11} /> {shot.camera}</span>

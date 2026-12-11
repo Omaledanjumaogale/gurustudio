@@ -6,6 +6,7 @@
   import { formatNumber, greeting, timeAgo } from '$lib/utils/format';
   import type { Run, StudioSlug } from '$lib/types';
   import Artwork from '$lib/components/Artwork.svelte';
+  import { stillForSeed } from '$lib/engine/artwork';
   import RunCard from '$lib/components/RunCard.svelte';
   import RunViewer from '$lib/components/RunViewer.svelte';
   import Glyph from '$lib/components/Glyph.svelte';
@@ -142,7 +143,7 @@ const trialLeft = $derived(Math.max(0, studio.usage.trialCap - studio.usage.tria
             {@const cover = coverFor(project.id, project.title)}
             <a href={`/app/projects/${project.id}`} class="project-card">
               <div class="project-art art-frame">
-                {#if cover}<Artwork run={cover} alt={project.title} />{:else}<div class="empty-art" style={`--accent:${project.accent}`}><Glyph name="film" size={24} /></div>{/if}
+                {#if cover}<Artwork run={cover} alt={project.title} />{:else}<Artwork spec={{ seed: project.seed, studio: project.studio, title: project.title, prompt: project.logline, accent: project.accent, aspect: '16:9', label: 'PROJECT' }} src={stillForSeed(project.seed)} alt={project.title} />{/if}
                 <span class="project-status">{project.status}</span>
                 <span class="project-shots">{project.shots.length} shots</span>
               </div>
@@ -254,7 +255,6 @@ const trialLeft = $derived(Math.max(0, studio.usage.trialCap - studio.usage.tria
   .project-art { position: relative; aspect-ratio: 4/3; border-radius: var(--r-sm); border: 1px solid var(--border); }
   .project-art :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
   .project-card:hover .project-art :global(img) { transform: scale(1.04); }
-  .empty-art { height: 100%; display: grid; place-items: center; color: var(--accent); background: radial-gradient(circle at 60% 30%, color-mix(in srgb, var(--accent) 14%, transparent), var(--color-panel) 65%); }
   .project-status { position: absolute; z-index: 2; top: .4rem; left: .4rem; background: rgba(5,5,7,.62); border: 1px solid var(--border); border-radius: var(--r-xs); padding: .18rem .28rem; font-size: var(--fs-base); letter-spacing: .08em; text-transform: uppercase; color: var(--text-primary); backdrop-filter: blur(6px); }
   .project-shots { position: absolute; z-index: 2; right: .4rem; bottom: .4rem; font-size: var(--fs-base); color: var(--text-secondary); background: rgba(5,5,7,.55); padding: .18rem .28rem; border-radius: var(--r-xs); }
   .project-card h3 { margin: .55rem 0 .25rem; font-size: var(--fs-xs); font-weight: 620; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
