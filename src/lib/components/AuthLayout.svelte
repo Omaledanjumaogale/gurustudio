@@ -22,7 +22,7 @@
       <blockquote>One concept.<br /><em>Every frame, voice and cut.</em></blockquote>
       <p class="lede">A production system for directors, brands and studios — wired to the E-WIN identity, wallet and referral network.</p>
       <ul class="proof">
-        <li><strong>14</strong><span>studios in one console</span></li>
+        <li><strong>16</strong><span>studios in one console</span></li>
         <li><strong>800+</strong><span>model routes</span></li>
         <li><strong>25%</strong><span>continuous partner earnings</span></li>
       </ul>

@@ -64,7 +64,7 @@
 
 <svelte:head>
   <title>GuruStudio — a studio that thinks in scenes</title>
-  <meta name="description" content="One concept in. GuruStudio's agentic studio handles the script, storyboard, cast, shots, sound and final cut. 14 studios, 800+ model routes, built for the browser and your pocket." />
+  <meta name="description" content="One concept in. GuruStudio's agentic studio handles the script, storyboard, cast, shots, sound and final cut. 16 studios, 800+ model routes, built for the browser and your pocket." />
 </svelte:head>
 
 <div class="landing">

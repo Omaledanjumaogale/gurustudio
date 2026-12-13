@@ -20,7 +20,7 @@
     mcp: Plug, billing: CreditCard, settings: Settings, admin: ShieldCheck, cinema: Clapperboard,
     shorts: Smartphone, image: Image, art: Palette, marketing: Megaphone, 'vibe-motion': Waves,
     lipsync: MicVocal, 'body-swap': UsersRound, clipping: Scissors, podcast: Podcast, music: Music2,
-    voice: AudioLines, avatars: Users, workflows: Workflow, search: Search, command: Command, bell: Bell,
+    voice: AudioLines, avatars: Users, workflows: Workflow, hyperframes: MonitorPlay, montage: Layers, search: Search, command: Command, bell: Bell,
     plus: Plus, arrowUpRight: ArrowUpRight, sparkles: Sparkles, play: Play, pause: Pause, download: Download,
     heart: Heart, more: Ellipsis, close: X, chevronRight: ChevronRight, chevronDown: ChevronDown,
     check: Check, loader: LoaderCircle, copy: Copy, share: Share2, trash: Trash2, refresh: RefreshCw,

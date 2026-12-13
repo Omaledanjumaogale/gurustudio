@@ -119,7 +119,7 @@
 
   <section class="compare">
     <div class="section-head"><div><p class="eyebrow">The fine print</p><h2 class="display">What every plan includes.</h2></div></div>
-    <div class="compare-grid">{#each [{ title: 'All 14 studios', detail: 'Cinema, shorts, image, art, marketing, voice, music, avatars and more.' }, { title: '800+ model routes', detail: 'Automatic model choice and fallback routing on every render.' }, { title: 'Local-first library', detail: 'Projects and assets live in your browser, with optional cloud sync.' }, { title: 'Commercial rights', detail: 'Paid plans include full commercial use of everything you generate.' }] as item}<div class="compare-item"><Glyph name="checkCircle" size={15} /><div><strong>{item.title}</strong><p>{item.detail}</p></div></div>{/each}</div>
+    <div class="compare-grid">{#each [{ title: 'All 16 studios', detail: 'Cinema, shorts, image, art, marketing, voice, music, avatars, hyperframes, montage and more.' }, { title: '800+ model routes', detail: 'Automatic model choice and fallback routing on every render.' }, { title: 'Local-first library', detail: 'Projects and assets live in your browser, with optional cloud sync.' }, { title: 'Commercial rights', detail: 'Paid plans include full commercial use of everything you generate.' }] as item}<div class="compare-item"><Glyph name="checkCircle" size={15} /><div><strong>{item.title}</strong><p>{item.detail}</p></div></div>{/each}</div>
   </section>
 </div>
 

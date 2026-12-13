@@ -4,6 +4,7 @@
   import type { Run } from '$lib/types';
   import Glyph from '../Glyph.svelte';
   import LayoutPreview from './LayoutPreview.svelte';
+  import VariantLab from './VariantLab.svelte';
 
   let { onopen }: { onopen: (run: Run) => void } = $props();
   let sceneType = $state<'two' | 'single' | 'product' | 'wide'>('two');
@@ -67,6 +68,8 @@
       <div class="stage-notes"><span><Glyph name="captions" size={12} /> burned captions</span><span><Glyph name="scanFace" size={12} /> face track</span><span><Glyph name="shorts" size={12} /> 1080 × 1920</span></div>
     </div>
   </div>
+
+  <VariantLab {onopen} />
 </section>
 
 <style>

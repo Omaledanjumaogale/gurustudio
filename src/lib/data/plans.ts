@@ -28,7 +28,7 @@ export const PLANS: Plan[] = [
   {
     id: "basic", name: "Studio", price: 5000, interval: "once", credits: 5000, dailyCap: 3, downloads: true, commercial: true,
     seats: "1 seat · 3 devices", description: "The full studio for independent directors and small teams. One payment, credits stay on your wallet until you spend them.",
-    features: ["5,000 studio credits, no expiry", "Unlimited outputs — credits are the only meter", "Downloads and commercial rights", "All 14 studios and 800+ routes", "Cloud sync across web, desktop and mobile", "Free TTS, captions and auto-edit"],
+    features: ["5,000 studio credits, no expiry", "Unlimited outputs — credits are the only meter", "Downloads and commercial rights", "All 16 studios and 800+ routes", "Cloud sync across web, desktop and mobile", "Free TTS, captions and auto-edit"],
     cta: "Load 5,000 credits"
   },
   {

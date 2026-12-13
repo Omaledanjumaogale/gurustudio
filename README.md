@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Omaledanjumaogale/gurustudio/actions/workflows/ci.yml/badge.svg)](https://github.com/Omaledanjumaogale/gurustudio/actions/workflows/ci.yml)
 
-**The agentic AI production studio.** Input a concept. GuruStudio's agent handles the script, storyboard, cast, shot list, sound and final cut — across 14 studios and a unified model catalog.
+**The agentic AI production studio.** Input a concept. GuruStudio's agent handles the script, storyboard, cast, shot list, sound and final cut — across 16 studios and a unified model catalog.
 
 GuruStudio is a local-first, installable studio for directors, editors and small production teams. It combines an agentic planning loop with real client-side rendering engines, an optional Convex cloud workspace and a Model Context Protocol surface for automation.
 
@@ -16,7 +16,7 @@ GuruStudio is a local-first, installable studio for directors, editors and small
 
 | Area | What you get |
 | --- | --- |
-| **14 studios** | Cinema, Shorts, Image, Art, Marketing, Vibe Motion, Lip Sync, Body Swap, Clipping, Podcast, Music, Voice, Avatars and Workflows. |
+| **16 studios** | Cinema, Shorts, Image, Art, Marketing, Vibe Motion, Lip Sync, Body Swap, Clipping, Podcast, Music, Voice, Avatars, Workflows, HyperFrames and Montage. |
 | **960 model routes** | 40 model families in base and turbo variants, 12 routes each — aspect, resolution, duration, audio and credit cost. |
 | **Storyboarding agent** | Concept → title, logline, genre, cast, shot list, camera, lighting, sound and credit estimate. |
 | **Short-form intelligence** | Long video → moment detection → 9:16 cuts, automatic stack/split/face-track layouts, captions on the seam, SRT/VTT. |
@@ -65,7 +65,7 @@ Open `http://localhost:5173`. The landing page is public; `/app` is the authenti
 | `/` | Marketing site, prompt lab and live preview |
 | `/login` | Split-screen entry: email/password, Google, GitHub and E-WIN identity |
 | `/app` | Dashboard, quick composer, projects, queue |
-| `/app/studio/[slug]` | All 14 studio workspaces |
+| `/app/studio/[slug]` | All 16 studio workspaces |
 | `/app/projects` | Project board |
 | `/app/projects/[id]` | Shot list, cast, continuity and subtitle export |
 | `/app/gallery` | Finished renders |

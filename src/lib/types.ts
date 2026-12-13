@@ -12,7 +12,9 @@ export type StudioSlug =
   | 'music'
   | 'voice'
   | 'avatars'
-  | 'workflows';
+  | 'workflows'
+  | 'hyperframes'
+  | 'montage';
 
 export type OutputKind = 'image' | 'video' | 'audio' | 'text' | 'bundle';
 export type RunStatus = 'draft' | 'queued' | 'rendering' | 'complete' | 'failed' | 'blocked';

@@ -140,6 +140,26 @@ export const STUDIOS: Studio[] = [
     modes: ['Agent run', 'Visual workflow', 'Scheduled pipeline', 'MCP tool'],
     models: ['ltx-2', 'wan-2-2', 'flux-2', 'qwen3-tts'],
     route: '/app/workflows'
+  },
+  {
+    slug: 'hyperframes', name: 'HyperFrames Studio', shortName: 'Frames', category: 'Motion',
+    description: 'Write scenes like HTML — timed layers, templates and captions — then render the composition to video in your browser. The engine is free; model generation still spends credits.',
+    pitch: 'Write HTML. Render video.', accent: '#22d3ee', glyph: 'HFR',
+    outputs: ['video', 'text'],
+    capabilities: ['Scene templates', 'Timed layers', 'Animated captions', 'Brand overlays', 'HTML export', 'Local render'],
+    modes: ['Hook frame', 'Quote card', 'Product reveal', 'Caption banner'],
+    models: ['ltx-2', 'wan-2-2'],
+    route: '/app/studio/hyperframes'
+  },
+  {
+    slug: 'montage', name: 'Montage Studio', shortName: 'Montage', category: 'Film',
+    description: 'Assemble clips, B-roll and reference cuts into one governed timeline — pacing checks, captions, transitions and a delivery manifest. Assembly is free; source generation spends credits.',
+    pitch: 'Many clips. One cut.', accent: '#fbbf24', glyph: 'MNT',
+    outputs: ['video', 'text'],
+    capabilities: ['Clip assembly', 'Reference remake', 'SRT captions', 'Pacing gates', 'Transitions', 'Delivery manifest'],
+    modes: ['Timeline assembly', 'Reference remake', 'Caption pass', 'Platform cut'],
+    models: ['wan-2-2', 'ltx-2'],
+    route: '/app/studio/montage'
   }
 ];
 

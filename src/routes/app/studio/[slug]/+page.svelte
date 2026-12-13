@@ -21,6 +21,9 @@
   import VoicePanel from '$lib/components/studio/VoicePanel.svelte';
   import MusicPanel from '$lib/components/studio/MusicPanel.svelte';
   import WorkflowPanel from '$lib/components/studio/WorkflowPanel.svelte';
+  import HyperframesPanel from '$lib/components/studio/HyperframesPanel.svelte';
+  import MontagePanel from '$lib/components/studio/MontagePanel.svelte';
+  import ConnectorLab from '$lib/components/studio/ConnectorLab.svelte';
 
   const STARTERS: Record<string, string> = {
     cinema: 'A radio host in Lagos receives tomorrow’s news a day early. She has one broadcast to decide whether to read it. Slow-burn, warm grain, 35mm.',
@@ -218,11 +221,15 @@
   {:else if slug === 'music'}
     <div class="special"><MusicPanel onopen={(run) => selectedRun = run} /></div>
   {:else if slug === 'workflows'}
-    <div class="special"><WorkflowPanel onopen={(run) => selectedRun = run} /></div>
+    <div class="special"><WorkflowPanel onopen={(run) => selectedRun = run} /><ConnectorLab /></div>
+  {:else if slug === 'hyperframes'}
+    <div class="special"><HyperframesPanel onopen={(run) => selectedRun = run} /></div>
+  {:else if slug === 'montage'}
+    <div class="special"><MontagePanel onopen={(run) => selectedRun = run} /></div>
   {/if}
 
   <section class="composer-block">
-    <div class="block-bar"><div><p class="eyebrow">{['clipping', 'shorts', 'podcast', 'avatars', 'voice', 'music', 'workflows'].includes(slug) ? 'Or direct it yourself' : 'The brief'}</p><h2 class="display">{['image', 'art', 'avatars'].includes(slug) ? 'Describe the frame.' : 'Describe the film.'}</h2></div><button class="advanced-toggle" onclick={() => advanced = !advanced}><Glyph name="sliders" size={13} /> {advanced ? 'Hide settings' : 'Model settings'}</button></div>
+    <div class="block-bar"><div><p class="eyebrow">{['clipping', 'shorts', 'podcast', 'avatars', 'voice', 'music', 'workflows', 'hyperframes', 'montage'].includes(slug) ? 'Or direct it yourself' : 'The brief'}</p><h2 class="display">{['image', 'art', 'avatars'].includes(slug) ? 'Describe the frame.' : 'Describe the film.'}</h2></div><button class="advanced-toggle" onclick={() => advanced = !advanced}><Glyph name="sliders" size={13} /> {advanced ? 'Hide settings' : 'Model settings'}</button></div>
 
     <div class="composer-grid">
       <div class="brief-card">
