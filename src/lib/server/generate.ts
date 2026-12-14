@@ -61,6 +61,36 @@ async function generateViaRestForm(binding: ModelBinding, prompt: string, accoun
 export async function generateImage(env: MediaEnv, request: ImageRequest): Promise<ImageResult> {
   const { binding } = request;
   const prompt = request.prompt.slice(0, 2000);
+  // Free-first media routing: Agnes image generation (free tier) before
+  // Workers AI FLUX, whose daily neuron quota gates runtime generation.
+  const envRecord = env as unknown as Record<string, unknown>;
+  const agnesKey = envRecord.AGNES_AI_KEY;
+  if (typeof agnesKey === 'string' && agnesKey) {
+    try {
+      const agnesBase = ((typeof envRecord.AGNES_AI_BASE_URL === 'string' && envRecord.AGNES_AI_BASE_URL) || 'https://apihub.agnes-ai.com/v1').replace(/\/$/, '');
+      const agnesModel = (typeof envRecord.AGNES_IMAGE_MODEL === 'string' && envRecord.AGNES_IMAGE_MODEL) || 'agnes-image-2.1-flash';
+      const response = await fetch(`${agnesBase}/images/generations`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${agnesKey}` },
+        body: JSON.stringify({ model: agnesModel, prompt, n: 1, size: `${Math.max(64, request.width)}x${Math.max(64, request.height)}`, response_format: 'b64_json' })
+      });
+      if (response.ok) {
+        const payload = await response.json() as { data?: Array<{ b64_json?: string; url?: string }> };
+        const item = payload?.data?.[0];
+        if (item?.b64_json) {
+          const bytes = responseBytes(item.b64_json);
+          return { bytes, contentType: sniffContentType(bytes), model: agnesModel, neurons: 0 };
+        }
+        if (item?.url) {
+          const image = await fetch(item.url);
+          if (image.ok) {
+            const bytes = new Uint8Array(await image.arrayBuffer());
+            return { bytes, contentType: sniffContentType(bytes), model: agnesModel, neurons: 0 };
+          }
+        }
+      }
+    } catch { /* fall through to the Workers AI engines below */ }
+  }
   const useForm = binding.sized;
   const { accountId, token, remote } = credentials(env);
 
