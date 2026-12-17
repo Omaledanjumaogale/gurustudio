@@ -184,6 +184,25 @@ function responseBytes(value: string): Uint8Array {
 export interface SpeechResult { bytes: Uint8Array; contentType: string; model: string; neurons: number }
 
 export async function generateSpeech(env: MediaEnv, binding: ModelBinding, text: string, voice = 'asteria'): Promise<SpeechResult> {
+  // GuruBot-standard TTS first when configured (ELEVENLABS_API_KEY in the
+  // Pages env, same provider family GuruBot voice uses). Workers AI Aura is
+  // only the last resort within the free allocation — GuruStudio runtime no
+  // longer depends on a Workers AI Paid plan for speech.
+  const elevenKey = (env.ELEVENLABS_API_KEY ?? '').trim();
+  if (elevenKey) {
+    try {
+      const voiceId = (env.ELEVENLABS_VOICE_ID ?? '').trim() || '21m00Tcm4TlvDq8ikWAM';
+      const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'xi-api-key': elevenKey, accept: 'audio/mpeg' },
+        body: JSON.stringify({ text: text.slice(0, 4000), model_id: 'eleven_multilingual_v2' }),
+        signal: AbortSignal.timeout(30_000)
+      });
+      if (res.ok) {
+        return { bytes: new Uint8Array(await res.arrayBuffer()), contentType: 'audio/mpeg', model: 'elevenlabs', neurons: 0 };
+      }
+    } catch { /* fall through to Workers AI Aura */ }
+  }
   const input = { text: text.slice(0, 4000), speaker: voice };
   const { accountId, token } = credentials(env);
   if (env.AI) {

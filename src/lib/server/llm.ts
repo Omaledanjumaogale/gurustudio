@@ -20,6 +20,7 @@ export interface LlmResult {
 export function llmConfigured(env: Record<string, unknown>): boolean {
   return Boolean(
     (typeof env.OPENCODE_API_KEY === 'string' && env.OPENCODE_API_KEY) ||
+    (typeof env.GOOGLE_API_KEY === 'string' && env.GOOGLE_API_KEY) ||
     (env.AGNES_AI_KEY && env.AGNES_AI_BASE_URL)
   );
 }
@@ -44,7 +45,8 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function llmComplete(env: Record<string, unknown>, messages: LlmMessage[], options: { model?: string; maxTokens?: number; temperature?: number } = {}): Promise<LlmResult> {
   // Free-first routing: OpenCode Zen free models ($0, one attempt each), then
-  // Agnes with the existing retry/backoff. Workers AI is not used here.
+  // Google Gemini (free tier), then Agnes with retry/backoff. Workers AI is
+  // not used here — no Workers AI Paid plan is required for GuruStudio LLM.
   interface Candidate { key: string; base: string; model: string; attempts: number }
   const candidates: Candidate[] = [];
   const zenKey = env.OPENCODE_API_KEY;
@@ -53,6 +55,10 @@ export async function llmComplete(env: Record<string, unknown>, messages: LlmMes
     for (const zenModel of (typeof env.OPENCODE_ZEN_MODEL === 'string' && env.OPENCODE_ZEN_MODEL ? env.OPENCODE_ZEN_MODEL.split(',') : ['deepseek-v4-flash-free', 'mimo-v2.5-free'])) {
       candidates.push({ key: zenKey, base: zenBase, model: zenModel.trim(), attempts: 1 });
     }
+  }
+  const googleKey = env.GOOGLE_API_KEY;
+  if (typeof googleKey === 'string' && googleKey) {
+    candidates.push({ key: googleKey, base: 'https://generativelanguage.googleapis.com/v1beta/openai', model: (typeof env.GOOGLE_MODEL === 'string' && env.GOOGLE_MODEL) || 'gemini-2.5-flash', attempts: MAX_ATTEMPTS });
   }
   const agnesKey = env.AGNES_AI_KEY;
   const agnesBase = env.AGNES_AI_BASE_URL;

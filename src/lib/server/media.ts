@@ -27,6 +27,8 @@ export interface MediaEnv {
   REMOTE_IMAGE_ENDPOINT?: string;
   REMOTE_IMAGE_TOKEN?: string;
   MEDIA_SIGNING_KEY?: string;
+  ELEVENLABS_API_KEY?: string;
+  ELEVENLABS_VOICE_ID?: string;
 }
 
 const encoder = new TextEncoder();
