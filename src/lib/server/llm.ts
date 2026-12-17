@@ -52,7 +52,7 @@ export async function llmComplete(env: Record<string, unknown>, messages: LlmMes
   const zenKey = env.OPENCODE_API_KEY;
   if (typeof zenKey === 'string' && zenKey) {
     const zenBase = (typeof env.OPENCODE_ZEN_BASE_URL === 'string' && env.OPENCODE_ZEN_BASE_URL) || 'https://opencode.ai/zen/v1';
-    for (const zenModel of (typeof env.OPENCODE_ZEN_MODEL === 'string' && env.OPENCODE_ZEN_MODEL ? env.OPENCODE_ZEN_MODEL.split(',') : ['deepseek-v4-flash-free', 'mimo-v2.5-free'])) {
+    for (const zenModel of (typeof env.OPENCODE_ZEN_MODEL === 'string' && env.OPENCODE_ZEN_MODEL ? env.OPENCODE_ZEN_MODEL.split(',') : ['big-pickle', 'deepseek-v4.1-flash-free', 'mimo-v2.6-flash-free'])) {
       candidates.push({ key: zenKey, base: zenBase, model: zenModel.trim(), attempts: 1 });
     }
   }
