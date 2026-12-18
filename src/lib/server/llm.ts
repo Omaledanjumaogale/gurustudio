@@ -58,7 +58,7 @@ export async function llmComplete(env: Record<string, unknown>, messages: LlmMes
   }
   const googleKey = env.GOOGLE_API_KEY;
   if (typeof googleKey === 'string' && googleKey) {
-    candidates.push({ key: googleKey, base: 'https://generativelanguage.googleapis.com/v1beta/openai', model: (typeof env.GOOGLE_MODEL === 'string' && env.GOOGLE_MODEL) || 'gemini-2.5-flash', attempts: MAX_ATTEMPTS });
+    candidates.push({ key: googleKey, base: 'https://generativelanguage.googleapis.com/v1beta/openai', model: (typeof env.GOOGLE_MODEL === 'string' && env.GOOGLE_MODEL) || 'gemini-3.5-flash', attempts: MAX_ATTEMPTS });
   }
   const agnesKey = env.AGNES_AI_KEY;
   const agnesBase = env.AGNES_AI_BASE_URL;
