@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0.0",
+  "skillId": "gurustudio.render-plan",
+  "version": "1.0.0",
+  "repository": "Omaledanjumaogale/gurustudio",
+  "path": "skills/gurustudio.render-plan/SKILL.md",
+  "contentSha256": "1f75876b6ad34820f13bf016d49e72ae7d7a0c724b36e0932da06f4989b15975",
+  "commit": null,
+  "capturedAt": "2026-12-27",
+  "author": "Omale Danjuma Ogale",
+  "origin": "E-WIN blueprint v1.0 platform skill pack",
+  "license": "Proprietary \u2014 E-WIN Project Ecosystem"
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "skillId": "gurustudio.render-plan",
+  "name": "Plan an agentic media render",
+  "version": "1.0.0",
+  "platformId": "gurustudio",
+  "owner": {
+    "name": "Omale Danjuma Ogale",
+    "role": "E-WIN ecosystem owner"
+  },
+  "source": {
+    "repository": "Omaledanjumaogale/gurustudio",
+    "path": "skills/gurustudio.render-plan/SKILL.md",
+    "sha256": "1f75876b6ad34820f13bf016d49e72ae7d7a0c724b36e0932da06f4989b15975",
+    "commit": null,
+    "commitNote": "Set to the containing commit at central Hub review; member repositories never invent a source commit."
+  },
+  "runtime": {
+    "language": "markdown",
+    "entrypoint": "SKILL.md",
+    "scripts": false
+  },
+  "permissions": {
+    "filesystem": "none",
+    "network": "none",
+    "externalCommunication": "none",
+    "financialActions": "none"
+  },
+  "dataClasses": [
+    "platform-guidance",
+    "member-supplied-evidence"
+  ],
+  "evalSuite": "skills/gurustudio.render-plan/tests/eval-cases.jsonl",
+  "regressionCases": "skills/gurustudio.render-plan/tests/regression-cases.jsonl",
+  "attestation": {
+    "status": "unsigned",
+    "algorithm": "HMAC-SHA256",
+    "keyId": "skill-attestation-v1",
+    "note": "Signed only by the central Hub Skill Registry at publication; no signing key exists in this repository."
+  }
+}
