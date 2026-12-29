@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ewinproject.org/schemas/ewin.platform.json",
+  "platformId": "gurustudio",
+  "name": "GuruStudio",
+  "repository": "Omaledanjumaogale/gurustudio",
+  "hub": {
+    "site": "https://ewinproject.org",
+    "convexSite": "https://affable-dragon-883.eu-west-1.convex.site",
+    "ssoStart": "https://ewinproject.org/api/sso/start",
+    "ssoRedeem": "https://affable-dragon-883.eu-west-1.convex.site/sso/redeem",
+    "marketplaceFeed": "https://affable-dragon-883.eu-west-1.convex.site/marketplace/feed",
+    "walletBridge": "https://affable-dragon-883.eu-west-1.convex.site/wallet/v1"
+  },
+  "status": "contract_dispatched",
+  "version": 1,
+  "policyVersion": "naira-v3.1",
+  "moneyAuthority": "ewin-hub",
+  "currency": "NGN",
+  "amountUnit": "kobo",
+  "contractVersion": "1.0.0",
+  "skills": {
+    "path": "skills/",
+    "package": "skills/gurustudio.render-plan/SKILL.md",
+    "skillId": "gurustudio.render-plan",
+    "registry": "central-hub"
+  },
+  "notes": "Canonical platform manifest for the E-WIN ecosystem registry. The skill package is published through the central Hub skills registry."
+}
