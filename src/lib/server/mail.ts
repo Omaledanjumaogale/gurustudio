@@ -15,7 +15,9 @@ export interface MailResult {
   error?: string;
 }
 
-const DEFAULT_FROM = 'GuruStudio <onboarding@resend.dev>';
+// ewinproject.org is verified in Resend. onboarding@resend.dev only reaches the
+// Resend account owner, so never use it as a production default.
+const DEFAULT_FROM = 'GuruStudio <noreply@ewinproject.org>';
 
 function shell(title: string, bodyHtml: string): string {
   return `<div style="font-family:Georgia,serif;background:#04120c;padding:24px 12px">
