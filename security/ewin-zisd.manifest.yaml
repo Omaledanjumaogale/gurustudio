@@ -1,0 +1,26 @@
+schema_version: 1
+platform_id: "gurustudio"
+policy:
+  baseline: "ewin-zisd-v1"
+  version: "1.0.0"
+  authentication_provider: "unknown"
+  phishing_resistant_mfa:
+    privileged_roles_required: true
+    supported: "unknown"
+  session_controls:
+    server_side_revocation: "unknown"
+    rotation_on_privilege_change: "unknown"
+    idle_timeout: "unknown"
+    absolute_timeout: "unknown"
+    secure_cookie_flags: "unknown"
+    tokens_in_web_storage: "unknown"
+  recovery_controls: "unknown"
+  privileged_action_gate: "unknown"
+  security_event_logging: "unknown"
+  dbsc:
+    status: "not-evaluated"
+exceptions:
+  - id: "Z-4"
+    summary: "Platform auth/session implementation not audited line by line; svelte-check and 32 tests pass."
+last_reviewed: "2026-12-31"
+reviewed_commit: "1e8f1a8"
