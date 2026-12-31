@@ -29,6 +29,10 @@ export const save = mutation({
       .withIndex("by_code", (q) => q.eq("codeHash", args.codeHash))
       .first();
     if (row) {
+      // Skip the write when the snapshot did not change (auto-save sends repeats).
+      if (row.snapshot === args.snapshot && row.name === args.name) {
+        return { id: row._id, created: false };
+      }
       await ctx.db.patch(row._id, {
         name: args.name,
         snapshot: args.snapshot,
@@ -51,7 +55,7 @@ export const save = mutation({
 export const stats = query({
   args: {},
   handler: async (ctx) => {
-    const workspaces = await ctx.db.query("workspaces").collect();
+    const workspaces = await ctx.db.query("workspaces").take(1000);
     return { workspaces: workspaces.length };
   }
 });
